@@ -2,8 +2,8 @@
 Contributors: falselight
 Tags: currency converter, currency conversion, currency exchange, exchange rates, currencies, euro, dollar, 
 Requires at least: 5.4
-Tested up to: 6.2
-Stable tag: 1.0.2
+Tested up to: 6.3
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -350,6 +350,9 @@ We are collect data from multiple data sources and store them on our server, [ht
 
 == Changelog ==
 
+= 1.0.3 =
+* Minor Bug Fix
+
 = 1.0.2 =
 * Add new sources
 * Minor Bug Fix
@@ -362,6 +365,9 @@ We are collect data from multiple data sources and store them on our server, [ht
 * First release.
 
 == Upgrade Notice ==
+
+= 1.0.3 =
+Minor Bug Fix
 
 = 1.0.2 =
 Add new sources

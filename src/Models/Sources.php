@@ -73,5 +73,5 @@ class Sources
     # Sources
     public static $_new0 = 'currencyconvert.online';
     public static $_new1 = 'currencyrate.today';
-    public static $_new2 = 'moneyconvert.net';
+    public static $_new2 = 'currencyconvert.online';
 }

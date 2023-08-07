@@ -11,8 +11,13 @@ class Dev
     {
         // $get_currencies = Currencies::get_currencies();
 
-        $put_time = new \DateTime($time['put_time']);
-        $local_time = new \DateTime($time['local_time']);
+        try {
+            $put_time = new \DateTime($time['put_time']);
+            $local_time = new \DateTime($time['local_time']);
+        } catch (Exception $e) {
+            $put_time = new \DateTime(gmdate("r", time()));
+            $local_time = new \DateTime(gmdate("r", time()));
+        }
 
         $get_sources = Sources::get_list();
         $source = $get_sources[$source_id];
