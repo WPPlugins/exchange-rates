@@ -26,7 +26,7 @@ class Page
         $settings = wp_parse_args($settings, Settings::get_defaults());
         $get_sources_data = \Dejurin\ExchangeRates\Models\DataSources::getInstance()->get_sources_data();
         $currency_list = array_keys($rates['data'][0]['rates']); ?>
-		<div class="wrap">
+		<div id="plugin-<?php echo Plugin::PLUGIN_SLUG; ?>-admin" class="wrap">
 			<h1>
 				<?php echo Plugin::NAME; ?>
 			</h1>

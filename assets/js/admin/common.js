@@ -1,6 +1,6 @@
 jQuery(document).ready(function() {
     function showMoreLessTable() {
-        jQuery("table.exchange-rates-widgets-table").each(function() {
+        jQuery("#plugin-exchange-rates-admin table.exchange-rates-widgets-table").each(function() {
             var display = 'none';
             if (jQuery(this).data('display') == 'show') {
                 display = ''
@@ -12,11 +12,11 @@ jQuery(document).ready(function() {
             }
         });
     }
-    jQuery(document).on('input', 'input[type="range"]', function() {
+    jQuery('#plugin-exchange-rates-admin').on('input', 'input[type="range"]', function() {
         console.log("#" + jQuery(this).attr('id') + '-show');
         jQuery("#" + jQuery(this).attr('id') + '-show').html(jQuery(this).val());
     });
-    jQuery("button.show-more-table").each(function() {
+    jQuery("#plugin-exchange-rates-admin button.show-more-table").each(function() {
         var total_table_tr = jQuery("#" + jQuery(this).data('id')).find('tbody tr').length;
         var rows = jQuery("#" + jQuery(this).data('id')).data('rows');
         if (total_table_tr > rows) {
@@ -25,7 +25,7 @@ jQuery(document).ready(function() {
             jQuery(this).hide();
         }
     });
-    jQuery("button.show-more-table").on('click', function() {
+    jQuery("#plugin-exchange-rates-admin button.show-more-table").on('click', function() {
         var display = 'hide';
         if (jQuery("#" + jQuery(this).data('id')).data('display') == 'hide') {
             display = 'show';
@@ -89,9 +89,9 @@ jQuery(document).ready(function() {
             jQuery(_this).find('button').removeAttr('disabled');
             jQuery(_this).find('textarea[name="shortcode-generator"]').text(line);
         }
-
     }
-    jQuery(document).on("input click", 'form', function(event) {
+    jQuery('#plugin-exchange-rates-admin').on("input click", 'form', function(event) {
+        console.log(event);
         if (jQuery(event.target).prop("tagName") === 'BUTTON') {
             event.preventDefault();
         }
@@ -105,10 +105,10 @@ jQuery(document).ready(function() {
     }
     dejurinExchangeRates_ShortcodeGenerator(_form);
 
-    jQuery('#shortcode-badge-color').wpColorPicker({
+    jQuery('#plugin-exchange-rates-admin #shortcode-badge-color').wpColorPicker({
         change: function(event, ui) {
             dejurinExchangeRates_ShortcodeGenerator(_form);
-            jQuery('#shortcode-badge-color').val(ui.color.toString())
+            jQuery('#plugin-exchange-rates-admin #shortcode-badge-color').val(ui.color.toString())
         },
         border: true,
         palettes: false,

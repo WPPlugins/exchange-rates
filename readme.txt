@@ -3,7 +3,7 @@ Contributors: falselight
 Tags: currency converter, currency conversion, currency exchange, exchange rates, currencies, euro, dollar, 
 Requires at least: 5.4
 Tested up to: 6.3
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,7 +13,7 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 Simple and powerful real-time Currency Converter and Exchange Rates widgets for your website/blog or e-commerce. Included exchange rates data, from 55 central banks of the world.
 
-[DEMO👀](https://yuri.ws/)
+[DEMO👀](https://yuri.ws/2022/08/14/privatbank-currency-exchange-rates/)
 
 Video demonstration of the settings and capabilities of the plugin.
 [youtube https://www.youtube.com/watch?v=FTxvE9oeDyU]
@@ -350,6 +350,11 @@ We are collect data from multiple data sources and store them on our server, [ht
 
 == Changelog ==
 
+= 1.0.4 =
+* Fixed compatibility with other plugins (thank you for bug report @denver28)
+* Fixed PHP 8 compatibility
+* Minor Bug Fix
+
 = 1.0.3 =
 * Minor Bug Fix
 
@@ -365,6 +370,9 @@ We are collect data from multiple data sources and store them on our server, [ht
 * First release.
 
 == Upgrade Notice ==
+
+= 1.0.4 =
+Update
 
 = 1.0.3 =
 Minor Bug Fix
