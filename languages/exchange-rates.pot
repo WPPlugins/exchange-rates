@@ -1,29 +1,37 @@
-#, fuzzy
+# Copyright (C) 2023 CurrencyRate.today
+# This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Exchange Rates 🏦\n"
-"POT-Creation-Date: 2022-07-13 21:08+0300\n"
-"PO-Revision-Date: 2022-06-21 17:59+0300\n"
-"Last-Translator: \n"
-"Language-Team: \n"
+"Project-Id-Version: Exchange Rates 1.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/exchange-rates\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
-"X-Generator: Poedit 3.1.1\n"
-"X-Poedit-Basepath: ..\n"
-"X-Poedit-Flags-xgettext: --add-comments=translators:\n"
-"X-Poedit-WPHeader: install.php\n"
-"X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
-"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;"
-"_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
-"X-Poedit-SearchPath-0: .\n"
-"X-Poedit-SearchPathExcluded-0: *.min.js\n"
-"X-Poedit-SearchPathExcluded-1: vendor\n"
+"POT-Creation-Date: 2023-08-15T17:17:09+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.8.1\n"
+"X-Domain: exchange-rates\n"
 
-#: src/Admin/Notices.php:35
-msgid "Successful!"
+#. Plugin Name of the plugin
+msgid "Exchange Rates"
+msgstr ""
+
+#. Plugin URI of the plugin
+msgid "https://wordpress.org/plugins/exchange-rates/"
+msgstr ""
+
+#. Description of the plugin
+msgid "❤️‍ It is a Currency Converter & Exchange Rates Widgets, easy-to-use, with beautiful UI. Included rates of 84 world banks (sources)."
+msgstr ""
+
+#. Author of the plugin
+msgid "CurrencyRate.today"
+msgstr ""
+
+#. Author URI of the plugin
+msgid "https://currencyrate.today/"
 msgstr ""
 
 #: src/Admin/Notices.php:65
@@ -42,18 +50,13 @@ msgstr ""
 msgid "Rate it now"
 msgstr ""
 
-#: src/Admin/Notices.php:69 src/Admin/Settings/General/Page.php:247
+#: src/Admin/Notices.php:69
+#: src/Admin/Settings/General/Page.php:246
 msgid "Rating"
 msgstr ""
 
-#: src/Admin/Pages/Plugins.php:12
-msgid "Settings"
-msgstr ""
-
 #: src/Admin/Settings/General/Page.php:36
-msgid ""
-"Advice! If you need mid-exchange rates of all currencies, select the source "
-"CurrencyRate.Today."
+msgid "Advice! If you need mid-exchange rates of all currencies, select the source CurrencyRate.Today."
 msgstr ""
 
 #: src/Admin/Settings/General/Page.php:38
@@ -95,8 +98,7 @@ msgid "Previous close no data."
 msgstr ""
 
 #: src/Admin/Settings/General/Page.php:75
-msgid ""
-"No data received. Press the \"Save\" button to force an update of the data."
+msgid "No data received. Press the \"Save\" button to force an update of the data."
 msgstr ""
 
 #: src/Admin/Settings/General/Page.php:76
@@ -120,9 +122,7 @@ msgid "Currency Table"
 msgstr ""
 
 #: src/Admin/Settings/General/Page.php:94
-msgid ""
-"List of currencies that are supported by the current exchange rate data "
-"source."
+msgid "List of currencies that are supported by the current exchange rate data source."
 msgstr ""
 
 #: src/Admin/Settings/General/Page.php:103
@@ -154,112 +154,110 @@ msgstr ""
 msgid "Decimals"
 msgstr ""
 
-#: src/Admin/Settings/General/Page.php:183 src/Widgets/Converter.php:148
+#: src/Admin/Settings/General/Page.php:183
+#: src/Widgets/Converter.php:148
 #: src/Widgets/Table.php:209
 msgid "Options"
 msgstr ""
 
-#: src/Admin/Settings/General/Page.php:201 src/Widgets/Converter.php:166
+#: src/Admin/Settings/General/Page.php:201
+#: src/Widgets/Converter.php:166
 #: src/Widgets/Table.php:265
 msgid "Generate"
 msgstr ""
 
-#: src/Admin/Settings/General/Page.php:207
+#: src/Admin/Settings/General/Page.php:206
 msgid "Help"
 msgstr ""
 
-#: src/Admin/Settings/General/Page.php:208
+#: src/Admin/Settings/General/Page.php:207
 msgid "This Plugin includes two widgets and one shortcode."
 msgstr ""
 
-#: src/Admin/Settings/General/Page.php:209
+#: src/Admin/Settings/General/Page.php:208
 msgid "Widgets"
 msgstr ""
 
-#: src/Admin/Settings/General/Page.php:211
+#: src/Admin/Settings/General/Page.php:210
 msgid "Currency Converter is easy to use, simple real-time converter;"
 msgstr ""
 
-#: src/Admin/Settings/General/Page.php:212
-msgid ""
-"Universal widget, it can be used on travel and property website/blog, as "
-"well as online stores."
+#: src/Admin/Settings/General/Page.php:211
+msgid "Universal widget, it can be used on travel and property website/blog, as well as online stores."
 msgstr ""
 
-#: src/Admin/Settings/General/Page.php:215
+#: src/Admin/Settings/General/Page.php:214
 msgid "Currency Table is a table with exchange rates and another features."
 msgstr ""
 
-#: src/Admin/Settings/General/Page.php:216
-msgid ""
-"The currency rates table is mainly used by news websites, portals and "
-"financial forums."
+#: src/Admin/Settings/General/Page.php:215
+msgid "The currency rates table is mainly used by news websites, portals and financial forums."
 msgstr ""
 
-#: src/Admin/Settings/General/Page.php:218 src/Widgets/Converter.php:161
+#: src/Admin/Settings/General/Page.php:217
+#: src/Widgets/Converter.php:161
 #: src/Widgets/Table.php:260
 msgid "Shortcode"
 msgstr ""
 
-#: src/Admin/Settings/General/Page.php:221
+#: src/Admin/Settings/General/Page.php:220
 msgid "Badge is a simple exchange rates list."
 msgstr ""
 
-#: src/Admin/Settings/General/Page.php:223
-msgid ""
-"An excellent shortcode that can be used in international online stores. "
-"With ease you can add a list of prices in different currencies to the "
-"product page."
+#: src/Admin/Settings/General/Page.php:222
+msgid "An excellent shortcode that can be used in international online stores. With ease you can add a list of prices in different currencies to the product page."
 msgstr ""
 
-#: src/Admin/Settings/General/Page.php:226
+#: src/Admin/Settings/General/Page.php:225
 msgid "How to install widget?"
 msgstr ""
 
-#: src/Admin/Settings/General/Page.php:228
+#: src/Admin/Settings/General/Page.php:227
 msgid "Go to Appearance &rarr; Widgets;"
 msgstr ""
 
-#: src/Admin/Settings/General/Page.php:229
+#: src/Admin/Settings/General/Page.php:228
 msgid "Legacy Widget &rarr; Choose Widget;"
 msgstr ""
 
-#: src/Admin/Settings/General/Page.php:230
-#: src/Admin/Settings/General/Page.php:236
+#: src/Admin/Settings/General/Page.php:229
+#: src/Admin/Settings/General/Page.php:235
 msgid "Enjoy!"
 msgstr ""
 
-#: src/Admin/Settings/General/Page.php:232
+#: src/Admin/Settings/General/Page.php:231
 msgid "How to install shortcode?"
 msgstr ""
 
-#: src/Admin/Settings/General/Page.php:234
+#: src/Admin/Settings/General/Page.php:233
 msgid "Generate shortcode from this page;"
 msgstr ""
 
-#: src/Admin/Settings/General/Page.php:235
+#: src/Admin/Settings/General/Page.php:234
 msgid "Copy and Paste shortcode anywhere you like;"
 msgstr ""
 
-#: src/Admin/Settings/General/Page.php:242
+#: src/Admin/Settings/General/Page.php:241
 msgid "Supported by:"
 msgstr ""
 
-#: src/Admin/Settings/General/Page.php:243
+#: src/Admin/Settings/General/Page.php:242
 msgid "Questions"
 msgstr ""
 
-#: src/Admin/Settings/General/Page.php:243
+#: src/Admin/Settings/General/Page.php:242
 msgid "Support"
 msgstr ""
 
-#: src/Admin/Settings/General/Page.php:245
+#: src/Admin/Settings/General/Page.php:244
 msgid "Please rate plugin"
 msgstr ""
 
 #: src/Admin/Settings/General/Sections/CurrencyTable.php:24
-#: src/Shortcodes/CurrencyTable.php:39 src/Widgets/Converter.php:98
-#: src/Widgets/Table.php:133 src/Widgets/Table.php:291
+#: src/Shortcodes/CurrencyTable.php:39
+#: src/Widgets/Converter.php:98
+#: src/Widgets/Table.php:133
+#: src/Widgets/Table.php:291
 msgid "Currency"
 msgstr ""
 
@@ -293,9 +291,7 @@ msgid "Sources"
 msgstr ""
 
 #: src/Admin/Settings/General/Sections/Settings.php:69
-msgid ""
-"Different data providers may provide different sets of currencies and their "
-"prices. We recommend you select local data provider."
+msgid "Different data providers may provide different sets of currencies and their prices. We recommend you select local data provider."
 msgstr ""
 
 #: src/Admin/Settings/General/Sections/SourceTable.php:25
@@ -327,8 +323,7 @@ msgid "Show base currency"
 msgstr ""
 
 #: src/Models/Checkbox.php:17
-msgid ""
-"Inverse (currencies will be calc based on the amount of the base currency)"
+msgid "Inverse (currencies will be calc based on the amount of the base currency)"
 msgstr ""
 
 #: src/Models/Checkbox.php:18
@@ -523,15 +518,24 @@ msgstr ""
 msgid "Bitcoin"
 msgstr ""
 
-#: src/Models/Currencies.php:120 src/Models/Currencies.php:125
-#: src/Models/Currencies.php:130 src/Models/Currencies.php:135
-#: src/Models/Currencies.php:140 src/Models/Currencies.php:145
-#: src/Models/Currencies.php:150 src/Models/Currencies.php:155
-#: src/Models/Currencies.php:160 src/Models/Currencies.php:165
-#: src/Models/Currencies.php:170 src/Models/Currencies.php:175
-#: src/Models/Currencies.php:180 src/Models/Currencies.php:185
-#: src/Models/Currencies.php:190 src/Models/Currencies.php:195
-#: src/Models/Currencies.php:200 src/Models/Currencies.php:220
+#: src/Models/Currencies.php:120
+#: src/Models/Currencies.php:125
+#: src/Models/Currencies.php:130
+#: src/Models/Currencies.php:135
+#: src/Models/Currencies.php:140
+#: src/Models/Currencies.php:145
+#: src/Models/Currencies.php:150
+#: src/Models/Currencies.php:155
+#: src/Models/Currencies.php:160
+#: src/Models/Currencies.php:165
+#: src/Models/Currencies.php:170
+#: src/Models/Currencies.php:175
+#: src/Models/Currencies.php:180
+#: src/Models/Currencies.php:185
+#: src/Models/Currencies.php:190
+#: src/Models/Currencies.php:195
+#: src/Models/Currencies.php:200
+#: src/Models/Currencies.php:220
 #: src/Models/Currencies.php:995
 msgid "Crypto"
 msgstr ""
@@ -620,7 +624,8 @@ msgstr ""
 msgid "Belarusian ruble"
 msgstr ""
 
-#: src/Models/Currencies.php:215 src/Models/Currencies.php:225
+#: src/Models/Currencies.php:215
+#: src/Models/Currencies.php:225
 msgid "Belarus"
 msgstr ""
 
@@ -668,7 +673,8 @@ msgstr ""
 msgid "Chilean Peso"
 msgstr ""
 
-#: src/Models/Currencies.php:250 src/Models/Currencies.php:255
+#: src/Models/Currencies.php:250
+#: src/Models/Currencies.php:255
 msgid "Chile"
 msgstr ""
 
@@ -680,7 +686,8 @@ msgstr ""
 msgid "Renminbi"
 msgstr ""
 
-#: src/Models/Currencies.php:260 src/Models/Currencies.php:265
+#: src/Models/Currencies.php:260
+#: src/Models/Currencies.php:265
 msgid "China"
 msgstr ""
 
@@ -708,7 +715,8 @@ msgstr ""
 msgid "Cuban Peso"
 msgstr ""
 
-#: src/Models/Currencies.php:280 src/Models/Currencies.php:285
+#: src/Models/Currencies.php:280
+#: src/Models/Currencies.php:285
 msgid "Cuba"
 msgstr ""
 
@@ -1188,11 +1196,13 @@ msgstr ""
 msgid "Macao"
 msgstr ""
 
-#: src/Models/Currencies.php:584 src/Models/Currencies.php:589
+#: src/Models/Currencies.php:584
+#: src/Models/Currencies.php:589
 msgid "Mauritanian Ouguiya"
 msgstr ""
 
-#: src/Models/Currencies.php:585 src/Models/Currencies.php:590
+#: src/Models/Currencies.php:585
+#: src/Models/Currencies.php:590
 msgid "Mauritania"
 msgstr ""
 
@@ -1492,11 +1502,13 @@ msgstr ""
 msgid "Suriname"
 msgstr ""
 
-#: src/Models/Currencies.php:779 src/Models/Currencies.php:784
+#: src/Models/Currencies.php:779
+#: src/Models/Currencies.php:784
 msgid "Sao Tomean Dobra"
 msgstr ""
 
-#: src/Models/Currencies.php:780 src/Models/Currencies.php:785
+#: src/Models/Currencies.php:780
+#: src/Models/Currencies.php:785
 msgid "Sao Tome And Principe"
 msgstr ""
 
@@ -1644,12 +1656,15 @@ msgstr ""
 msgid "Uzbekistan"
 msgstr ""
 
-#: src/Models/Currencies.php:879 src/Models/Currencies.php:884
+#: src/Models/Currencies.php:879
+#: src/Models/Currencies.php:884
 msgid "Venezuelan Bolivar"
 msgstr ""
 
-#: src/Models/Currencies.php:880 src/Models/Currencies.php:885
-#: src/Models/Currencies.php:890 src/Models/Currencies.php:895
+#: src/Models/Currencies.php:880
+#: src/Models/Currencies.php:885
+#: src/Models/Currencies.php:890
+#: src/Models/Currencies.php:895
 #: src/Models/Currencies.php:900
 msgid "Venezuela"
 msgstr ""
@@ -1702,8 +1717,10 @@ msgstr ""
 msgid "Gold (ounce)"
 msgstr ""
 
-#: src/Models/Currencies.php:925 src/Models/Currencies.php:930
-#: src/Models/Currencies.php:935 src/Models/Currencies.php:940
+#: src/Models/Currencies.php:925
+#: src/Models/Currencies.php:930
+#: src/Models/Currencies.php:935
+#: src/Models/Currencies.php:940
 msgid "&ndash;"
 msgstr ""
 
@@ -1803,27 +1820,28 @@ msgstr ""
 msgid "Binance Coin"
 msgstr ""
 
-#: src/Models/Dev.php:53
+#: src/Models/Dev.php:58
 msgid "Info"
 msgstr ""
 
-#: src/Models/Dev.php:61
+#: src/Models/Dev.php:66
 msgid "Check:"
 msgstr ""
 
-#: src/Models/Dev.php:62
+#: src/Models/Dev.php:67
 msgid "Latest change:"
 msgstr ""
 
-#: src/Models/Dev.php:64
+#: src/Models/Dev.php:69
 msgid "Disclaimers."
 msgstr ""
 
-#: src/Models/Dev.php:64
-msgid ""
-"This plugin or website cannot guarantee the accuracy of the exchange rates "
-"displayed. You should confirm current rates before making any transactions "
-"that could be affected by changes in the exchange rates."
+#: src/Models/Dev.php:69
+msgid "This plugin or website cannot guarantee the accuracy of the exchange rates displayed. You should confirm current rates before making any transactions that could be affected by changes in the exchange rates."
+msgstr ""
+
+#: src/Models/Dev.php:70
+msgid "You can install this WP plugin on your website from the WordPress official website:"
 msgstr ""
 
 #: src/Models/Flags.php:23
@@ -1844,226 +1862,6 @@ msgstr ""
 
 #: src/Models/Flags.php:27
 msgid "Emoji"
-msgstr ""
-
-#: src/Models/Sources.php:12
-msgid "CurrencyRate.Today"
-msgstr ""
-
-#: src/Models/Sources.php:13
-msgid "The Central Bank of Bosnia and Herzegovina"
-msgstr ""
-
-#: src/Models/Sources.php:14
-msgid "Central Bank of Egypt"
-msgstr ""
-
-#: src/Models/Sources.php:15
-msgid "Bangladesh Bank"
-msgstr ""
-
-#: src/Models/Sources.php:16
-msgid "Central Bank of Bahrain"
-msgstr ""
-
-#: src/Models/Sources.php:17
-msgid "Central Bank of the Islamic Republic of Iran"
-msgstr ""
-
-#: src/Models/Sources.php:18
-msgid "National Bank of Moldova"
-msgstr ""
-
-#: src/Models/Sources.php:19
-msgid "Central Bank of Turkmenistan"
-msgstr ""
-
-#: src/Models/Sources.php:20
-msgid "Bank of Mexico"
-msgstr ""
-
-#: src/Models/Sources.php:21
-msgid "Central Bank of Argentina (uva)"
-msgstr ""
-
-#: src/Models/Sources.php:22
-msgid "Central Bank of Chile"
-msgstr ""
-
-#: src/Models/Sources.php:23
-msgid "Central Bank of Argentina (wholesale)"
-msgstr ""
-
-#: src/Models/Sources.php:24
-msgid "Central Bank of Argentina (retail)"
-msgstr ""
-
-#: src/Models/Sources.php:25
-msgid "Bank of Canada"
-msgstr ""
-
-#: src/Models/Sources.php:26
-msgid "Central bank of Venezuela"
-msgstr ""
-
-#: src/Models/Sources.php:27
-msgid "Central Bank of Cuba"
-msgstr ""
-
-#: src/Models/Sources.php:28
-msgid "Nepal Rastra bank"
-msgstr ""
-
-#: src/Models/Sources.php:29
-msgid "Bank of Mexico (FIX)"
-msgstr ""
-
-#: src/Models/Sources.php:30
-msgid "Central Bank of Iceland"
-msgstr ""
-
-#: src/Models/Sources.php:31
-msgid "Central Bank of Tunisia"
-msgstr ""
-
-#: src/Models/Sources.php:32
-msgid "Transnistrian Republican Bank"
-msgstr ""
-
-#: src/Models/Sources.php:33
-msgid "Bulgarian National Bank"
-msgstr ""
-
-#: src/Models/Sources.php:34
-msgid "European Central Bank"
-msgstr ""
-
-#: src/Models/Sources.php:35
-msgid "Central Bank of the UAE"
-msgstr ""
-
-#: src/Models/Sources.php:36
-msgid "National Bank of Kazakhstan"
-msgstr ""
-
-#: src/Models/Sources.php:37
-msgid "Danmarks Nationalbank"
-msgstr ""
-
-#: src/Models/Sources.php:38
-msgid "The Central Bank of the Russian Federation"
-msgstr ""
-
-#: src/Models/Sources.php:39
-msgid "National Bank of Tajikistan"
-msgstr ""
-
-#: src/Models/Sources.php:40
-msgid "The National Bank of Georgia"
-msgstr ""
-
-#: src/Models/Sources.php:41
-msgid "National Bank of Ukraine"
-msgstr ""
-
-#: src/Models/Sources.php:42
-msgid "Central Bank of the Republic of Turkey"
-msgstr ""
-
-#: src/Models/Sources.php:43
-msgid "Czech National Bank"
-msgstr ""
-
-#: src/Models/Sources.php:44
-msgid "BANK AL-MAGHRIB"
-msgstr ""
-
-#: src/Models/Sources.php:45
-msgid "Croatian National Bank"
-msgstr ""
-
-#: src/Models/Sources.php:46
-msgid "Bank of Thailand"
-msgstr ""
-
-#: src/Models/Sources.php:47
-msgid "Riksbank"
-msgstr ""
-
-#: src/Models/Sources.php:48
-msgid "National Bank of Romania"
-msgstr ""
-
-#: src/Models/Sources.php:49
-msgid "Polish National Bank"
-msgstr ""
-
-#: src/Models/Sources.php:50
-msgid "Bank of Israel"
-msgstr ""
-
-#: src/Models/Sources.php:51
-msgid "Hungarian National Bank"
-msgstr ""
-
-#: src/Models/Sources.php:52
-msgid "Swiss National Bank"
-msgstr ""
-
-#: src/Models/Sources.php:53
-msgid "Central Bank of the Republic of China"
-msgstr ""
-
-#: src/Models/Sources.php:54
-msgid "Central Bank of the Philippines"
-msgstr ""
-
-#: src/Models/Sources.php:55
-msgid "Financial Benchmarks India"
-msgstr ""
-
-#: src/Models/Sources.php:56
-msgid "Bank of England"
-msgstr ""
-
-#: src/Models/Sources.php:57
-msgid "National Bank of Ethiopia"
-msgstr ""
-
-#: src/Models/Sources.php:58
-msgid "Royal Monetary Authority of Bhutan"
-msgstr ""
-
-#: src/Models/Sources.php:59
-msgid "Central Bank of the Republic of Azerbaijan"
-msgstr ""
-
-#: src/Models/Sources.php:60
-msgid "Reserve Bank of Australia"
-msgstr ""
-
-#: src/Models/Sources.php:61
-msgid "The Central Bank of the Republic of Uzbekistan"
-msgstr ""
-
-#: src/Models/Sources.php:62
-msgid "Central Bank of Nigeria"
-msgstr ""
-
-#: src/Models/Sources.php:63
-msgid "Bank of Cambodia"
-msgstr ""
-
-#: src/Models/Sources.php:64
-msgid "Monetary Authority of Singapore"
-msgstr ""
-
-#: src/Models/Sources.php:65
-msgid "Bank of Albania"
-msgstr ""
-
-#: src/Models/Sources.php:66
-msgid "Central Bank of Myanmar"
 msgstr ""
 
 #: src/Models/TableColumns.php:12
@@ -2090,30 +1888,33 @@ msgstr ""
 msgid "Loading..."
 msgstr ""
 
-#: src/Service/CurrencyTable.php:181 src/Shortcodes/Badge.php:154
-msgid ""
-"Error: Check parameters of widget or shortcode. Probably you changed the "
-"source of currency rates, where there was not the desired currency that you "
-"selected before."
+#: src/Service/CurrencyTable.php:181
+#: src/Shortcodes/Badge.php:154
+msgid "Error: Check parameters of widget or shortcode. Probably you changed the source of currency rates, where there was not the desired currency that you selected before."
 msgstr ""
 
-#: src/Shortcodes/CurrencyTable.php:40 src/Widgets/Table.php:292
+#: src/Shortcodes/CurrencyTable.php:40
+#: src/Widgets/Table.php:292
 msgid "Code"
 msgstr ""
 
-#: src/Shortcodes/CurrencyTable.php:41 src/Widgets/Table.php:293
+#: src/Shortcodes/CurrencyTable.php:41
+#: src/Widgets/Table.php:293
 msgid "Price"
 msgstr ""
 
-#: src/Shortcodes/CurrencyTable.php:42 src/Widgets/Table.php:294
+#: src/Shortcodes/CurrencyTable.php:42
+#: src/Widgets/Table.php:294
 msgid "Previous Close"
 msgstr ""
 
-#: src/Shortcodes/CurrencyTable.php:43 src/Widgets/Table.php:295
+#: src/Shortcodes/CurrencyTable.php:43
+#: src/Widgets/Table.php:295
 msgid "Changes"
 msgstr ""
 
-#: src/Widgets/Converter.php:18 src/Widgets/Converter.php:21
+#: src/Widgets/Converter.php:18
+#: src/Widgets/Converter.php:21
 msgid "Currency Converter Widget"
 msgstr ""
 
@@ -2133,19 +1934,23 @@ msgstr ""
 msgid "Title of widget."
 msgstr ""
 
-#: src/Widgets/Converter.php:101 src/Widgets/Table.php:136
+#: src/Widgets/Converter.php:101
+#: src/Widgets/Table.php:136
 msgid "Amount:"
 msgstr ""
 
-#: src/Widgets/Converter.php:110 src/Widgets/Table.php:144
+#: src/Widgets/Converter.php:110
+#: src/Widgets/Table.php:144
 msgid "Amount multiplied by the rate."
 msgstr ""
 
-#: src/Widgets/Converter.php:113 src/Widgets/Table.php:145
+#: src/Widgets/Converter.php:113
+#: src/Widgets/Table.php:145
 msgid "Base currency:"
 msgstr ""
 
-#: src/Widgets/Converter.php:128 src/Widgets/Converter.php:144
+#: src/Widgets/Converter.php:128
+#: src/Widgets/Converter.php:144
 #: src/Widgets/Table.php:159
 msgid "The currency in which will be settled other currencies."
 msgstr ""
@@ -2154,14 +1959,14 @@ msgstr ""
 msgid "Quote currency:"
 msgstr ""
 
-#: src/Widgets/Converter.php:162 src/Widgets/Table.php:261
+#: src/Widgets/Converter.php:162
+#: src/Widgets/Table.php:261
 msgid "If you only need a widget, ignore this shortcode."
 msgstr ""
 
-#: src/Widgets/Converter.php:163 src/Widgets/Table.php:262
-msgid ""
-"If you want to put the widget anywhere on your website/blog, use the "
-"shortcode."
+#: src/Widgets/Converter.php:163
+#: src/Widgets/Table.php:262
+msgid "If you want to put the widget anywhere on your website/blog, use the shortcode."
 msgstr ""
 
 #: src/Widgets/Converter.php:173
@@ -2202,26 +2007,4 @@ msgstr ""
 
 #: src/Widgets/Table.php:230
 msgid "Show table header"
-msgstr ""
-
-#. Plugin Name of the plugin/theme
-msgid "Exchange Rates"
-msgstr ""
-
-#. Plugin URI of the plugin/theme
-msgid "https://wordpress.org/plugins/exchange-rates/"
-msgstr ""
-
-#. Description of the plugin/theme
-msgid ""
-"❤️‍ It is a Currency Converter & Exchange Rates Widgets, easy-to-use, with "
-"beautiful UI. Included rates of 55 world banks."
-msgstr ""
-
-#. Author of the plugin/theme
-msgid "CurrencyRate.today"
-msgstr ""
-
-#. Author URI of the plugin/theme
-msgid "https://currencyrate.today/"
 msgstr ""

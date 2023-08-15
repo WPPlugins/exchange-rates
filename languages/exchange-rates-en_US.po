@@ -1,8 +1,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Exchange Rates 🏦\n"
-"POT-Creation-Date: 2022-07-13 21:08+0300\n"
-"PO-Revision-Date: 2022-07-13 21:08+0300\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/exchange-rates\n"
+"POT-Creation-Date: 2023-08-15T17:17:09+00:00\n"
+"PO-Revision-Date: 2023-08-15 20:25+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: en_US\n"
@@ -10,7 +11,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.1.1\n"
+"X-Generator: Poedit 3.3.2\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-Flags-xgettext: --add-comments=translators:\n"
 "X-Poedit-WPHeader: install.php\n"
@@ -22,9 +23,29 @@ msgstr ""
 "X-Poedit-SearchPathExcluded-0: *.min.js\n"
 "X-Poedit-SearchPathExcluded-1: vendor\n"
 
-#: src/Admin/Notices.php:35
-msgid "Successful!"
-msgstr "Successful!"
+#. Plugin Name of the plugin
+msgid "Exchange Rates"
+msgstr "Exchange Rates"
+
+#. Plugin URI of the plugin
+msgid "https://wordpress.org/plugins/exchange-rates/"
+msgstr "https://wordpress.org/plugins/exchange-rates/"
+
+#. Description of the plugin
+msgid ""
+"❤️‍ It is a Currency Converter & Exchange Rates Widgets, easy-to-use, with "
+"beautiful UI. Included rates of 84 world banks (sources)."
+msgstr ""
+"❤️‍ It is a Currency Converter & Exchange Rates Widgets, easy-to-use, with "
+"beautiful UI. Included rates of 84 world banks (sources)."
+
+#. Author of the plugin
+msgid "CurrencyRate.today"
+msgstr "CurrencyRate.today"
+
+#. Author URI of the plugin
+msgid "https://currencyrate.today/"
+msgstr "https://currencyrate.today/"
 
 #: src/Admin/Notices.php:65
 msgid "Please rate our free"
@@ -42,13 +63,9 @@ msgstr "It will only take a few minutes"
 msgid "Rate it now"
 msgstr "Rate it now"
 
-#: src/Admin/Notices.php:69 src/Admin/Settings/General/Page.php:247
+#: src/Admin/Notices.php:69 src/Admin/Settings/General/Page.php:246
 msgid "Rating"
 msgstr "Rating"
-
-#: src/Admin/Pages/Plugins.php:12
-msgid "Settings"
-msgstr "Settings"
 
 #: src/Admin/Settings/General/Page.php:36
 msgid ""
@@ -169,23 +186,23 @@ msgstr "Options"
 msgid "Generate"
 msgstr "Generate"
 
-#: src/Admin/Settings/General/Page.php:207
+#: src/Admin/Settings/General/Page.php:206
 msgid "Help"
 msgstr "Help"
 
-#: src/Admin/Settings/General/Page.php:208
+#: src/Admin/Settings/General/Page.php:207
 msgid "This Plugin includes two widgets and one shortcode."
 msgstr "This Plugin includes two widgets and one shortcode."
 
-#: src/Admin/Settings/General/Page.php:209
+#: src/Admin/Settings/General/Page.php:208
 msgid "Widgets"
 msgstr "Widgets"
 
-#: src/Admin/Settings/General/Page.php:211
+#: src/Admin/Settings/General/Page.php:210
 msgid "Currency Converter is easy to use, simple real-time converter;"
 msgstr "Currency Converter is easy to use, simple real-time converter;"
 
-#: src/Admin/Settings/General/Page.php:212
+#: src/Admin/Settings/General/Page.php:211
 msgid ""
 "Universal widget, it can be used on travel and property website/blog, as "
 "well as online stores."
@@ -193,11 +210,11 @@ msgstr ""
 "Universal widget, it can be used on travel and property website/blog, as "
 "well as online stores."
 
-#: src/Admin/Settings/General/Page.php:215
+#: src/Admin/Settings/General/Page.php:214
 msgid "Currency Table is a table with exchange rates and another features."
 msgstr "Currency Table is a table with exchange rates and another features."
 
-#: src/Admin/Settings/General/Page.php:216
+#: src/Admin/Settings/General/Page.php:215
 msgid ""
 "The currency rates table is mainly used by news websites, portals and "
 "financial forums."
@@ -205,16 +222,16 @@ msgstr ""
 "The currency rates table is mainly used by news websites, portals and "
 "financial forums."
 
-#: src/Admin/Settings/General/Page.php:218 src/Widgets/Converter.php:161
+#: src/Admin/Settings/General/Page.php:217 src/Widgets/Converter.php:161
 #: src/Widgets/Table.php:260
 msgid "Shortcode"
 msgstr "Shortcode"
 
-#: src/Admin/Settings/General/Page.php:221
+#: src/Admin/Settings/General/Page.php:220
 msgid "Badge is a simple exchange rates list."
 msgstr "Badge is a simple exchange rates list."
 
-#: src/Admin/Settings/General/Page.php:223
+#: src/Admin/Settings/General/Page.php:222
 msgid ""
 "An excellent shortcode that can be used in international online stores. With "
 "ease you can add a list of prices in different currencies to the product "
@@ -224,48 +241,48 @@ msgstr ""
 "ease you can add a list of prices in different currencies to the product "
 "page."
 
-#: src/Admin/Settings/General/Page.php:226
+#: src/Admin/Settings/General/Page.php:225
 msgid "How to install widget?"
 msgstr "How to install widget?"
 
-#: src/Admin/Settings/General/Page.php:228
+#: src/Admin/Settings/General/Page.php:227
 msgid "Go to Appearance &rarr; Widgets;"
 msgstr "Go to Appearance &rarr; Widgets;"
 
-#: src/Admin/Settings/General/Page.php:229
+#: src/Admin/Settings/General/Page.php:228
 msgid "Legacy Widget &rarr; Choose Widget;"
 msgstr "Legacy Widget &rarr; Choose Widget;"
 
-#: src/Admin/Settings/General/Page.php:230
-#: src/Admin/Settings/General/Page.php:236
+#: src/Admin/Settings/General/Page.php:229
+#: src/Admin/Settings/General/Page.php:235
 msgid "Enjoy!"
 msgstr "Enjoy!"
 
-#: src/Admin/Settings/General/Page.php:232
+#: src/Admin/Settings/General/Page.php:231
 msgid "How to install shortcode?"
 msgstr "How to install shortcode?"
 
-#: src/Admin/Settings/General/Page.php:234
+#: src/Admin/Settings/General/Page.php:233
 msgid "Generate shortcode from this page;"
 msgstr "Generate shortcode from this page;"
 
-#: src/Admin/Settings/General/Page.php:235
+#: src/Admin/Settings/General/Page.php:234
 msgid "Copy and Paste shortcode anywhere you like;"
 msgstr "Copy and Paste shortcode anywhere you like;"
 
-#: src/Admin/Settings/General/Page.php:242
+#: src/Admin/Settings/General/Page.php:241
 msgid "Supported by:"
 msgstr "Supported by:"
 
-#: src/Admin/Settings/General/Page.php:243
+#: src/Admin/Settings/General/Page.php:242
 msgid "Questions"
 msgstr "Questions"
 
-#: src/Admin/Settings/General/Page.php:243
+#: src/Admin/Settings/General/Page.php:242
 msgid "Support"
 msgstr "Support"
 
-#: src/Admin/Settings/General/Page.php:245
+#: src/Admin/Settings/General/Page.php:244
 msgid "Please rate plugin"
 msgstr "Please rate plugin"
 
@@ -1818,23 +1835,23 @@ msgstr "ECOWAS"
 msgid "Binance Coin"
 msgstr "Binance Coin"
 
-#: src/Models/Dev.php:53
+#: src/Models/Dev.php:58
 msgid "Info"
 msgstr "Info"
 
-#: src/Models/Dev.php:61
+#: src/Models/Dev.php:66
 msgid "Check:"
 msgstr "Check:"
 
-#: src/Models/Dev.php:62
+#: src/Models/Dev.php:67
 msgid "Latest change:"
 msgstr "Latest change:"
 
-#: src/Models/Dev.php:64
+#: src/Models/Dev.php:69
 msgid "Disclaimers."
 msgstr "Disclaimers."
 
-#: src/Models/Dev.php:64
+#: src/Models/Dev.php:69
 msgid ""
 "This plugin or website cannot guarantee the accuracy of the exchange rates "
 "displayed. You should confirm current rates before making any transactions "
@@ -1843,6 +1860,12 @@ msgstr ""
 "This plugin or website cannot guarantee the accuracy of the exchange rates "
 "displayed. You should confirm current rates before making any transactions "
 "that could be affected by changes in the exchange rates."
+
+#: src/Models/Dev.php:70
+msgid ""
+"You can install this WP plugin on your website from the WordPress official "
+"website:"
+msgstr ""
 
 #: src/Models/Flags.php:23
 msgid "None"
@@ -1863,226 +1886,6 @@ msgstr "Circular"
 #: src/Models/Flags.php:27
 msgid "Emoji"
 msgstr "Emoji"
-
-#: src/Models/Sources.php:12
-msgid "CurrencyRate.Today"
-msgstr "CurrencyRate.Today"
-
-#: src/Models/Sources.php:13
-msgid "The Central Bank of Bosnia and Herzegovina"
-msgstr "The Central Bank of Bosnia and Herzegovina"
-
-#: src/Models/Sources.php:14
-msgid "Central Bank of Egypt"
-msgstr "Central Bank of Egypt"
-
-#: src/Models/Sources.php:15
-msgid "Bangladesh Bank"
-msgstr "Bangladesh Bank"
-
-#: src/Models/Sources.php:16
-msgid "Central Bank of Bahrain"
-msgstr "Central Bank of Bahrain"
-
-#: src/Models/Sources.php:17
-msgid "Central Bank of the Islamic Republic of Iran"
-msgstr "Central Bank of the Islamic Republic of Iran"
-
-#: src/Models/Sources.php:18
-msgid "National Bank of Moldova"
-msgstr "National Bank of Moldova"
-
-#: src/Models/Sources.php:19
-msgid "Central Bank of Turkmenistan"
-msgstr "Central Bank of Turkmenistan"
-
-#: src/Models/Sources.php:20
-msgid "Bank of Mexico"
-msgstr "Bank of Mexico"
-
-#: src/Models/Sources.php:21
-msgid "Central Bank of Argentina (uva)"
-msgstr "Central Bank of Argentina (uva)"
-
-#: src/Models/Sources.php:22
-msgid "Central Bank of Chile"
-msgstr "Central Bank of Chile"
-
-#: src/Models/Sources.php:23
-msgid "Central Bank of Argentina (wholesale)"
-msgstr "Central Bank of Argentina (wholesale)"
-
-#: src/Models/Sources.php:24
-msgid "Central Bank of Argentina (retail)"
-msgstr "Central Bank of Argentina (retail)"
-
-#: src/Models/Sources.php:25
-msgid "Bank of Canada"
-msgstr "Bank of Canada"
-
-#: src/Models/Sources.php:26
-msgid "Central bank of Venezuela"
-msgstr "Central bank of Venezuela"
-
-#: src/Models/Sources.php:27
-msgid "Central Bank of Cuba"
-msgstr "Central Bank of Cuba"
-
-#: src/Models/Sources.php:28
-msgid "Nepal Rastra bank"
-msgstr "Nepal Rastra bank"
-
-#: src/Models/Sources.php:29
-msgid "Bank of Mexico (FIX)"
-msgstr "Bank of Mexico (FIX)"
-
-#: src/Models/Sources.php:30
-msgid "Central Bank of Iceland"
-msgstr "Central Bank of Iceland"
-
-#: src/Models/Sources.php:31
-msgid "Central Bank of Tunisia"
-msgstr "Central Bank of Tunisia"
-
-#: src/Models/Sources.php:32
-msgid "Transnistrian Republican Bank"
-msgstr "Transnistrian Republican Bank"
-
-#: src/Models/Sources.php:33
-msgid "Bulgarian National Bank"
-msgstr "Bulgarian National Bank"
-
-#: src/Models/Sources.php:34
-msgid "European Central Bank"
-msgstr "European Central Bank"
-
-#: src/Models/Sources.php:35
-msgid "Central Bank of the UAE"
-msgstr "Central Bank of the UAE"
-
-#: src/Models/Sources.php:36
-msgid "National Bank of Kazakhstan"
-msgstr "National Bank of Kazakhstan"
-
-#: src/Models/Sources.php:37
-msgid "Danmarks Nationalbank"
-msgstr "Danmarks Nationalbank"
-
-#: src/Models/Sources.php:38
-msgid "The Central Bank of the Russian Federation"
-msgstr "The Central Bank of the Russian Federation"
-
-#: src/Models/Sources.php:39
-msgid "National Bank of Tajikistan"
-msgstr "National Bank of Tajikistan"
-
-#: src/Models/Sources.php:40
-msgid "The National Bank of Georgia"
-msgstr "The National Bank of Georgia"
-
-#: src/Models/Sources.php:41
-msgid "National Bank of Ukraine"
-msgstr "National Bank of Ukraine"
-
-#: src/Models/Sources.php:42
-msgid "Central Bank of the Republic of Turkey"
-msgstr "Central Bank of the Republic of Turkey"
-
-#: src/Models/Sources.php:43
-msgid "Czech National Bank"
-msgstr "Czech National Bank"
-
-#: src/Models/Sources.php:44
-msgid "BANK AL-MAGHRIB"
-msgstr "BANK AL-MAGHRIB"
-
-#: src/Models/Sources.php:45
-msgid "Croatian National Bank"
-msgstr "Croatian National Bank"
-
-#: src/Models/Sources.php:46
-msgid "Bank of Thailand"
-msgstr "Bank of Thailand"
-
-#: src/Models/Sources.php:47
-msgid "Riksbank"
-msgstr "Riksbank"
-
-#: src/Models/Sources.php:48
-msgid "National Bank of Romania"
-msgstr "National Bank of Romania"
-
-#: src/Models/Sources.php:49
-msgid "Polish National Bank"
-msgstr "Polish National Bank"
-
-#: src/Models/Sources.php:50
-msgid "Bank of Israel"
-msgstr "Bank of Israel"
-
-#: src/Models/Sources.php:51
-msgid "Hungarian National Bank"
-msgstr "Hungarian National Bank"
-
-#: src/Models/Sources.php:52
-msgid "Swiss National Bank"
-msgstr "Swiss National Bank"
-
-#: src/Models/Sources.php:53
-msgid "Central Bank of the Republic of China"
-msgstr "Central Bank of the Republic of China"
-
-#: src/Models/Sources.php:54
-msgid "Central Bank of the Philippines"
-msgstr "Central Bank of the Philippines"
-
-#: src/Models/Sources.php:55
-msgid "Financial Benchmarks India"
-msgstr "Financial Benchmarks India"
-
-#: src/Models/Sources.php:56
-msgid "Bank of England"
-msgstr "Bank of England"
-
-#: src/Models/Sources.php:57
-msgid "National Bank of Ethiopia"
-msgstr "National Bank of Ethiopia"
-
-#: src/Models/Sources.php:58
-msgid "Royal Monetary Authority of Bhutan"
-msgstr "Royal Monetary Authority of Bhutan"
-
-#: src/Models/Sources.php:59
-msgid "Central Bank of the Republic of Azerbaijan"
-msgstr "Central Bank of the Republic of Azerbaijan"
-
-#: src/Models/Sources.php:60
-msgid "Reserve Bank of Australia"
-msgstr "Reserve Bank of Australia"
-
-#: src/Models/Sources.php:61
-msgid "The Central Bank of the Republic of Uzbekistan"
-msgstr "The Central Bank of the Republic of Uzbekistan"
-
-#: src/Models/Sources.php:62
-msgid "Central Bank of Nigeria"
-msgstr "Central Bank of Nigeria"
-
-#: src/Models/Sources.php:63
-msgid "Bank of Cambodia"
-msgstr "Bank of Cambodia"
-
-#: src/Models/Sources.php:64
-msgid "Monetary Authority of Singapore"
-msgstr "Monetary Authority of Singapore"
-
-#: src/Models/Sources.php:65
-msgid "Bank of Albania"
-msgstr "Bank of Albania"
-
-#: src/Models/Sources.php:66
-msgid "Central Bank of Myanmar"
-msgstr "Central Bank of Myanmar"
 
 #: src/Models/TableColumns.php:12
 msgid "Currency col:"
@@ -2226,60 +2029,3 @@ msgstr "Table headers"
 #: src/Widgets/Table.php:230
 msgid "Show table header"
 msgstr "Show table header"
-
-#. Plugin Name of the plugin/theme
-msgid "Exchange Rates"
-msgstr "Exchange Rates"
-
-#. Plugin URI of the plugin/theme
-msgid "https://wordpress.org/plugins/exchange-rates/"
-msgstr "https://wordpress.org/plugins/exchange-rates/"
-
-#. Description of the plugin/theme
-msgid ""
-"❤️‍ It is a Currency Converter & Exchange Rates Widgets, easy-to-use, with "
-"beautiful UI. Included rates of 55 world banks."
-msgstr ""
-"❤️‍ It is a Currency Converter & Exchange Rates Widgets, easy-to-use, with "
-"beautiful UI. Included rates of 55 world banks."
-
-#. Author of the plugin/theme
-msgid "CurrencyRate.today"
-msgstr "CurrencyRate.today"
-
-#. Author URI of the plugin/theme
-msgid "https://currencyrate.today/"
-msgstr "https://currencyrate.today/"
-
-#~ msgid "&#x1F3E6; Exchange Rates & Currency Converter - Widget"
-#~ msgstr "&#x1F3E6; Exchange Rates & Currency Converter - Widget"
-
-#~ msgid "Feel free, write if you will have any questions:"
-#~ msgstr "Feel free, write if you will have any questions:"
-
-#~ msgid "Your might like it:"
-#~ msgstr "Your might like it:"
-
-#~ msgid "Fiat money:"
-#~ msgstr "Fiat money:"
-
-#~ msgid "Supported us, please"
-#~ msgstr "Supported us, please"
-
-#~ msgid "Add your own review"
-#~ msgstr "Add your own review"
-
-#~ msgid "Border horizontal"
-#~ msgstr "Border horizontal"
-
-#~ msgid "Border vertical"
-#~ msgstr "Border vertical"
-
-#~ msgid ": error plugin. Check the attributes of the shortcode."
-#~ msgstr ": error plugin. Check the attributes of the shortcode."
-
-#~ msgid "title"
-#~ msgstr "title"
-
-#~ msgid "Currency widgets for any needs."
-#~ msgstr "Currency widgets for any needs."

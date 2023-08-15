@@ -10,19 +10,20 @@ if (!defined('ABSPATH')) {
 /*
 Plugin Name: Exchange Rates
 Plugin URI: https://wordpress.org/plugins/exchange-rates/
-Description: ❤️‍ It is a Currency Converter & Exchange Rates Widgets, easy-to-use, with beautiful UI. Included rates of 55 world banks.
+Description: ❤️‍ It is a Currency Converter & Exchange Rates Widgets, easy-to-use, with beautiful UI. Included rates of 84 world banks (sources).
 Author: CurrencyRate.today
 Author URI: https://currencyrate.today/
-Version: 1.0.4
+Version: 1.1.0
 Text Domain: exchange-rates
 Domain Path: /languages
 Requires at least: 5.4
+Requires PHP: 5.4
 Tested up to: 6.3
 License: GPLv2 or later
 */
 
 /**
- * @version 1.0.4
+ * @version 1.1.0
  */
 require_once 'vendor/autoload.php';
 

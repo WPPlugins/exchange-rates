@@ -1,8 +1,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Exchange Rates\n"
-"POT-Creation-Date: 2022-07-13 21:27+0300\n"
-"PO-Revision-Date: 2022-07-13 21:54+0300\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/exchange-rates\n"
+"POT-Creation-Date: 2023-08-15T17:17:09+00:00\n"
+"PO-Revision-Date: 2023-08-15 20:24+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: bg_BG\n"
@@ -10,7 +11,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.1.1\n"
+"X-Generator: Poedit 3.3.2\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-Flags-xgettext: --add-comments=translators:\n"
 "X-Poedit-WPHeader: Install.php\n"
@@ -22,9 +23,30 @@ msgstr ""
 "X-Poedit-SearchPathExcluded-0: *.min.js\n"
 "X-Poedit-SearchPathExcluded-1: vendor\n"
 
-#: src/Admin/Notices.php:35
-msgid "Successful!"
-msgstr "Успешен!"
+#. Plugin Name of the plugin
+msgid "Exchange Rates"
+msgstr "Валутни курсове"
+
+#. Plugin URI of the plugin
+msgid "https://wordpress.org/plugins/exchange-rates/"
+msgstr "https://wordpress.org/plugins/exchange-rates/"
+
+#. Description of the plugin
+msgid ""
+"❤️‍ It is a Currency Converter & Exchange Rates Widgets, easy-to-use, with "
+"beautiful UI. Included rates of 84 world banks (sources)."
+msgstr ""
+"❤️‍ Това е конвертор на валута и валутни курсове Уиджети, лесни за използване, "
+"с красив потребителски интерфейс. Включени са курсовете на 84 световни банки "
+"(източници)."
+
+#. Author of the plugin
+msgid "CurrencyRate.today"
+msgstr "CurrencyRate.today"
+
+#. Author URI of the plugin
+msgid "https://currencyrate.today/"
+msgstr "https://currencyrate.today/"
 
 #: src/Admin/Notices.php:65
 msgid "Please rate our free"
@@ -42,13 +64,9 @@ msgstr "Това ще отнеме само няколко минути"
 msgid "Rate it now"
 msgstr "Оценете го сега"
 
-#: src/Admin/Notices.php:69 src/Admin/Settings/General/Page.php:247
+#: src/Admin/Notices.php:69 src/Admin/Settings/General/Page.php:246
 msgid "Rating"
 msgstr "Рейтинг"
-
-#: src/Admin/Pages/Plugins.php:12
-msgid "Settings"
-msgstr "Настройки"
 
 #: src/Admin/Settings/General/Page.php:36
 msgid ""
@@ -173,24 +191,24 @@ msgstr "Опции"
 msgid "Generate"
 msgstr "Генериране"
 
-#: src/Admin/Settings/General/Page.php:207
+#: src/Admin/Settings/General/Page.php:206
 msgid "Help"
 msgstr "Помощ"
 
-#: src/Admin/Settings/General/Page.php:208
+#: src/Admin/Settings/General/Page.php:207
 msgid "This Plugin includes two widgets and one shortcode."
 msgstr "Този плъгин включва две джаджи и един кратък код."
 
-#: src/Admin/Settings/General/Page.php:209
+#: src/Admin/Settings/General/Page.php:208
 msgid "Widgets"
 msgstr "Джаджи"
 
-#: src/Admin/Settings/General/Page.php:211
+#: src/Admin/Settings/General/Page.php:210
 msgid "Currency Converter is easy to use, simple real-time converter;"
 msgstr ""
 "Конвертор на валути е лесен за използване, прост конвертор в реално време;"
 
-#: src/Admin/Settings/General/Page.php:212
+#: src/Admin/Settings/General/Page.php:211
 msgid ""
 "Universal widget, it can be used on travel and property website/blog, as "
 "well as online stores."
@@ -198,11 +216,11 @@ msgstr ""
 "Универсална джаджа, може да се използва в уебсайт/блог за пътувания и имоти, "
 "както и в онлайн магазини."
 
-#: src/Admin/Settings/General/Page.php:215
+#: src/Admin/Settings/General/Page.php:214
 msgid "Currency Table is a table with exchange rates and another features."
 msgstr "Валутната таблица е таблица с обменни курсове и други функции."
 
-#: src/Admin/Settings/General/Page.php:216
+#: src/Admin/Settings/General/Page.php:215
 msgid ""
 "The currency rates table is mainly used by news websites, portals and "
 "financial forums."
@@ -210,16 +228,16 @@ msgstr ""
 "Таблицата с валутните курсове се използва главно от новинарски уебсайтове, "
 "портали и финансови форуми."
 
-#: src/Admin/Settings/General/Page.php:218 src/Widgets/Converter.php:161
+#: src/Admin/Settings/General/Page.php:217 src/Widgets/Converter.php:161
 #: src/Widgets/Table.php:260
 msgid "Shortcode"
 msgstr "Кратък код"
 
-#: src/Admin/Settings/General/Page.php:221
+#: src/Admin/Settings/General/Page.php:220
 msgid "Badge is a simple exchange rates list."
 msgstr "Бадж е прост списък с обменни курсове."
 
-#: src/Admin/Settings/General/Page.php:223
+#: src/Admin/Settings/General/Page.php:222
 msgid ""
 "An excellent shortcode that can be used in international online stores. With "
 "ease you can add a list of prices in different currencies to the product "
@@ -229,48 +247,48 @@ msgstr ""
 "магазини. С лекота можете да добавите списък с цени в различни валути към "
 "продуктовата страница."
 
-#: src/Admin/Settings/General/Page.php:226
+#: src/Admin/Settings/General/Page.php:225
 msgid "How to install widget?"
 msgstr "Как да инсталирам джаджа?"
 
-#: src/Admin/Settings/General/Page.php:228
+#: src/Admin/Settings/General/Page.php:227
 msgid "Go to Appearance &rarr; Widgets;"
 msgstr "Отидете на Външен вид &rarr; Джаджи;"
 
-#: src/Admin/Settings/General/Page.php:229
+#: src/Admin/Settings/General/Page.php:228
 msgid "Legacy Widget &rarr; Choose Widget;"
 msgstr "Наследен Джаджи &rar; Изберете Джаджи;"
 
-#: src/Admin/Settings/General/Page.php:230
-#: src/Admin/Settings/General/Page.php:236
+#: src/Admin/Settings/General/Page.php:229
+#: src/Admin/Settings/General/Page.php:235
 msgid "Enjoy!"
 msgstr "Наслади се!"
 
-#: src/Admin/Settings/General/Page.php:232
+#: src/Admin/Settings/General/Page.php:231
 msgid "How to install shortcode?"
 msgstr "Как да инсталирам кратък код?"
 
-#: src/Admin/Settings/General/Page.php:234
+#: src/Admin/Settings/General/Page.php:233
 msgid "Generate shortcode from this page;"
 msgstr "Генерирайте кратък код от тази страница;"
 
-#: src/Admin/Settings/General/Page.php:235
+#: src/Admin/Settings/General/Page.php:234
 msgid "Copy and Paste shortcode anywhere you like;"
 msgstr "Копирайте и поставете краткия код където желаете;"
 
-#: src/Admin/Settings/General/Page.php:242
+#: src/Admin/Settings/General/Page.php:241
 msgid "Supported by:"
 msgstr "С подкрепата на:"
 
-#: src/Admin/Settings/General/Page.php:243
+#: src/Admin/Settings/General/Page.php:242
 msgid "Questions"
 msgstr "Въпроси"
 
-#: src/Admin/Settings/General/Page.php:243
+#: src/Admin/Settings/General/Page.php:242
 msgid "Support"
 msgstr "Поддръжка"
 
-#: src/Admin/Settings/General/Page.php:245
+#: src/Admin/Settings/General/Page.php:244
 msgid "Please rate plugin"
 msgstr "Моля, оценете приставката"
 
@@ -1823,23 +1841,23 @@ msgstr "ECOWAS"
 msgid "Binance Coin"
 msgstr "Бинанс коин"
 
-#: src/Models/Dev.php:53
+#: src/Models/Dev.php:58
 msgid "Info"
 msgstr "Информация"
 
-#: src/Models/Dev.php:61
+#: src/Models/Dev.php:66
 msgid "Check:"
 msgstr "Проверка:"
 
-#: src/Models/Dev.php:62
+#: src/Models/Dev.php:67
 msgid "Latest change:"
 msgstr "Последна промяна:"
 
-#: src/Models/Dev.php:64
+#: src/Models/Dev.php:69
 msgid "Disclaimers."
 msgstr "Отказ от отговорност."
 
-#: src/Models/Dev.php:64
+#: src/Models/Dev.php:69
 msgid ""
 "This plugin or website cannot guarantee the accuracy of the exchange rates "
 "displayed. You should confirm current rates before making any transactions "
@@ -1848,6 +1866,12 @@ msgstr ""
 "Този плъгин или уебсайт не може да гарантира точността на показаните обменни "
 "курсове. Трябва да потвърдите текущите курсове, преди да извършвате "
 "транзакции, които могат да бъдат засегнати от промени в обменните курсове."
+
+#: src/Models/Dev.php:70
+msgid ""
+"You can install this WP plugin on your website from the WordPress official "
+"website:"
+msgstr ""
 
 #: src/Models/Flags.php:23
 msgid "None"
@@ -1868,226 +1892,6 @@ msgstr "Кръгови"
 #: src/Models/Flags.php:27
 msgid "Emoji"
 msgstr "Емотикони"
-
-#: src/Models/Sources.php:12
-msgid "CurrencyRate.Today"
-msgstr "CurrencyRate.Today"
-
-#: src/Models/Sources.php:13
-msgid "The Central Bank of Bosnia and Herzegovina"
-msgstr "Централната банка на Босна и Херцеговина"
-
-#: src/Models/Sources.php:14
-msgid "Central Bank of Egypt"
-msgstr "Централна банка на Египет"
-
-#: src/Models/Sources.php:15
-msgid "Bangladesh Bank"
-msgstr "Банка на Бангладеш"
-
-#: src/Models/Sources.php:16
-msgid "Central Bank of Bahrain"
-msgstr "Централна банка на Бахрейн"
-
-#: src/Models/Sources.php:17
-msgid "Central Bank of the Islamic Republic of Iran"
-msgstr "Централна банка на Ислямска република Иран"
-
-#: src/Models/Sources.php:18
-msgid "National Bank of Moldova"
-msgstr "Национална банка на Молдова"
-
-#: src/Models/Sources.php:19
-msgid "Central Bank of Turkmenistan"
-msgstr "Централна банка на Туркменистан"
-
-#: src/Models/Sources.php:20
-msgid "Bank of Mexico"
-msgstr "Банка на Мексико"
-
-#: src/Models/Sources.php:21
-msgid "Central Bank of Argentina (uva)"
-msgstr "Централна банка на Аржентина (uva)"
-
-#: src/Models/Sources.php:22
-msgid "Central Bank of Chile"
-msgstr "Централна банка на Чили"
-
-#: src/Models/Sources.php:23
-msgid "Central Bank of Argentina (wholesale)"
-msgstr "Централна банка на Аржентина (на едро)"
-
-#: src/Models/Sources.php:24
-msgid "Central Bank of Argentina (retail)"
-msgstr "Централна банка на Аржентина (на дребно)"
-
-#: src/Models/Sources.php:25
-msgid "Bank of Canada"
-msgstr "Банка на Канада"
-
-#: src/Models/Sources.php:26
-msgid "Central bank of Venezuela"
-msgstr "Централна банка на Венецуела"
-
-#: src/Models/Sources.php:27
-msgid "Central Bank of Cuba"
-msgstr "Централна банка на Куба"
-
-#: src/Models/Sources.php:28
-msgid "Nepal Rastra bank"
-msgstr "Непалска банка Раста"
-
-#: src/Models/Sources.php:29
-msgid "Bank of Mexico (FIX)"
-msgstr "Банка на Мексико (FIX)"
-
-#: src/Models/Sources.php:30
-msgid "Central Bank of Iceland"
-msgstr "Централна банка на Исландия"
-
-#: src/Models/Sources.php:31
-msgid "Central Bank of Tunisia"
-msgstr "Централна банка на Тунис"
-
-#: src/Models/Sources.php:32
-msgid "Transnistrian Republican Bank"
-msgstr "Приднестровска републиканска банка"
-
-#: src/Models/Sources.php:33
-msgid "Bulgarian National Bank"
-msgstr "Българска народна банка"
-
-#: src/Models/Sources.php:34
-msgid "European Central Bank"
-msgstr "Европейска централна банка"
-
-#: src/Models/Sources.php:35
-msgid "Central Bank of the UAE"
-msgstr "Централна банка на ОАЕ"
-
-#: src/Models/Sources.php:36
-msgid "National Bank of Kazakhstan"
-msgstr "Национална банка на Казахстан"
-
-#: src/Models/Sources.php:37
-msgid "Danmarks Nationalbank"
-msgstr "Националната банка на Дания"
-
-#: src/Models/Sources.php:38
-msgid "The Central Bank of the Russian Federation"
-msgstr "Централната банка на Руската федерация"
-
-#: src/Models/Sources.php:39
-msgid "National Bank of Tajikistan"
-msgstr "Национална банка на Таджикистан"
-
-#: src/Models/Sources.php:40
-msgid "The National Bank of Georgia"
-msgstr "Националната банка на Грузия"
-
-#: src/Models/Sources.php:41
-msgid "National Bank of Ukraine"
-msgstr "Национална банка на Украйна"
-
-#: src/Models/Sources.php:42
-msgid "Central Bank of the Republic of Turkey"
-msgstr "Централна банка на Република Турция"
-
-#: src/Models/Sources.php:43
-msgid "Czech National Bank"
-msgstr "Чешка национална банка"
-
-#: src/Models/Sources.php:44
-msgid "BANK AL-MAGHRIB"
-msgstr "БАНКА АЛ-МАГРИБ"
-
-#: src/Models/Sources.php:45
-msgid "Croatian National Bank"
-msgstr "Хърватска народна банка"
-
-#: src/Models/Sources.php:46
-msgid "Bank of Thailand"
-msgstr "Банка на Тайланд"
-
-#: src/Models/Sources.php:47
-msgid "Riksbank"
-msgstr "Риксбанк"
-
-#: src/Models/Sources.php:48
-msgid "National Bank of Romania"
-msgstr "Национална банка на Румъния"
-
-#: src/Models/Sources.php:49
-msgid "Polish National Bank"
-msgstr "Полска национална банка"
-
-#: src/Models/Sources.php:50
-msgid "Bank of Israel"
-msgstr "Банка на Израел"
-
-#: src/Models/Sources.php:51
-msgid "Hungarian National Bank"
-msgstr "Унгарска национална банка"
-
-#: src/Models/Sources.php:52
-msgid "Swiss National Bank"
-msgstr "Швейцарска национална банка"
-
-#: src/Models/Sources.php:53
-msgid "Central Bank of the Republic of China"
-msgstr "Централна банка на Република Китай"
-
-#: src/Models/Sources.php:54
-msgid "Central Bank of the Philippines"
-msgstr "Централна банка на Филипините"
-
-#: src/Models/Sources.php:55
-msgid "Financial Benchmarks India"
-msgstr "Финансови показатели Индия"
-
-#: src/Models/Sources.php:56
-msgid "Bank of England"
-msgstr "Банка на Англия"
-
-#: src/Models/Sources.php:57
-msgid "National Bank of Ethiopia"
-msgstr "Национална банка на Етиопия"
-
-#: src/Models/Sources.php:58
-msgid "Royal Monetary Authority of Bhutan"
-msgstr "Кралски паричен орган на Бутан"
-
-#: src/Models/Sources.php:59
-msgid "Central Bank of the Republic of Azerbaijan"
-msgstr "Централна банка на Република Азербайджан"
-
-#: src/Models/Sources.php:60
-msgid "Reserve Bank of Australia"
-msgstr "Резервна банка на Австралия"
-
-#: src/Models/Sources.php:61
-msgid "The Central Bank of the Republic of Uzbekistan"
-msgstr "Централната банка на Република Узбекистан"
-
-#: src/Models/Sources.php:62
-msgid "Central Bank of Nigeria"
-msgstr "Централна банка на Нигерия"
-
-#: src/Models/Sources.php:63
-msgid "Bank of Cambodia"
-msgstr "Банка на Камбоджа"
-
-#: src/Models/Sources.php:64
-msgid "Monetary Authority of Singapore"
-msgstr "Паричните власти на Сингапур"
-
-#: src/Models/Sources.php:65
-msgid "Bank of Albania"
-msgstr "Банка на Албания"
-
-#: src/Models/Sources.php:66
-msgid "Central Bank of Myanmar"
-msgstr "Централна банка на Мианмар"
 
 #: src/Models/TableColumns.php:12
 msgid "Currency col:"
@@ -2231,28 +2035,3 @@ msgstr "Заглавки на таблици"
 #: src/Widgets/Table.php:230
 msgid "Show table header"
 msgstr "Показване на заглавката на таблицата"
-
-#. Plugin Name of the plugin/theme
-msgid "Exchange Rates"
-msgstr "Валутни курсове"
-
-#. Plugin URI of the plugin/theme
-msgid "https://wordpress.org/plugins/exchange-rates/"
-msgstr "https://wordpress.org/plugins/exchange-rates/"
-
-#. Description of the plugin/theme
-msgid ""
-"❤️‍ It is a Currency Converter & Exchange Rates Widgets, easy-to-use, with "
-"beautiful UI. Included rates of 55 world banks."
-msgstr ""
-"❤️‍ Това е приспособления за конвертор на валута и обменни курсове, лесни за "
-"използване, с красив потребителски интерфейс. Включени тарифи на 55 световни "
-"банки."
-
-#. Author of the plugin/theme
-msgid "CurrencyRate.today"
-msgstr "CurrencyRate.today"
-
-#. Author URI of the plugin/theme
-msgid "https://currencyrate.today/"
-msgstr "https://currencyrate.today/"

@@ -2,34 +2,38 @@
 Contributors: falselight
 Tags: currency converter, currency conversion, currency exchange, exchange rates, currencies, euro, dollar, 
 Requires at least: 5.4
+Requires PHP: 5.4
 Tested up to: 6.3
-Stable tag: 1.0.4
-License: GPLv2 or later
+Stable tag: 1.1.0
+License: MIT
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-❤️‍ It is a Currency Converter & Exchange Rates Widgets, easy-to-use, with beautiful UI. Included rates of 58 world banks.
+❤️‍ It is a Currency Converter & Exchange Rates Widgets, easy-to-use, with beautiful UI. Included rates of 84 world banks (sources).
 
 == 📌 About ==
 
-Simple and powerful real-time Currency Converter and Exchange Rates widgets for your website/blog or e-commerce. Included exchange rates data, from 55 central banks of the world.
+Simple and powerful real-time Currency Converter and Exchange Rates widgets for your website/blog or e-commerce. Included exchange rates data, from 84 (sources) central banks of the world.
 
 [DEMO👀](https://yuri.ws/2022/08/14/privatbank-currency-exchange-rates/)
 
 Video demonstration of the settings and capabilities of the plugin.
 [youtube https://www.youtube.com/watch?v=FTxvE9oeDyU]
 
-📩 Feel free, write if you will have any questions: [Online support](https://t.me/converter_support)
+📩 Feel free, write if you will have any questions: [online support](https://wordpress.org/support/plugin/exchange-rates/)
+⭐️ Please, don't forget to [RATE the plugin](https://wordpress.org/support/plugin/exchange-rates/reviews/#new-post). 🙏 This will influence future development.
 
-= ⭐️ FEATURES ⭐️ =
+= 🪄 FEATURES 🪄 =
 
-- 200+ [Currencies](https://currencyrate.today/different-currencies) and Popular [CryptoCurrencies](https://currencyrate.today/other);
-- Currency exchange rate data from 55 central banks of the world;
-- Updates automatically (per hour by WordPress Cron);
-- Flexible design and settings, easy to adapt to your style;
-- Types of currency icons: rectangular, square, circler;
-- Real-time conversion;
-- Easy-to-use;
-- Our plugin will complement your site and keep your users engaged.
+☑️ 200+ [Currencies](https://currencyrate.today/different-currencies) and Popular [CryptoCurrencies](https://currencyrate.today/other);
+☑️ Currency exchange rate data from 84 central banks of the world;
+☑️ Including: black markets, dollar blue etc., [sources](https://api-bank.fex.to/);
+☑️ Updates automatically (per hour by WordPress Cron);
+☑️ Flexible design and settings, easy to adapt to your style;
+☑️ Types of currency icons: rectangular, square, circler;
+☑️ Real-time conversion;
+☑️ Easy-to-use;
+☑️ Free forever;
+☑️ Our plugin will complement your site and keep your users engaged.
 
 
 == 📌 Widgets ==
@@ -49,66 +53,90 @@ Video demonstration of the settings and capabilities of the plugin.
 
 We are collect data from multiple data sources and store them on our server, [https://api-bank.fex.to/](https://api-bank.fex.to/). This plugin retrieve data  one request per hour by WordPress Cron. Our public API don't require any keys or passwords. Data providers, such as:
 
-1. 🇲🇲 MM Central Bank of Myanmar
-2. 🏴 XX CurrencyRate.Today
-3. 🇪🇺 EU European Central Bank
-4. 🇩🇰 DK Danmarks Nationalbank
-5. 🇦🇪 AE Central Bank of the UAE
-6. 🇦🇺 AU Reserve Bank of Australia
-7. 🇦🇿 AZ Central Bank of the Republic of Azerbaijan
-8. 🇧🇩 BD Bangladesh Bank
-9. 🇧🇬 BG Bulgarian National Bank
-10. 🇨🇦 CA Bank of Canada
-11. 🇨🇭 CH Swiss National Bank
-12. 🇨🇺 CU Central Bank of Cuba
-13. 🇪🇬 EG Central Bank of Egypt
-14. 🇨🇿 CZ Czech National Bank
-15. 🇪🇹 ET National Bank of Ethiopia
-16. 🇬🇧 GB Bank of England
-17. 🇭🇷 HR Croatian National Bank
-18. 🇮🇱 IL Bank of Israel
-19. 🇮🇳 IN Financial Benchmarks India
-20. 🇮🇷 IR Central Bank of the Islamic Republic of Iran
-21. 🇮🇸 IS Central Bank of Iceland
-22. 🇰🇿 KZ National Bank of Kazakhstan
-23. 🇲🇩 MD National Bank of Moldova
-24. 🇻🇪 VE Central bank of Venezuela
-25. 🇺🇿 UZ The Central Bank of the Republic of Uzbekistan
-26. 🇺🇦 UA PrivatBank
-27. 🇺🇦 UA National Bank of Ukraine
-28. 🇹🇷 TR Central Bank of the Republic of Turkey
-29. 🇹🇼 TW Central Bank of the Republic of China
-30. 🇸🇬 SG Monetary Authority of Singapore
-31. 🇷🇺 RU The Central Bank of the Russian Federation
-32. 🇳🇵 NP Nepal Rastra bank
-33. 🇲🇽 MX Bank of Mexico
-34. 🇹🇲 TM Central Bank of Turkmenistan
-35. 🇹🇯 TJ National Bank of Tajikistan
-36. 🇲🇦 MA BANK AL-MAGHRIB
-37. 🇹🇭 TH Bank of Thailand
-38. 🇧🇭 BH Central Bank of Bahrain
-39. 🏴 XX Transnistrian Republican Bank
-40. 🇹🇳 TN Central Bank of Tunisia
-41. 🇨🇱 CL Central Bank of Chile
-42. 🇳🇬 NG Central Bank of Nigeria
-43. 🇰🇭 KH Bank of Cambodia
-44. 🇧🇹 BT Royal Monetary Authority of Bhutan
-45. 🇦🇷 AR Central Bank of Argentina (retail)
-46. 🇵🇭 PH Central Bank of the Philippines
-47. 🇬🇪 GE The National Bank of Georgia
-48. 🇷🇴 RO National Bank of Romania
-49. 🇸🇪 SE Riksbank
-50. 🇭🇺 HU Hungarian National Bank
-51. 🇦🇷 AR Central Bank of Argentina (uva)
-52. 🇦🇷 AR Central Bank of Argentina (wholesale)
-53. 🇧🇦 BA The Central Bank of Bosnia and Herzegovina
-54. 🇦🇱 AL Bank of Albania
-55. 🇧🇾 BY National Bank of the Republic of Belarus (Belta)
-56. 🇲🇽 MX Bank of Mexico (FIX)
-57. 🇵🇱 PL Polish National Bank
-58. 🇰🇷 KR Seoul Money Brokerage Services
-59. 🏴 OECS Eastern Caribbean Central Bank
-60. 🇸🇸 SS Bank of South Sudan
+1. 🇦🇪 AE Central Bank of the UAE
+2. 🇦🇱 AL Bank of Albania
+3. 🇦🇷 AR Central Bank of Argentina (retail)
+4. 🇦🇷 AR Central Bank of Argentina (uva)
+5. 🇦🇷 AR Central Bank of Argentina (wholesale)
+6. 🇦🇷 AR Cronista Dollar Blue
+7. 🇦🇺 AU Reserve Bank of Australia
+8. 🇦🇿 AZ Central Bank of the Republic of Azerbaijan
+9. 🇧🇦 BA The Central Bank of Bosnia and Herzegovina
+10. 🇧🇩 BD Bangladesh Bank
+11. 🇧🇬 BG Bulgarian National Bank
+12. 🇧🇭 BH Central Bank of Bahrain
+13. 🇧🇷 BR Banco Central do Brasil (USD)
+14. 🇧🇹 BT Royal Monetary Authority of Bhutan
+15. 🇧🇾 BY National Bank of the Republic of Belarus (Belta)
+16. 🇨🇦 CA Bank of Canada
+17. 🇨🇭 CH Swiss National Bank
+18. 🇨🇱 CL Central Bank of Chile
+19. 🇨🇺 CU Central Bank of Cuba
+20. 🇨🇿 CZ Czech National Bank
+21. 🇩🇰 DK Danmarks Nationalbank
+22. 🇩🇿 DZ Crédit Populaire d’Algérie
+23. 🇩🇿 DZ Devise Square (Black Market)
+24. 🇪🇬 EG Central Bank of Egypt
+25. 🇪🇹 ET National Bank of Ethiopia
+26. 🇪🇺 EU European Central Bank
+27. 🇬🇧 GB Bank of England
+28. 🇬🇪 GE The National Bank of Georgia
+29. 🇭🇺 HU Hungarian National Bank
+30. 🇮🇱 IL Bank of Israel
+31. 🇮🇳 IN Financial Benchmarks India
+32. 🇮🇸 IS Central Bank of Iceland
+33. 🇰🇭 KH Bank of Cambodia
+34. 🇰🇷 KR Seoul Money Brokerage Services
+35. 🇰🇿 KZ National Bank of Kazakhstan
+36. 🇱🇧 LB Bank of Lebanon
+37. 🇱🇧 LB Lebanese Lira Black Market
+38. 🇱🇧 LB Lebanese Lira Sayrafa Rate
+39. 🇲🇦 MA BANK AL-MAGHRIB
+40. 🇲🇩 MD National Bank of Moldova
+41. 🇲🇲 MM Central Bank of Myanmar
+42. 🇲🇽 MX Bank of Mexico
+43. 🇲🇽 MX Bank of Mexico (FIX)
+44. 🇳🇬 NG Central Bank of Nigeria
+45. 🇳🇬 NG Naira Black Market Exchange Rates Today
+46. 🇳🇵 NP Nepal Rastra bank
+47. 🇵🇪 PE Cambi
+48. 🇵🇪 PE Cambia FX
+49. 🇵🇪 PE Cambix
+50. 🇵🇪 PE Dollar House
+51. 🇵🇪 PE Hir Power
+52. 🇵🇪 PE Instakash FX
+53. 🇵🇪 PE oKane Cambio Online
+54. 🇵🇪 PE Roblex
+55. 🇵🇪 PE Srcambio
+56. 🇵🇪 PE TKambio
+57. 🇵🇪 PE Yanki
+58. 🇵🇭 PH Central Bank of the Philippines
+59. 🇵🇱 PL Polish National Bank
+60. 🇷🇴 RO Banca Transilvania
+61. 🇷🇴 RO National Bank of Romania
+62. 🇷🇸 RS National Bank of Serbia
+63. 🇷🇺 RU The Central Bank of the Russian Federation
+64. 🇸🇪 SE Riksbank
+65. 🇸🇬 SG Monetary Authority of Singapore
+66. 🇸🇸 SS Bank of South Sudan
+67. 🇹🇭 TH Bank of Thailand
+68. 🇹🇯 TJ National Bank of Tajikistan
+69. 🇹🇲 TM Central Bank of Turkmenistan
+70. 🇹🇳 TN Central Bank of Tunisia
+71. 🇹🇷 TR Central Bank of the Republic of Turkey
+72. 🇹🇼 TW Central Bank of the Republic of China
+73. 🇺🇦 UA Minfin Blackmarket USD
+74. 🇺🇦 UA Monobank
+75. 🇺🇦 UA National Bank of Ukraine
+76. 🇺🇦 UA PrivatBank
+77. 🇺🇿 UZ The Central Bank of the Republic of Uzbekistan
+78. 🇻🇪 VE Central bank of Venezuela
+79. 🇻🇳 VN Vietcombank
+80. 🇿🇦 ZA South African Reserve Bank
+81. 🏴 OECS Eastern Caribbean Central Bank
+82. 🏴 XX CurrencyRate.Today
+83. 🏴 XX Transnistrian Republican Bank
+84. 🏴 XX West African Monetary Agency
 
 = 💲 Supported Currencies 💲 =
 
@@ -130,8 +158,6 @@ We are collect data from multiple data sources and store them on our server, [ht
 - Belize Dollar
 - Bermudian Dollar
 - Bhutanese Ngultrum
-- Binance Coin
-- BitShares
 - Bitcoin
 - Boliviano
 - Botswana Pula
@@ -161,12 +187,8 @@ We are collect data from multiple data sources and store them on our server, [ht
 - Cuban Peso
 - Czech Koruna
 - Danish Krone
-- Dash
 - Djibouti Franc
-- Doge
 - Dominican Peso
-- EAC
-- EMC
 - East Caribbean Dollar
 - Egyptian Pound
 - El Salvador Colon
@@ -174,7 +196,6 @@ We are collect data from multiple data sources and store them on our server, [ht
 - Ethereum
 - Ethiopian Birr
 - Euro  
-- FCT
 - Falkland Islands Pound
 - Fiji Dollar
 - Gambian Dalasi
@@ -211,7 +232,6 @@ We are collect data from multiple data sources and store them on our server, [ht
 - Liberian Dollar
 - Libyan Dinar
 - Linden Dollar
-- Litecoin
 - Macanese Pataca
 - Macedonian Denar
 - Malagasy Ariary
@@ -223,14 +243,10 @@ We are collect data from multiple data sources and store them on our server, [ht
 - Mauritius Rupee
 - Mexican Peso
 - Moldovan Leu
-- Monero
 - Mongolian Tugrik
 - Moroccan Dirham
 - Mozambique Metical
 - Myanmar Kyat
-- NMC
-- NVC
-- NXT
 - Namibia Dollar
 - Nepalese Rupee
 - New Taiwan Dollar
@@ -238,7 +254,6 @@ We are collect data from multiple data sources and store them on our server, [ht
 - Nigerian Naira
 - North Korean Won
 - Norwegian Krone
-- PPC
 - Pakistani Rupee
 - Palladium (ounce)
 - Panamanian Balboa
@@ -252,11 +267,9 @@ We are collect data from multiple data sources and store them on our server, [ht
 - Qatari Rial
 - Renminbi
 - Rial Omani
-- Ripple
 - Romanian Leu
 - Russian Ruble
 - Rwanda Franc
-- STR
 - Saint Helena Pound
 - Samoan Tala
 - Sao Tomean Dobra
@@ -296,15 +309,14 @@ We are collect data from multiple data sources and store them on our server, [ht
 - VEF BLKMKT
 - VEF DICOM
 - VEF DIPRO
-- VTC
 - Vanuatu Vatu
 - Venezuelan Bolivar
 - Vietnamese Dong
 - W-African Unit of Account
-- XPM
 - Yemeni Rial
 - Zambian Kwacha
 - Zimbabwean Dollar
+- ARS blue dollar
 
 
 == 📌 Installation ==
@@ -333,6 +345,17 @@ We are collect data from multiple data sources and store them on our server, [ht
 3. Choise "Exchange Rates & Currency Converter - Widgets" zip archive and press button "Install Now".
 4. Add widgets on yourdomain.com/wp-admin/widgets.php page.
 
+== Frequently Asked Questions ==
+
+= ⏲️ How often is the data updated? =
+
+Each hour.
+
+= 💽 Data provider? =
+
+Data is collected and analyzed from various 🗄️ [sources](https://api-bank.fex.to/). 
+The main data hub is the website [CurrencyRate](https://currencyrate.today/).
+
 == Screenshots ==
 
 1. screenshot-1.png - Currency Table Widget (Exchange Rates) with circular icons
@@ -349,6 +372,16 @@ We are collect data from multiple data sources and store them on our server, [ht
 1. screenshot-12.png - Plugin settings page
 
 == Changelog ==
+
+= 1.1.0 =
+* Added some brand-new sources, included: black markets, blue dollar etc.
+* Devises du Square Port-Saïd à Alger
+* Dólar Blue
+* Black Market Hryvnia
+* Black Market Naira
+* Sayrafa Rate LBP
+* Removed names of banks for translations (nationals names only)
+* Minor Bug Fix
 
 = 1.0.4 =
 * Fixed compatibility with other plugins (thank you for bug report @denver28)
@@ -370,6 +403,9 @@ We are collect data from multiple data sources and store them on our server, [ht
 * First release.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Update
 
 = 1.0.4 =
 Update

@@ -38,7 +38,7 @@ class SourceTable
                 (isset($get_sources[$value['source']])) ? esc_attr($get_sources[$value['source']]['name']) : esc_attr($value['source']),
                 '<code>'.esc_html($value['source']).'</code>',
                 '<code>'.esc_html($value['base']).'</code>',
-                esc_html(get_date_from_gmt($value['lastupdate'], 'Y-m-d H:i:s')),
+                esc_html(gmdate('Y-m-d H:i:s', $value['lastupdate'])),
             ]);
         }
 
