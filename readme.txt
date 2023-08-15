@@ -1,11 +1,11 @@
 === Exchange Rates ===
 Contributors: falselight
 Tags: currency converter, currency conversion, currency exchange, exchange rates, currencies, euro, dollar, 
-Requires at least: 5.4
-Requires PHP: 5.4
+Requires at least: 3.1
+Requires PHP: 5.3
 Tested up to: 6.3
-Stable tag: 1.1.3
-License: MIT
+Stable tag: 1.1.4
+License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 ❤️‍ It is a Currency Converter & Exchange Rates Widgets, easy-to-use, with beautiful UI. Included rates of 84 world banks (sources).
@@ -33,6 +33,7 @@ Video demonstration of the settings and capabilities of the plugin.
 ☑️ Real-time conversion;
 ☑️ Easy-to-use;
 ☑️ Free forever;
+☑️ UpTime 99.99%;
 ☑️ Our plugin will complement your site and keep your users engaged.
 
 
@@ -373,6 +374,9 @@ The main data hub is the website [CurrencyRate](https://currencyrate.today/).
 
 == Changelog ==
 
+= 1.1.4 =
+* Minor Bug Fix
+
 = 1.1.3 =
 * Fixed short code generator
 
@@ -412,6 +416,9 @@ The main data hub is the website [CurrencyRate](https://currencyrate.today/).
 * First release.
 
 == Upgrade Notice ==
+
+= 1.1.4 =
+Update
 
 = 1.1.3 =
 Update

@@ -13,17 +13,17 @@ Plugin URI: https://wordpress.org/plugins/exchange-rates/
 Description: ❤️‍ It is a Currency Converter & Exchange Rates Widgets, easy-to-use, with beautiful UI. Included rates of 84 world banks (sources).
 Author: CurrencyRate.today
 Author URI: https://currencyrate.today/
-Version: 1.1.3
+Version: 1.1.4
 Text Domain: exchange-rates
 Domain Path: /languages
-Requires at least: 5.4
-Requires PHP: 5.4
+Requires at least: 3.1
+Requires PHP: 5.3
 Tested up to: 6.3
 License: GPLv2 or later
 */
 
 /**
- * @version 1.1.3
+ * @version 1.1.4
  */
 require_once 'vendor/autoload.php';
 
