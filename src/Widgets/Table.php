@@ -128,7 +128,7 @@ class Table extends \WP_Widget
             array_pop($currency_list);
             array_unshift($currency_list, $first_element);
         } ?>
-    
+        <div id="plugin-<?php echo Plugin::PLUGIN_SLUG; ?>-admin">
         <fieldset style="padding:5px 15px;margin-bottom:15px">
         <legend><?php esc_html_e('Currency', 'exchange-rates'); ?></legend>
         <p>
@@ -263,7 +263,8 @@ class Table extends \WP_Widget
         <input type="hidden" name="id" value="<?php echo esc_html(time()); ?>">
 		<textarea name="shortcode-generator" style="width:100%" rows="8" onclick="this.focus();this.select()" readonly></textarea>
         <div style="float:right"><button class="button button-primary" disabled><?php esc_html_e('Generate', 'exchange-rates'); ?></button></div>
-		<?php
+        </div>
+        <?php
     }
 
     private function _merge_instance_with_default_instance($instance)

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Exchange Rates\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/trunk\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/exchange-rates\n"
 "POT-Creation-Date: 2023-08-15T18:21:07+00:00\n"
 "PO-Revision-Date: 2023-08-15 21:22+0300\n"
 "Last-Translator: \n"
@@ -23,6 +23,7 @@ msgstr ""
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.min.js\n"
 "X-Poedit-SearchPathExcluded-1: vendor\n"
+"X-Domain: exchange-rates\n"
 
 #. Plugin Name of the plugin
 msgid "Exchange Rates"

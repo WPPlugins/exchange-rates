@@ -12,7 +12,7 @@ jQuery(document).ready(function() {
             }
         });
     }
-    jQuery('#plugin-exchange-rates-admin').on('input', 'input[type="range"]', function() {
+    jQuery(document).on('input', '#plugin-exchange-rates-admin input[type="range"]', function() {
         console.log("#" + jQuery(this).attr('id') + '-show');
         jQuery("#" + jQuery(this).attr('id') + '-show').html(jQuery(this).val());
     });
@@ -86,17 +86,18 @@ jQuery(document).ready(function() {
 
         if (jQuery(_this).find('select[multiple="multiple"] option:selected').length > 0 ||
             jQuery(_this).find('select[multiple="multiple"]').length === 0) {
-            jQuery(_this).find('button').removeAttr('disabled');
-            jQuery(_this).find('textarea[name="shortcode-generator"]').text(line);
+            jQuery(_this).find('button').prop("disabled", false);
+            jQuery(_this).find('textarea[name="shortcode-generator"]').val(line);
         }
     }
-    jQuery('#plugin-exchange-rates-admin').on("input click", 'form', function(event) {
-        console.log(event);
+    jQuery(document).on("input click", '#plugin-exchange-rates-admin', function(event) {
+        var _this = this.closest('form');
+
         if (jQuery(event.target).prop("tagName") === 'BUTTON') {
             event.preventDefault();
         }
         if (jQuery(event.target).prop("tagName") !== 'TEXTAREA') {
-            dejurinExchangeRates_ShortcodeGenerator(this);
+            dejurinExchangeRates_ShortcodeGenerator(_this);
         }
     });
     var _form = 'form';
