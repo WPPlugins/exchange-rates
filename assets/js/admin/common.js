@@ -12,7 +12,7 @@ jQuery(document).ready(function() {
             }
         });
     }
-    jQuery(document).on('input', '#plugin-exchange-rates-admin input[type="range"]', function() {
+    jQuery('#plugin-exchange-rates-admin input[type="range"]').on('input', function() {
         console.log("#" + jQuery(this).attr('id') + '-show');
         jQuery("#" + jQuery(this).attr('id') + '-show').html(jQuery(this).val());
     });
@@ -92,6 +92,10 @@ jQuery(document).ready(function() {
     }
     jQuery(document).on("input click", '#plugin-exchange-rates-admin', function(event) {
         var _this = this.closest('form');
+
+        if (_this === null) {
+            _this = jQuery('form[data-shortcode-generator]');
+        }
 
         if (jQuery(event.target).prop("tagName") === 'BUTTON') {
             event.preventDefault();

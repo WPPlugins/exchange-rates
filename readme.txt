@@ -4,7 +4,7 @@ Tags: currency converter, currency conversion, currency exchange, exchange rates
 Requires at least: 5.4
 Requires PHP: 5.4
 Tested up to: 6.3
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: MIT
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -373,6 +373,9 @@ The main data hub is the website [CurrencyRate](https://currencyrate.today/).
 
 == Changelog ==
 
+= 1.1.3 =
+* Fixed short code generator
+
 = 1.1.2 =
 * Fixed classic widget generator
 
@@ -409,6 +412,9 @@ The main data hub is the website [CurrencyRate](https://currencyrate.today/).
 * First release.
 
 == Upgrade Notice ==
+
+= 1.1.3 =
+Update
 
 = 1.1.2 =
 Update
