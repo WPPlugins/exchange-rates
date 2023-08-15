@@ -4,7 +4,7 @@ Tags: currency converter, currency conversion, currency exchange, exchange rates
 Requires at least: 5.4
 Requires PHP: 5.4
 Tested up to: 6.3
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: MIT
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -373,6 +373,9 @@ The main data hub is the website [CurrencyRate](https://currencyrate.today/).
 
 == Changelog ==
 
+= 1.1.1 =
+* Fixed style compatibility
+
 = 1.1.0 =
 * Added some brand-new sources, included: black markets, blue dollar etc.
 * Devises du Square Port-Saïd à Alger
@@ -403,6 +406,9 @@ The main data hub is the website [CurrencyRate](https://currencyrate.today/).
 * First release.
 
 == Upgrade Notice ==
+
+= 1.1.1 =
+Update
 
 = 1.1.0 =
 Update

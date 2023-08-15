@@ -28,7 +28,7 @@ class Dev
         $_base_currency = 'USD' === $base_currency && is_null($quote_currency) ? 'usd' : strtolower($base_currency);
         $_quote_currency = !is_null($quote_currency) && $base_currency !== $quote_currency ? strtolower($quote_currency) : '';
 
-        $html = '<div class="exchange-rates d-flex exchange-rates-caption">';
+        $html = '<div class="cr-'.Plugin::PLUGIN_SLUG.'"><div class="exchange-rates d-flex exchange-rates-caption">';
 
         if (1 === $dev) {
             $template = '%1$s&nbsp;&middot;&nbsp;<a href="'
@@ -68,7 +68,7 @@ class Dev
                 .'</div>'
                 .'<div><small><b>'.esc_html__('Disclaimers.', 'exchange-rates').'</b> '.esc_html__('This plugin or website cannot guarantee the accuracy of the exchange rates displayed. You should confirm current rates before making any transactions that could be affected by changes in the exchange rates.', 'exchange-rates').'</small></div>'
                 .'<div>⚡<small>'.esc_html__('You can install this WP plugin on your website from the WordPress official website:', 'exchange-rates').' <a href="https://wordpress.org/plugins/exchange-rates/" target="_blank" rel="noreferrer noopener nofollow"><b>Exchange Rates</b></a></small>🚀</div>'
-                .'</div>';
+                .'</div></div>';
 
         return $html;
     }

@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Exchange Rates\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/exchange-rates\n"
-"POT-Creation-Date: 2023-08-15T17:17:09+00:00\n"
-"PO-Revision-Date: 2023-08-15 20:24+0300\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/trunk\n"
+"POT-Creation-Date: 2023-08-15T18:21:07+00:00\n"
+"PO-Revision-Date: 2023-08-15 21:21+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: bg_BG\n"
@@ -36,8 +36,8 @@ msgid ""
 "❤️‍ It is a Currency Converter & Exchange Rates Widgets, easy-to-use, with "
 "beautiful UI. Included rates of 84 world banks (sources)."
 msgstr ""
-"❤️‍ Това е конвертор на валута и валутни курсове Уиджети, лесни за използване, "
-"с красив потребителски интерфейс. Включени са курсовете на 84 световни банки "
+"❤️‍ Това е конвертор на валута и валутни курсове Уиджети, лесни за използване, с "
+"красив потребителски интерфейс. Включени са курсовете на 84 световни банки "
 "(източници)."
 
 #. Author of the plugin
@@ -92,13 +92,11 @@ msgstr "Не е получена информация"
 msgid "Rate (today)"
 msgstr "Курсове (днес)"
 
-#: src/Admin/Settings/General/Page.php:55
-#: src/Admin/Settings/General/Page.php:66
+#: src/Admin/Settings/General/Page.php:55 src/Admin/Settings/General/Page.php:66
 msgid "Check Date"
 msgstr "Дата на проверка"
 
-#: src/Admin/Settings/General/Page.php:56
-#: src/Admin/Settings/General/Page.php:67
+#: src/Admin/Settings/General/Page.php:56 src/Admin/Settings/General/Page.php:67
 msgid "Local Date"
 msgstr "Местна дата"
 
@@ -146,8 +144,7 @@ msgstr "Валутна таблица"
 
 #: src/Admin/Settings/General/Page.php:94
 msgid ""
-"List of currencies that are supported by the current exchange rate data "
-"source."
+"List of currencies that are supported by the current exchange rate data source."
 msgstr ""
 "Списък с валути, които се поддържат от текущия източник на данни за обменния "
 "курс."
@@ -210,8 +207,8 @@ msgstr ""
 
 #: src/Admin/Settings/General/Page.php:211
 msgid ""
-"Universal widget, it can be used on travel and property website/blog, as "
-"well as online stores."
+"Universal widget, it can be used on travel and property website/blog, as well "
+"as online stores."
 msgstr ""
 "Универсална джаджа, може да се използва в уебсайт/блог за пътувания и имоти, "
 "както и в онлайн магазини."
@@ -240,12 +237,11 @@ msgstr "Бадж е прост списък с обменни курсове."
 #: src/Admin/Settings/General/Page.php:222
 msgid ""
 "An excellent shortcode that can be used in international online stores. With "
-"ease you can add a list of prices in different currencies to the product "
-"page."
+"ease you can add a list of prices in different currencies to the product page."
 msgstr ""
-"Отличен кратък код, който може да се използва в международни онлайн "
-"магазини. С лекота можете да добавите списък с цени в различни валути към "
-"продуктовата страница."
+"Отличен кратък код, който може да се използва в международни онлайн магазини. "
+"С лекота можете да добавите списък с цени в различни валути към продуктовата "
+"страница."
 
 #: src/Admin/Settings/General/Page.php:225
 msgid "How to install widget?"
@@ -332,8 +328,8 @@ msgid ""
 "Different data providers may provide different sets of currencies and their "
 "prices. We recommend you select local data provider."
 msgstr ""
-"Различните доставчици на данни могат да предоставят различни набори от "
-"валути и техните цени. Препоръчваме ви да изберете местен доставчик на данни."
+"Различните доставчици на данни могат да предоставят различни набори от валути "
+"и техните цени. Препоръчваме ви да изберете местен доставчик на данни."
 
 #: src/Admin/Settings/General/Sections/SourceTable.php:25
 msgid "Item"
@@ -1923,9 +1919,9 @@ msgid ""
 "source of currency rates, where there was not the desired currency that you "
 "selected before."
 msgstr ""
-"Грешка: Проверете параметрите на джаджа или кратък код. Вероятно сте "
-"променили източника на валутните курсове, където не е имало желаната валута, "
-"която сте избрали преди."
+"Грешка: Проверете параметрите на джаджа или кратък код. Вероятно сте променили "
+"източника на валутните курсове, където не е имало желаната валута, която сте "
+"избрали преди."
 
 #: src/Shortcodes/CurrencyTable.php:40 src/Widgets/Table.php:292
 msgid "Code"
@@ -1990,11 +1986,10 @@ msgstr "Ако имате нужда само от джаджа, игнорир�
 
 #: src/Widgets/Converter.php:163 src/Widgets/Table.php:262
 msgid ""
-"If you want to put the widget anywhere on your website/blog, use the "
-"shortcode."
+"If you want to put the widget anywhere on your website/blog, use the shortcode."
 msgstr ""
-"Ако искате да поставите джаджата навсякъде във вашия уебсайт/блог, "
-"използвайте краткия код."
+"Ако искате да поставите джаджата навсякъде във вашия уебсайт/блог, използвайте "
+"краткия код."
 
 #: src/Widgets/Converter.php:173
 msgid "Currency Converter"

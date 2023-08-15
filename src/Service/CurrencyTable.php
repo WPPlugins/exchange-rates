@@ -254,14 +254,14 @@ class CurrencyTable
 
         $template = [
             'heading_cell_start' => '<th scope="col">',
-            'table_open' => '<div class="'.self::WIDGET_SLUG.' table-responsive"><table '
+            'table_open' => '<div class="cr-'.Plugin::PLUGIN_SLUG.'"><div class="'.self::WIDGET_SLUG.' table-responsive"><table '
                             .'class="'.trim($class).'" '
                             .'data-decimals="'.$this->settings['decimals'].'" '
                             .'data-decimal-point="'.$fmt['decimal_point'].'" '
                             .'data-thousands-sep="'.$fmt['thousands_sep'].'" '
                             .(($this->parameters['after']) ? ' data-after="true"' : '')
                             .'>',
-            'table_close' => '</table></div>',
+            'table_close' => '</table></div></div>',
         ];
 
         $this->table->set_template($template);

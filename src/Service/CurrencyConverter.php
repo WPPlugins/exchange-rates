@@ -47,7 +47,7 @@ class CurrencyConverter
             }
         }
 
-        $html = '<div '
+        $html = '<div class="cr-'.Plugin::PLUGIN_SLUG.'"><div '
                 .'class="'.self::WIDGET_SLUG.($this->parameters['border'] ? ' border' : '').'" '
                 .'id="'.self::WIDGET_SLUG.$widget_number.'" '
                 .$data_attr
@@ -67,7 +67,7 @@ class CurrencyConverter
 
         $html .= json_encode($arr);
         $html .= "'>".esc_html__('Loading...', 'exchange-rates');
-        $html .= '</div>';
+        $html .= '</div></div>';
         $html .= Dev::caption(
             $this->parameters,
             $currency->get_date(),
