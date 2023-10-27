@@ -116,10 +116,6 @@
 	white-space: nowrap;
 }
 
-.cr-exchange-rates .widget-exchange-rates-currency-table table tr div {
-	line-height: 15px !important;
-}
-
 .cr-exchange-rates .widget-exchange-rates-currency-table .small {
 	font-size: small;
 	color: var(--bs-gray) !important;
@@ -178,7 +174,13 @@
 	padding: 0;
 	margin: 0;
 	justify-content: flex-end !important;
-	text-decoration: none !important;
+}
+
+.cr-exchange-rates .exchange-rates-caption a:link,
+.cr-exchange-rates .exchange-rates-caption a:active,
+.cr-exchange-rates .exchange-rates-caption a:visited,
+.cr-exchange-rates .exchange-rates-caption a:hover {
+	text-decoration: none;
 }
 
 .cr-exchange-rates .exchange-rates-caption-button {

@@ -4,15 +4,15 @@ Tags: currency converter, currency conversion, currency exchange, exchange rates
 Requires at least: 3.1
 Requires PHP: 5.3
 Tested up to: 6.4
-Stable tag: 1.1.5
+Stable tag: 1.1.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-❤️‍ It is a Currency Converter & Exchange Rates Widgets, easy-to-use, with beautiful UI. Included rates of 84 world banks (sources).
+❤️‍ It is a Currency Converter & Exchange Rates Widgets, easy-to-use, with beautiful UI. Included rates of 86 world banks (sources).
 
 == 📌 About ==
 
-Simple and powerful real-time Currency Converter and Exchange Rates widgets for your website/blog or e-commerce. Included exchange rates data, from 84 (sources) central banks of the world.
+Simple and powerful real-time Currency Converter and Exchange Rates widgets for your website/blog or e-commerce. Included exchange rates data, from 86 (sources) central banks of the world.
 
 [DEMO👀](https://yuri.ws/2022/08/14/privatbank-currency-exchange-rates/)
 
@@ -25,7 +25,7 @@ Video demonstration of the settings and capabilities of the plugin.
 = 🪄 FEATURES 🪄 =
 
 ☑️ 200+ [Currencies](https://currencyrate.today/different-currencies) and Popular [CryptoCurrencies](https://currencyrate.today/other);
-☑️ Currency exchange rate data from 84 central banks of the world;
+☑️ Currency exchange rate data from 86 central banks of the world;
 ☑️ Including: black markets, dollar blue etc., [sources](https://api-bank.fex.to/);
 ☑️ Updates automatically (per hour by WordPress Cron);
 ☑️ Flexible design and settings, easy to adapt to your style;
@@ -376,6 +376,9 @@ The main data hub is the website [CurrencyRate](https://currencyrate.today/).
 1. screenshot-12.png - Plugin settings page
 
 == Changelog ==
+
+= 1.1.6 =
+* Minor Bug Fix
 
 = 1.1.5 =
 * Tested WordPress up to 6.4

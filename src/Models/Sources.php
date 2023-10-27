@@ -67,7 +67,7 @@ class Sources
             'rs-nbs' => ['name' => 'National Bank of Serbia', 'country' => 'rs', 'source_url' => 'https://nbs.rs/', 'short' => 'National Bank of Serbia'],
             'ge-nbg' => ['name' => 'The National Bank of Georgia', 'country' => 'ge', 'source_url' => 'https://nbg.gov.ge/', 'short' => 'Georgia'],
             'et-nbe' => ['name' => 'National Bank of Ethiopia', 'country' => 'et', 'source_url' => 'https://nbe.gov.et/', 'short' => 'Ethiopia'],
-            'ua-minfin-blackmarket-usd' => ['name' => 'Minfin Blackmarket USD', 'country' => 'ua', 'source_url' => 'https://uah.currencyrate.today/usd', 'short' => 'Blackmarket'],
+            'ua-minfin-blackmarket-usd' => ['name' => 'Minfin Blackmarket USD', 'country' => 'ua', 'source_url' => 'https://uah.currencyrate.today/usd', 'short' => 'Currency Black Market'],
             'lb-sayrafa' => ['name' => 'Lebanese Lira Sayrafa Rate', 'country' => 'lb', 'source_url' => 'https://lbp.currencyrate.today/usd', 'short' => 'Sayrafa Rate'],
             'lb-lbprate' => ['name' => 'Lebanese Lira Black Market', 'country' => 'lb', 'source_url' => 'https://lbp.currencyrate.today/usd', 'short' => 'Black Market'],
             'pe-instakash' => ['name' => 'Instakash FX', 'country' => 'pe', 'source_url' => 'https://instakash.net/', 'short' => 'Instakash FX'],
