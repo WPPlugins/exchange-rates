@@ -3,8 +3,8 @@ Contributors: falselight
 Tags: currency converter, currency conversion, currency exchange, exchange rates, currencies, euro, dollar, 
 Requires at least: 3.1
 Requires PHP: 5.3
-Tested up to: 6.3
-Stable tag: 1.1.4
+Tested up to: 6.4
+Stable tag: 1.1.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -138,6 +138,8 @@ We are collect data from multiple data sources and store them on our server, [ht
 82. 🏴 XX CurrencyRate.Today
 83. 🏴 XX Transnistrian Republican Bank
 84. 🏴 XX West African Monetary Agency
+85. 🇪🇬 EG Egypt Pound Black Market Rate
+86. 🎮 Second Life Game Currency: Linden Dollar
 
 = 💲 Supported Currencies 💲 =
 
@@ -318,6 +320,7 @@ We are collect data from multiple data sources and store them on our server, [ht
 - Zambian Kwacha
 - Zimbabwean Dollar
 - ARS blue dollar
+- Linden Dollar
 
 
 == 📌 Installation ==
@@ -373,6 +376,12 @@ The main data hub is the website [CurrencyRate](https://currencyrate.today/).
 1. screenshot-12.png - Plugin settings page
 
 == Changelog ==
+
+= 1.1.5 =
+* Tested WordPress up to 6.4
+* Add sources: 🇪🇬 Egypt Pound Black Market Rate
+* Add sources: 🎮 Second Life Game Currency: Linden Dollar
+* Minor Bug Fix
 
 = 1.1.4 =
 * Minor Bug Fix

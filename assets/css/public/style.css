@@ -13,6 +13,7 @@
 .cr-exchange-rates {
 	border: none !important;
 	padding: 0 !important;
+	text-decoration: none !important;
 }
 
 .cr-exchange-rates .border {
@@ -53,7 +54,6 @@
 .cr-exchange-rates .widget-exchange-rates-currency-table table {
 	margin: 0;
 	width: auto;
-	font-size: 16px;
 	vertical-align: top;
 	border-collapse: collapse !important;
 	caption-side: bottom !important;
@@ -177,8 +177,8 @@
 .cr-exchange-rates .exchange-rates-caption {
 	padding: 0;
 	margin: 0;
-	font-size: 15px !important;
 	justify-content: flex-end !important;
+	text-decoration: none !important;
 }
 
 .cr-exchange-rates .exchange-rates-caption-button {
@@ -245,7 +245,6 @@
 .cr-exchange-rates .widget-exchange-rates-currency-converter input,
 .cr-exchange-rates .widget-exchange-rates-currency-converter select {
 	width: 100%;
-	font-size: 16px;
 	height: 40px;
 	padding: 4px 8px;
 	line-height: 1.5;
