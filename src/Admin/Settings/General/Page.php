@@ -26,9 +26,10 @@ class Page
         $settings = wp_parse_args($settings, Settings::get_defaults());
         $get_sources_data = \Dejurin\ExchangeRates\Models\DataSources::getInstance()->get_sources_data();
         $currency_list = array_keys($rates['data'][0]['rates']); ?>
-		<div id="plugin-<?php echo Plugin::PLUGIN_SLUG; ?>-admin" class="wrap">
+		
+		<div id="plugin-<?php echo esc_attr(Plugin::PLUGIN_SLUG); ?>-admin" class="wrap">
 			<h1>
-				<?php echo Plugin::NAME; ?>
+				<?php echo esc_attr(Plugin::NAME); ?>
 			</h1>
 			<hr>
 			<div class="row">
@@ -36,7 +37,7 @@ class Page
 					<p><?php esc_html_e('Advice! If you need mid-exchange rates of all currencies, select the source CurrencyRate.Today.', 'exchange-rates'); ?></p>
 					<?php if ($settings['rates_available']) { ?>
 					<p><b><?php esc_html_e('Last successful update:', 'exchange-rates'); ?></b> 
-					<?php echo esc_html(date('r', $settings['update_timestamp'])); ?></p>
+					<?php echo esc_html(gmdate('r', $settings['update_timestamp'])); ?></p>
 					<?php } ?>
 					<form action="options.php" method="post">
 						<?php
@@ -78,6 +79,10 @@ class Page
 						</p>
 					<?php } else { ?>
 					<p class="m-0"><b><?php esc_html_e('If you want to force an update, click on the button "Save".', 'exchange-rates'); ?></b></p>
+					<p>
+						<button id="exchange-rates-force-data-update-button" class="button button-primary"><?php esc_html_e('Force Data Update', 'exchange-rates'); ?></button>
+					</p>
+					<div id="exchange-rates-force-data-update-message"></div>
 					<?php } ?>
 				</div>
 			</div>
@@ -101,8 +106,8 @@ class Page
 				<?php if ($rates) { ?>
 				<div class="col p-0">
 				<h2><?php esc_html_e('Badge shortcode generator ', 'exchange-rates'); ?></h2>
-					<form data-shortcode-generator="<?php echo Plugin::PLUGIN_SLUG; ?>_badge">
-					<input type="hidden" name="id_base" value="<?php echo Plugin::PLUGIN_SLUG; ?>_badge"/>
+					<form data-shortcode-generator="<?php echo esc_attr(Plugin::PLUGIN_SLUG); ?>_badge">
+					<input type="hidden" name="id_base" value="<?php echo esc_attr(Plugin::PLUGIN_SLUG); ?>_badge" />
 					<table class="form-table">
 						<tbody>
 							<tr>
@@ -195,7 +200,7 @@ class Page
 							</tr>
 						</tbody>
 					</table>
-					<input type="hidden" name="id" value="<?php echo time(); ?>">
+					<input type="hidden" name="id" value="<?php echo esc_attr(time()); ?>">
 					<hr>
 					<textarea name="shortcode-generator" style="width:100%" rows="3" onclick="this.focus();this.select()" readonly></textarea>
 					<div style="float: right"><button class="button button-primary" disabled><?php esc_html_e('Generate', 'exchange-rates'); ?></button></div>
@@ -242,22 +247,18 @@ class Page
 								<li>❓ <?php esc_html_e('Questions', 'exchange-rates'); ?>: <a href="https://wordpress.org/support/plugin/exchange-rates/" rel="noopener" target="_blank"><?php esc_html_e('Support', 'exchange-rates'); ?></a></li>
 							</ul>
 							<p style="font-size:x-large">🥰 <?php esc_html_e('Please rate plugin', 'exchange-rates'); ?>
-								&laquo;<a href="https://wordpress.org/plugins/<?php echo Plugin::PLUGIN_SLUG; ?>/reviews/#new-post" rel="noopener" target="_blank"><?php echo Plugin::NAME; ?></a>&raquo;
-								<a href="https://wordpress.org/support/plugin/<?php echo Plugin::PLUGIN_SLUG; ?>/reviews/#new-post" rel="noopener" target="_blank"><img src="<?php echo plugin_dir_url($GLOBALS['dejurin_exchange_rates']->plugin_path); ?>assets/img/stars.png" alt="<?php esc_html_e('Rating', 'exchange-rates'); ?>"></a>
+								&laquo;<a href="https://wordpress.org/plugins/<?php echo esc_attr(Plugin::PLUGIN_SLUG); ?>/reviews/#new-post" rel="noopener" target="_blank"><?php echo esc_attr(Plugin::NAME); ?></a>&raquo;
+								<a href="https://wordpress.org/support/plugin/<?php echo esc_attr(Plugin::PLUGIN_SLUG); ?>/reviews/#new-post" rel="noopener" target="_blank">
+    <img src="<?php echo esc_url(plugin_dir_url($GLOBALS['dejurin_exchange_rates']->plugin_path) . 'assets/img/stars.png'); ?>" alt="<?php esc_html_e('Rating', 'exchange-rates'); ?>">
+</a>
+
 							</p>
 						</div>
 					</div>
 				</div>
 			</div>
 		</div>
-		<p>V<?php echo Plugin::VERSION; ?></p>
+		<p>V<?php echo esc_html(Plugin::VERSION); ?></p>
 <?php
-    }
-
-    public static function update_rates_on_load($some)
-    {
-        if (!empty($_GET['settings-updated']) && 'true' === $_GET['settings-updated']) {
-            UpdateDataSources::update();
-        }
     }
 }

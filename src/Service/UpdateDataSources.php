@@ -13,7 +13,7 @@ class UpdateDataSources
     public static $req_rates = null;
     private static $rates_api_uri = 'https://api-bank.fex.to/';
 
-    public static function update($show_warning_in_admin = true)
+    public static function update($force_source_id = null)
     {
         $settings = get_option(Settings::$option_name, []);
         $settings = wp_parse_args($settings, Settings::get_defaults());
@@ -21,8 +21,13 @@ class UpdateDataSources
         // Update sources
         $get_data_sources = DataSources::getInstance();
         // $sources = $get_data_sources->get_sources_data();
+        $source_id = $settings['source_id'];
 
-        $req = new Request(self::$rates_api_uri.'rates/'.$settings['source_id'].'.json');
+        if (!is_null($force_source_id)) {
+            $source_id = $force_source_id;
+        }
+
+        $req = new Request(self::$rates_api_uri.'rates/'.$source_id.'.json');
         self::$req_rates = $req->data();
 
         $settings['rates_available'] = self::$req_rates['status'];

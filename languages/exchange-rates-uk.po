@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Exchange Rates\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/exchange-rates\n"
-"POT-Creation-Date: 2023-08-15T18:21:07+00:00\n"
-"PO-Revision-Date: 2023-08-15 21:22+0300\n"
+"POT-Creation-Date: 2024-03-17 14:58+0200\n"
+"PO-Revision-Date: 2024-03-17 14:58+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: uk\n"
@@ -12,7 +12,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
-"X-Generator: Poedit 3.3.2\n"
+"X-Generator: Poedit 3.4.2\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-Flags-xgettext: --add-comments=translators:\n"
 "X-Poedit-WPHeader: Install.php\n"
@@ -20,56 +20,47 @@ msgstr ""
 "X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
 "esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
 "_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Domain: exchange-rates\n"
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.min.js\n"
 "X-Poedit-SearchPathExcluded-1: vendor\n"
-"X-Domain: exchange-rates\n"
 
-#. Plugin Name of the plugin
-msgid "Exchange Rates"
-msgstr "Курси валют"
-
-#. Plugin URI of the plugin
-msgid "https://wordpress.org/plugins/exchange-rates/"
-msgstr "https://wordpress.org/plugins/exchange-rates/"
-
-#. Description of the plugin
-msgid ""
-"❤️‍ It is a Currency Converter & Exchange Rates Widgets, easy-to-use, with "
-"beautiful UI. Included rates of 84 world banks (sources)."
+#. translators: %s: Number of seconds to wait
+#: src/Admin/Admin.php:36
+#, php-format
+msgid "Please wait before updating again. Timeout: %s second(s)."
 msgstr ""
-"❤️‍ Це конвертер валют та віджети курсів валют, простий у використанні, з "
-"гарним інтерфейсом. Включає курси валют 84 світових банків (джерела)."
+"Будь ласка, зачекайте перед повторним оновленням. Таймаут: %s секунд(и)."
 
-#. Author of the plugin
-msgid "CurrencyRate.today"
-msgstr "CurrencyRate.today"
+#: src/Admin/Notices.php:35
+msgid "Successful!"
+msgstr "Успішно!"
 
-#. Author URI of the plugin
-msgid "https://currencyrate.today/"
-msgstr "https://currencyrate.today/"
-
-#: src/Admin/Notices.php:65
+#: src/Admin/Notices.php:68
 msgid "Please rate our free"
 msgstr "Оцініть наш безкоштовний"
 
-#: src/Admin/Notices.php:68
+#: src/Admin/Notices.php:71
 msgid "Your valuable feedback will help us improve!"
 msgstr "Ваші цінні відгуки допоможуть нам покращитися!"
 
-#: src/Admin/Notices.php:68
+#: src/Admin/Notices.php:71
 msgid "It will only take a few minutes"
 msgstr "Це займе лише кілька хвилин"
 
-#: src/Admin/Notices.php:68
+#: src/Admin/Notices.php:71
 msgid "Rate it now"
 msgstr "Оцініть зараз"
 
-#: src/Admin/Notices.php:69 src/Admin/Settings/General/Page.php:246
+#: src/Admin/Notices.php:72 src/Admin/Settings/General/Page.php:252
 msgid "Rating"
 msgstr "Рейтинг"
 
-#: src/Admin/Settings/General/Page.php:36
+#: src/Admin/Pages/Plugins.php:12
+msgid "Settings"
+msgstr "Налаштування"
+
+#: src/Admin/Settings/General/Page.php:37
 msgid ""
 "Advice! If you need mid-exchange rates of all currencies, select the source "
 "CurrencyRate.Today."
@@ -77,132 +68,136 @@ msgstr ""
 "Порада! Якщо вам потрібні середні курси обміну всіх валют, виберіть джерело "
 "CurrencyRate.Today."
 
-#: src/Admin/Settings/General/Page.php:38
+#: src/Admin/Settings/General/Page.php:39
 msgid "Last successful update:"
 msgstr "Останнє успішне оновлення:"
 
-#: src/Admin/Settings/General/Page.php:45
+#: src/Admin/Settings/General/Page.php:46
 msgid "Save"
 msgstr "Зберегти"
 
-#: src/Admin/Settings/General/Page.php:49
+#: src/Admin/Settings/General/Page.php:50
 msgid "No data received"
 msgstr "Немає даних"
 
-#: src/Admin/Settings/General/Page.php:52
+#: src/Admin/Settings/General/Page.php:53
 msgid "Rate (today)"
 msgstr "Курси (сьогодні)"
 
-#: src/Admin/Settings/General/Page.php:55
-#: src/Admin/Settings/General/Page.php:66
+#: src/Admin/Settings/General/Page.php:56
+#: src/Admin/Settings/General/Page.php:67
 msgid "Check Date"
 msgstr "Перевірте дату"
 
-#: src/Admin/Settings/General/Page.php:56
-#: src/Admin/Settings/General/Page.php:67
+#: src/Admin/Settings/General/Page.php:57
+#: src/Admin/Settings/General/Page.php:68
 msgid "Local Date"
 msgstr "Місцева дата"
 
-#: src/Admin/Settings/General/Page.php:59
+#: src/Admin/Settings/General/Page.php:60
 msgid "Rate no data."
 msgstr "Немає данних."
 
-#: src/Admin/Settings/General/Page.php:63
+#: src/Admin/Settings/General/Page.php:64
 msgid "Previous close (yesterday)"
 msgstr "Попереднє закриття (вчора)"
 
-#: src/Admin/Settings/General/Page.php:70
+#: src/Admin/Settings/General/Page.php:71
 msgid "Previous close no data."
 msgstr "Попереднє закриття немає даних."
 
-#: src/Admin/Settings/General/Page.php:75
+#: src/Admin/Settings/General/Page.php:76
 msgid ""
 "No data received. Press the \"Save\" button to force an update of the data."
 msgstr "Немає даних. Натисніть кнопку «Зберегти», щоб примусово оновити дані."
 
-#: src/Admin/Settings/General/Page.php:76
+#: src/Admin/Settings/General/Page.php:77
 msgid "ERROR"
 msgstr "ПОМИЛКА"
 
-#: src/Admin/Settings/General/Page.php:80
+#: src/Admin/Settings/General/Page.php:81
 msgid "If you want to force an update, click on the button \"Save\"."
 msgstr "Якщо ви хочете примусово оновити, натисніть кнопку «Зберегти»."
 
-#: src/Admin/Settings/General/Page.php:88
+#: src/Admin/Settings/General/Page.php:83
+msgid "Force Data Update"
+msgstr "Примусове оновлення даних"
+
+#: src/Admin/Settings/General/Page.php:93
 msgid "Source table"
 msgstr "Таблиця джерел"
 
-#: src/Admin/Settings/General/Page.php:89
+#: src/Admin/Settings/General/Page.php:94
 msgid "List of sources that you can select as a source of exchange rate data."
 msgstr "Список джерел, які можна вибрати як джерело даних для курсів валют."
 
-#: src/Admin/Settings/General/Page.php:93
+#: src/Admin/Settings/General/Page.php:98
 msgid "Currency Table"
 msgstr "Таблиця курсів валют"
 
-#: src/Admin/Settings/General/Page.php:94
+#: src/Admin/Settings/General/Page.php:99
 msgid ""
 "List of currencies that are supported by the current exchange rate data "
 "source."
 msgstr ""
 "Список валют, які підтримуються поточним джерелом даних обмінного курсу."
 
-#: src/Admin/Settings/General/Page.php:103
+#: src/Admin/Settings/General/Page.php:108
 msgid "Badge shortcode generator "
 msgstr "Генератор коротких кодів для баджів "
 
-#: src/Admin/Settings/General/Page.php:110
+#: src/Admin/Settings/General/Page.php:115
 msgid "Color badge"
 msgstr "Колір для баджа"
 
-#: src/Admin/Settings/General/Page.php:118
+#: src/Admin/Settings/General/Page.php:123
 msgid "Amount"
 msgstr "Кількість"
 
-#: src/Admin/Settings/General/Page.php:126
+#: src/Admin/Settings/General/Page.php:131
 msgid "Base Currency"
 msgstr "Базова валюта"
 
-#: src/Admin/Settings/General/Page.php:142
+#: src/Admin/Settings/General/Page.php:147
 msgid "Currency list"
 msgstr "Список валют"
 
-#: src/Admin/Settings/General/Page.php:159
+#: src/Admin/Settings/General/Page.php:164
 msgid "Flag type"
 msgstr "Тип прапора"
 
-#: src/Admin/Settings/General/Page.php:174
+#: src/Admin/Settings/General/Page.php:179
 #: src/Admin/Settings/General/Sections/Fields/Decimals.php:14
 msgid "Decimals"
 msgstr "Десяткові"
 
-#: src/Admin/Settings/General/Page.php:183 src/Widgets/Converter.php:148
-#: src/Widgets/Table.php:209
+#: src/Admin/Settings/General/Page.php:188 src/Widgets/Converter.php:149
+#: src/Widgets/Table.php:208
 msgid "Options"
 msgstr "Опції"
 
-#: src/Admin/Settings/General/Page.php:201 src/Widgets/Converter.php:166
-#: src/Widgets/Table.php:265
+#: src/Admin/Settings/General/Page.php:206 src/Widgets/Converter.php:167
+#: src/Widgets/Table.php:264
 msgid "Generate"
 msgstr "Генерувати"
 
-#: src/Admin/Settings/General/Page.php:206
+#: src/Admin/Settings/General/Page.php:211
 msgid "Help"
 msgstr "Допомога"
 
-#: src/Admin/Settings/General/Page.php:207
+#: src/Admin/Settings/General/Page.php:212
 msgid "This Plugin includes two widgets and one shortcode."
 msgstr "Цей плагін містить два віджети та один шорткод."
 
-#: src/Admin/Settings/General/Page.php:208
+#: src/Admin/Settings/General/Page.php:213
 msgid "Widgets"
 msgstr "Віджети"
 
-#: src/Admin/Settings/General/Page.php:210
+#: src/Admin/Settings/General/Page.php:215
 msgid "Currency Converter is easy to use, simple real-time converter;"
 msgstr "Конвертер валют простий у використанні, конвертер у реальному часі;"
 
-#: src/Admin/Settings/General/Page.php:211
+#: src/Admin/Settings/General/Page.php:216
 msgid ""
 "Universal widget, it can be used on travel and property website/blog, as "
 "well as online stores."
@@ -210,11 +205,11 @@ msgstr ""
 "Універсальний віджет, його можна використовувати на веб-сайті/блозі про "
 "подорожі та нерухомість, а також в онлайн-магазинах."
 
-#: src/Admin/Settings/General/Page.php:214
+#: src/Admin/Settings/General/Page.php:219
 msgid "Currency Table is a table with exchange rates and another features."
 msgstr "Таблиця курсів валют - це таблиця з курсами валют та іншими функціями."
 
-#: src/Admin/Settings/General/Page.php:215
+#: src/Admin/Settings/General/Page.php:220
 msgid ""
 "The currency rates table is mainly used by news websites, portals and "
 "financial forums."
@@ -222,16 +217,16 @@ msgstr ""
 "Таблиця курсів валют в основному використовується новинними веб-сайтами, "
 "порталами та фінансовими форумами."
 
-#: src/Admin/Settings/General/Page.php:217 src/Widgets/Converter.php:161
-#: src/Widgets/Table.php:260
+#: src/Admin/Settings/General/Page.php:222 src/Widgets/Converter.php:162
+#: src/Widgets/Table.php:259
 msgid "Shortcode"
 msgstr "Шорткод"
 
-#: src/Admin/Settings/General/Page.php:220
+#: src/Admin/Settings/General/Page.php:225
 msgid "Badge is a simple exchange rates list."
 msgstr "Бадж - це простий список курсів валют."
 
-#: src/Admin/Settings/General/Page.php:222
+#: src/Admin/Settings/General/Page.php:227
 msgid ""
 "An excellent shortcode that can be used in international online stores. With "
 "ease you can add a list of prices in different currencies to the product "
@@ -241,54 +236,54 @@ msgstr ""
 "магазинах. Ви можете легко додати список цін у різних валютах на сторінку "
 "продукту."
 
-#: src/Admin/Settings/General/Page.php:225
+#: src/Admin/Settings/General/Page.php:230
 msgid "How to install widget?"
 msgstr "Як встановити віджет?"
 
-#: src/Admin/Settings/General/Page.php:227
+#: src/Admin/Settings/General/Page.php:232
 msgid "Go to Appearance &rarr; Widgets;"
 msgstr "Перейдіть до Вигляд &rarr; Віджети;"
 
-#: src/Admin/Settings/General/Page.php:228
+#: src/Admin/Settings/General/Page.php:233
 msgid "Legacy Widget &rarr; Choose Widget;"
 msgstr "Застарілий віджет &rarr; Вибрати віджет;"
 
-#: src/Admin/Settings/General/Page.php:229
-#: src/Admin/Settings/General/Page.php:235
+#: src/Admin/Settings/General/Page.php:234
+#: src/Admin/Settings/General/Page.php:240
 msgid "Enjoy!"
 msgstr "Насолоджуйтесь!"
 
-#: src/Admin/Settings/General/Page.php:231
+#: src/Admin/Settings/General/Page.php:236
 msgid "How to install shortcode?"
 msgstr "Як встановити шорткод?"
 
-#: src/Admin/Settings/General/Page.php:233
+#: src/Admin/Settings/General/Page.php:238
 msgid "Generate shortcode from this page;"
 msgstr "Згенеруйте шорткод із цієї сторінки;"
 
-#: src/Admin/Settings/General/Page.php:234
+#: src/Admin/Settings/General/Page.php:239
 msgid "Copy and Paste shortcode anywhere you like;"
 msgstr "Скопіюйте та вставте шорткод у будь-якому місці;"
 
-#: src/Admin/Settings/General/Page.php:241
+#: src/Admin/Settings/General/Page.php:246
 msgid "Supported by:"
 msgstr "За підтримки:"
 
-#: src/Admin/Settings/General/Page.php:242
+#: src/Admin/Settings/General/Page.php:247
 msgid "Questions"
 msgstr "Запитання"
 
-#: src/Admin/Settings/General/Page.php:242
+#: src/Admin/Settings/General/Page.php:247
 msgid "Support"
 msgstr "Підтримка"
 
-#: src/Admin/Settings/General/Page.php:244
+#: src/Admin/Settings/General/Page.php:249
 msgid "Please rate plugin"
 msgstr "Будь ласка, оцініть плагін"
 
 #: src/Admin/Settings/General/Sections/CurrencyTable.php:24
-#: src/Shortcodes/CurrencyTable.php:39 src/Widgets/Converter.php:98
-#: src/Widgets/Table.php:133 src/Widgets/Table.php:291
+#: src/Shortcodes/CurrencyTable.php:39 src/Widgets/Converter.php:99
+#: src/Widgets/Table.php:132 src/Widgets/Table.php:291
 msgid "Currency"
 msgstr "Валюта"
 
@@ -1834,23 +1829,23 @@ msgstr "ECOWAS"
 msgid "Binance Coin"
 msgstr "Бінанс коін"
 
-#: src/Models/Dev.php:58
+#: src/Models/Dev.php:71
 msgid "Info"
 msgstr "Інформація"
 
-#: src/Models/Dev.php:66
+#: src/Models/Dev.php:81
 msgid "Check:"
 msgstr "Перевірка:"
 
-#: src/Models/Dev.php:67
+#: src/Models/Dev.php:82
 msgid "Latest change:"
 msgstr "Останні зміни:"
 
-#: src/Models/Dev.php:69
+#: src/Models/Dev.php:85
 msgid "Disclaimers."
 msgstr "Відмова від відповідальності."
 
-#: src/Models/Dev.php:69
+#: src/Models/Dev.php:85
 msgid ""
 "This plugin or website cannot guarantee the accuracy of the exchange rates "
 "displayed. You should confirm current rates before making any transactions "
@@ -1860,7 +1855,7 @@ msgstr ""
 "валют. Ви повинні підтвердити поточні курси перед здійсненням будь-яких "
 "транзакцій, на які можуть вплинути зміни курсу валют."
 
-#: src/Models/Dev.php:70
+#: src/Models/Dev.php:86
 msgid ""
 "You can install this WP plugin on your website from the WordPress official "
 "website:"
@@ -1936,52 +1931,52 @@ msgstr "Попереднє закриття"
 msgid "Changes"
 msgstr "Зміни"
 
-#: src/Widgets/Converter.php:18 src/Widgets/Converter.php:21
+#: src/Widgets/Converter.php:19 src/Widgets/Converter.php:22
 msgid "Currency Converter Widget"
 msgstr "Віджет конвертера валют"
 
-#: src/Widgets/Converter.php:80
+#: src/Widgets/Converter.php:81
 msgid "Exchange rate source:"
 msgstr "Джерело обмінного курсу:"
 
-#: src/Widgets/Converter.php:82
+#: src/Widgets/Converter.php:83
 msgid "Titles"
 msgstr "Назви"
 
-#: src/Widgets/Converter.php:85
+#: src/Widgets/Converter.php:86
 msgid "Title:"
 msgstr "Назва:"
 
-#: src/Widgets/Converter.php:94
+#: src/Widgets/Converter.php:95
 msgid "Title of widget."
 msgstr "Назва віджета."
 
-#: src/Widgets/Converter.php:101 src/Widgets/Table.php:136
+#: src/Widgets/Converter.php:102 src/Widgets/Table.php:135
 msgid "Amount:"
 msgstr "Кількість:"
 
-#: src/Widgets/Converter.php:110 src/Widgets/Table.php:144
+#: src/Widgets/Converter.php:111 src/Widgets/Table.php:143
 msgid "Amount multiplied by the rate."
 msgstr "Сума, помножена на курс."
 
-#: src/Widgets/Converter.php:113 src/Widgets/Table.php:145
+#: src/Widgets/Converter.php:114 src/Widgets/Table.php:144
 msgid "Base currency:"
 msgstr "Базова валюта:"
 
-#: src/Widgets/Converter.php:128 src/Widgets/Converter.php:144
-#: src/Widgets/Table.php:159
+#: src/Widgets/Converter.php:129 src/Widgets/Converter.php:145
+#: src/Widgets/Table.php:158
 msgid "The currency in which will be settled other currencies."
 msgstr "Валюта, в якій будуть проводитися розрахунки в інших валютах."
 
-#: src/Widgets/Converter.php:131
+#: src/Widgets/Converter.php:132
 msgid "Quote currency:"
 msgstr "Валюта котирування:"
 
-#: src/Widgets/Converter.php:162 src/Widgets/Table.php:261
+#: src/Widgets/Converter.php:163 src/Widgets/Table.php:260
 msgid "If you only need a widget, ignore this shortcode."
 msgstr "Якщо вам потрібен лише віджет, ігноруйте цей шорткод."
 
-#: src/Widgets/Converter.php:163 src/Widgets/Table.php:262
+#: src/Widgets/Converter.php:164 src/Widgets/Table.php:261
 msgid ""
 "If you want to put the widget anywhere on your website/blog, use the "
 "shortcode."
@@ -1989,7 +1984,7 @@ msgstr ""
 "Якщо ви хочете розмістити віджет будь-де на своєму веб-сайті/блозі, "
 "використовуйте короткий код."
 
-#: src/Widgets/Converter.php:173
+#: src/Widgets/Converter.php:175
 msgid "Currency Converter"
 msgstr "Конвертер валют"
 
@@ -2001,30 +1996,54 @@ msgstr "Віджет таблиці валют"
 msgid "A table with currency rates."
 msgstr "Таблиця з курсами валют."
 
-#: src/Widgets/Table.php:161
+#: src/Widgets/Table.php:160
 msgid "Currencies list:"
 msgstr "Список валют:"
 
-#: src/Widgets/Table.php:178
+#: src/Widgets/Table.php:177
 msgid "The currencies which will be displayed in table. Separate by commas."
 msgstr "Валюти, які будуть відображені в табл. Виділіть комами."
 
-#: src/Widgets/Table.php:181
+#: src/Widgets/Table.php:180
 msgid "Flag"
 msgstr "Прапор"
 
-#: src/Widgets/Table.php:183
+#: src/Widgets/Table.php:182
 msgid "Flag size:"
 msgstr "Розмір прапора:"
 
-#: src/Widgets/Table.php:196
+#: src/Widgets/Table.php:195
 msgid "Flag type:"
 msgstr "Тип прапора:"
 
-#: src/Widgets/Table.php:223
+#: src/Widgets/Table.php:222
 msgid "Table headers"
 msgstr "Заголовки таблиць"
 
-#: src/Widgets/Table.php:230
+#: src/Widgets/Table.php:229
 msgid "Show table header"
 msgstr "Показати заголовок таблиці"
+
+#. Plugin Name of the plugin/theme
+msgid "Exchange Rates"
+msgstr "Курси валют"
+
+#. Plugin URI of the plugin/theme
+msgid "https://wordpress.org/plugins/exchange-rates/"
+msgstr "https://wordpress.org/plugins/exchange-rates/"
+
+#. Description of the plugin/theme
+msgid ""
+"❤️‍ It is a Currency Converter & Exchange Rates Widgets, easy-to-use, with "
+"beautiful UI. Included rates of 86 world banks (sources)."
+msgstr ""
+"❤️‍ Це конвертер валют та віджети курсів валют, простий у використанні, з "
+"гарним інтерфейсом. Включає курси валют 84 світових банків (джерела)."
+
+#. Author of the plugin/theme
+msgid "CurrencyRate.today"
+msgstr "CurrencyRate.today"
+
+#. Author URI of the plugin/theme
+msgid "https://currencyrate.today/"
+msgstr "https://currencyrate.today/"

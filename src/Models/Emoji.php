@@ -291,7 +291,8 @@ class Emoji
         $emoji_flags['XX'] = '1F47D';
         $emoji_flags['WAUA'] = '1F47D';
         $emoji_flags['OECS'] = '1F47D';
-        $emoji_flags['BNB'] = '1F47D';
+        $emoji_flags['BNB'] = '1FA99';
+        $emoji_flags['BTC'] = '1FA99';
 
         return $emoji_flags;
     }

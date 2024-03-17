@@ -28,7 +28,7 @@ class CurrencyTable
             'inverse' => false,
             'code' => false,
             'region' => false,
-            'full_width' => false,
+            'full_width' => true,
             'amount_active' => false,
             'after' => false,
             'base_show' => true,

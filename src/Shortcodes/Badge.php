@@ -53,7 +53,7 @@ class Badge
                 $img_template,
                 $w,
                 $h,
-                sprintf('https://s.w.org/images/core/emoji/14.0.0/svg/%1$s.svg', esc_html(strtolower($emoji[$currency['flag']]))),
+                sprintf('https://s.w.org/images/core/emoji/14.0.0/svg/%1$s.svg', esc_attr(strtolower($emoji[$currency['flag']]))),
                 $currency['flag']
             );
         } elseif ('none' !== $flag_type) {
@@ -61,7 +61,7 @@ class Badge
                 $img_template,
                 $w,
                 $h,
-                sprintf(plugin_dir_url($GLOBALS['dejurin_exchange_rates']->plugin_path).'assets/flags/'.$flag_type.'/%1$s.svg', esc_html(strtolower($currency['flag']))),
+                sprintf(plugin_dir_url($GLOBALS['dejurin_exchange_rates']->plugin_path).'assets/flags/'.$flag_type.'/%1$s.svg', esc_attr(strtolower($currency['flag']))),
                 $currency['flag']
             );
         }

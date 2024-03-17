@@ -3,7 +3,7 @@
 namespace Dejurin\ExchangeRates;
 
 /**
- * @version 1.1.6
+ * @version 1.2.0
  */
 
 use Dejurin\ExchangeRates\Admin\Notices;
@@ -11,7 +11,7 @@ use Dejurin\ExchangeRates\Admin\Notices;
 
 class Plugin
 {
-    public const VERSION = '1.1.6';
+    public const VERSION = '1.2.0';
     public const NAME = 'Exchange Rates';
     public const PLUGIN_SLUG = 'exchange-rates';
     public $plugin_path = '';
@@ -26,13 +26,10 @@ class Plugin
          * Backend and Frontend Register Script & Styles
          */
         add_action('admin_enqueue_scripts', [$this, 'register_admin_script_style']);
-        add_action('wp_enqueue_scripts', [$this, 'register_public_script_style']);
         add_action('widgets_init', ['\Dejurin\ExchangeRates\Widgets', 'register']);
-
 
         $admin_notice = Notices::get_instance();
         $admin_notice->info('Rate', 'rate');
-
 
         /*
          * Update rates action.
@@ -74,7 +71,7 @@ class Plugin
     }
     */
 
-    public function register_public_script_style()
+    public static function register_public_script_style()
     {
         wp_register_style(
             'plugin-'.Plugin::PLUGIN_SLUG.'-widgets',
@@ -89,8 +86,8 @@ class Plugin
             self::VERSION,
             true
         );
-        wp_enqueue_script('plugin-'.Plugin::PLUGIN_SLUG.'-widgets');
         wp_enqueue_style('plugin-'.Plugin::PLUGIN_SLUG.'-widgets');
+        wp_enqueue_script('plugin-'.Plugin::PLUGIN_SLUG.'-widgets');
     }
 
     public function register_admin_script_style()

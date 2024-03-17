@@ -29,14 +29,14 @@ class Source
         $settings = wp_parse_args($settings, Settings::get_defaults());
         $get_sources = Sources::get_list(); ?>
 
-		<select id="<?php echo Plugin::PLUGIN_SLUG,'-',esc_attr($args['id']); ?>" name="<?php echo Plugin::PLUGIN_SLUG; ?>[<?php echo esc_attr($args['id']); ?>]">
-        <?php foreach ($get_sources as $key => $value) {
-            printf(
-            '<option value="%1$s" %2$s>%3$s</option>',
-            esc_attr($key),
-            selected($key, $settings[$args['id']], false),
-            esc_html($value['name']));
-        } ?>
+		<select id="<?php echo esc_attr( Plugin::PLUGIN_SLUG . '-' . $args['id'] ); ?>" name="<?php echo esc_attr( Plugin::PLUGIN_SLUG . '[' . $args['id'] . ']' ); ?>">
+		<?php foreach ($get_sources as $key => $value) {
+			printf(
+			'<option value="%1$s" %2$s>%3$s</option>',
+			esc_attr($key),
+			selected($key, $settings[$args['id']], false),
+			esc_html($value['name']));
+		} ?>
 		</select>
 		<?php
     }

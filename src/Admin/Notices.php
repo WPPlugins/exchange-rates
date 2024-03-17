@@ -41,32 +41,35 @@ use Dejurin\ExchangeRates\Plugin;
         public function action_admin_enqueue_scripts() {
             wp_enqueue_script( 'jquery' );
             wp_enqueue_script(
-                Plugin::PLUGIN_SLUG.'-notices',
-                plugin_dir_url($GLOBALS['dejurin_exchange_rates']->plugin_path).'assets/js/admin/notices.js',
-                ['jquery']
-            );
+				Plugin::PLUGIN_SLUG . '-notices',
+				plugin_dir_url($GLOBALS['dejurin_exchange_rates']->plugin_path) . 'assets/js/admin/notices.js',
+				['jquery'],
+				Plugin::VERSION,
+				true
+			);
         }
 
         public function action_admin_notices() {
-            foreach ( explode(',', self::TYPES) as $type) {
-                foreach ( $this->admin_notices->{$type} as $admin_notice ) {
-                    $dismiss_url = add_query_arg([Plugin::PLUGIN_SLUG.'_dismiss' => $admin_notice->dismiss_option], admin_url());
+            foreach (explode(',', self::TYPES) as $type) {
+                foreach ($this->admin_notices->{$type} as $admin_notice) {
+                    $dismiss_url = add_query_arg([Plugin::PLUGIN_SLUG . '_dismiss' => $admin_notice->dismiss_option], admin_url());
                     $screen = get_current_screen();
-                    if ( ! get_option( Plugin::PLUGIN_SLUG."_dismissed_{$admin_notice->dismiss_option}" )) {
-                        ?><div class="notice is-dismissible <?php echo Plugin::PLUGIN_SLUG; ?>-notice notice-<?php echo $type;
-                            if ( $admin_notice->dismiss_option ) {
-                                echo ' is-dismissible" data-dismiss-url="' . esc_url( $dismiss_url );
+                    if (!get_option(Plugin::PLUGIN_SLUG . "_dismissed_{$admin_notice->dismiss_option}")) {
+                        ?>
+                        <div class="notice is-dismissible <?php echo esc_attr(Plugin::PLUGIN_SLUG); ?>-notice notice-<?php echo esc_attr($type);
+                            if ($admin_notice->dismiss_option) {
+                                echo ' is-dismissible" data-dismiss-url="' . esc_url($dismiss_url);
                             } ?>">
-                            <div class="<?php echo Plugin::PLUGIN_SLUG; ?>-rate-notice-container">
+                            <div class="<?php echo esc_attr(Plugin::PLUGIN_SLUG); ?>-rate-notice-container">
                                 <div class="logo-img">
-                                    <img src="<?php echo plugin_dir_url($GLOBALS['dejurin_exchange_rates']->plugin_path); ?>assets/img/bank.svg" alt="<?php echo Plugin::NAME; ?>" style="width:96px" />
+                                    <img src="<?php echo esc_url(plugin_dir_url($GLOBALS['dejurin_exchange_rates']->plugin_path) . 'assets/img/bank.svg'); ?>" alt="<?php echo esc_attr(Plugin::NAME); ?>" style="width:96px" />
                                 </div>
                                 <div>
-                                    <h2>🥰 <?php esc_html_e('Please rate our free', 'exchange-rates'); ?>
-                                    &laquo;<?php echo Plugin::NAME; ?>&raquo;</h2>
+                                    <h2>🥰 <?php esc_html_e('Please rate our free', 'exchange-rates');
+                                    ?>&laquo;<?php echo esc_attr(Plugin::NAME); ?>&raquo;</h2>
                                     <hr>
-                                    <p><?php esc_html_e('Your valuable feedback will help us improve!', 'exchange-rates'); ?><br><?php esc_html_e('It will only take a few minutes', 'exchange-rates'); ?>: <a href="https://wordpress.org/support/plugin/<?php echo Plugin::PLUGIN_SLUG; ?>/reviews/#new-post" rel="noopener" target="_blank"><?php esc_html_e('Rate it now', 'exchange-rates'); ?></a> 👍</p>
-                                    <p><a href="https://wordpress.org/support/plugin/<?php echo Plugin::PLUGIN_SLUG; ?>/reviews/#new-post" rel="noopener" target="_blank"><img src="<?php echo plugin_dir_url($GLOBALS['dejurin_exchange_rates']->plugin_path); ?>assets/img/stars.png" alt="<?php esc_html_e('Rating', 'exchange-rates'); ?>"></a></p>
+                                    <p><?php esc_html_e('Your valuable feedback will help us improve!', 'exchange-rates'); ?><br><?php esc_html_e('It will only take a few minutes', 'exchange-rates'); ?>: <a href="https://wordpress.org/support/plugin/<?php echo esc_attr(Plugin::PLUGIN_SLUG); ?>/reviews/#new-post" rel="noopener" target="_blank"><?php esc_html_e('Rate it now', 'exchange-rates'); ?></a> 👍</p>
+                                    <p><a href="https://wordpress.org/support/plugin/<?php echo esc_attr(Plugin::PLUGIN_SLUG); ?>/reviews/#new-post" rel="noopener" target="_blank"><img src="<?php echo esc_url(plugin_dir_url($GLOBALS['dejurin_exchange_rates']->plugin_path) . 'assets/img/stars.png'); ?>" alt="<?php esc_attr_e('Rating', 'exchange-rates'); ?>"></a></p>
                                 </div>
                             </div>
                         </div>
@@ -85,11 +88,12 @@ use Dejurin\ExchangeRates\Plugin;
                                 padding: 0;
                                 margin: 0;
                             }
-                        </style><?php
+                        </style>
+                        <?php
                     }
                 }
             }
-        }
+        }        
 
         public function error( $message, $dismiss_option = false ) {
             $this->notice( 'error', $message, $dismiss_option );

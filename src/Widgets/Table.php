@@ -23,14 +23,13 @@ class Table extends \WP_Widget
                 'description' => esc_html__('A table with currency rates.', 'exchange-rates'),
             ]
         );
-
-        add_action('wp_enqueue_scripts', [$this, 'wp_enqueue_script_style']);
+        Plugin::register_public_script_style();
     }
 
     public function widget($args, $instance)
     {
         $instance = $this->_merge_instance_with_default_instance($instance);
-        echo $args['before_widget'];
+        echo wp_kses_post($args['before_widget']);
         /*
          * Table
          */
@@ -71,11 +70,11 @@ class Table extends \WP_Widget
                         'table_headers_previous_close_show' => (bool) sanitize_text_field($instance['table_headers_previous_close_show']),
                         'table_headers_changes_show' => (bool) sanitize_text_field($instance['table_headers_changes_show']),
                     ];
-                echo $object->get_html_widget($this->number);
+                echo wp_kses($object->get_html_widget($this->number), array_merge(wp_kses_allowed_html('post'), array('input' => array('value' => true,'type' => true,'name' => true))));
             }
         }
 
-        echo $args['after_widget'];
+        echo wp_kses_post($args['after_widget']);
     }
 
     public function update($new_instance, $old_instance)
@@ -128,7 +127,7 @@ class Table extends \WP_Widget
             array_pop($currency_list);
             array_unshift($currency_list, $first_element);
         } ?>
-        <div id="plugin-<?php echo Plugin::PLUGIN_SLUG; ?>-admin">
+        <div id="plugin-<?php echo esc_attr(Plugin::PLUGIN_SLUG); ?>-admin">
         <fieldset style="padding:5px 15px;margin-bottom:15px">
         <legend><?php esc_html_e('Currency', 'exchange-rates'); ?></legend>
         <p>
@@ -280,7 +279,7 @@ class Table extends \WP_Widget
             'inverse' => false,
             'code' => false,
             'region' => false,
-            'full_width' => false,
+            'full_width' => true,
             'amount_active' => false,
             'symbol' => false,
             'after' => false,
@@ -302,14 +301,5 @@ class Table extends \WP_Widget
         ];
 
         return wp_parse_args($instance, $settings);
-    }
-
-    public function wp_enqueue_script_style()
-    {
-        // Enqueue styles if theme don't support our plugin and widget is active.
-        if (!current_theme_supports('plugin-'.Plugin::PLUGIN_SLUG) &&
-            is_active_widget(false, false, $this->id_base)) {
-            wp_enqueue_style('plugin-'.Plugin::PLUGIN_SLUG.'-widgets');
-        }
     }
 }

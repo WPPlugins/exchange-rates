@@ -17,7 +17,7 @@ jQuery(document).ready(function() {
         return t.join(ts) + (n[1] ? dp + n[1] : '');
     }
     /* Caption - start */
-    jQuery('span.exchange-rates-caption-button').on('click', function(event) {
+    jQuery('span.exchange-rates-caption-button, strong.exchange-rates-caption-button').on('click', function(event) {
         if (jQuery('#' + jQuery(this).data('caption-id')).css('display') === 'none') {
             jQuery(jQuery(this).find('svg')[0]).css('display', 'none');
             jQuery(jQuery(this).find('svg')[1]).css('display', 'block');

@@ -11,6 +11,7 @@ use Dejurin\ExchangeRates\Service\CurrencyConverter;
 
 class Converter extends \WP_Widget
 {
+
     public function __construct()
     {
         parent::__construct(
@@ -22,7 +23,7 @@ class Converter extends \WP_Widget
             ]
         );
 
-        add_action('wp_enqueue_scripts', [$this, 'wp_enqueue_script_style']);
+        Plugin::register_public_script_style();
     }
 
     public function widget($args, $instance)
@@ -41,9 +42,9 @@ class Converter extends \WP_Widget
             'after' => (bool) sanitize_text_field($instance['after']),
         ];
 
-        echo $args['before_widget'];
-        echo $object->get_html_widget($this->number);
-        echo $args['after_widget'];
+        echo wp_kses_post($args['before_widget']);
+        echo wp_kses($object->get_html_widget($this->number), array_merge(wp_kses_allowed_html('post'), array('input' => array('value' => true,'type' => true,'name' => true))));
+        echo wp_kses_post($args['after_widget']);
     }
 
     public function update($new_instance, $old_instance)
@@ -76,7 +77,7 @@ class Converter extends \WP_Widget
             array_pop($currency_list);
             array_unshift($currency_list, $first_element);
         } ?>
-        <div id="plugin-<?php echo Plugin::PLUGIN_SLUG; ?>-admin">
+        <div id="plugin-<?php echo esc_attr(Plugin::PLUGIN_SLUG); ?>-admin">
         <p><b><?php esc_html_e('Exchange rate source:', 'exchange-rates'); ?></b> <?php echo esc_html($get_sources[$settings['source_id']]['name']); ?></p>
         <fieldset style="padding:5px 15px;margin-bottom:15px">
             <legend><?php esc_html_e('Titles', 'exchange-rates'); ?></legend>
@@ -182,14 +183,5 @@ class Converter extends \WP_Widget
         ];
 
         return wp_parse_args($instance, $settings);
-    }
-
-    public function wp_enqueue_script_style()
-    {
-        // Enqueue styles if theme don't support our plugin and widget is active.
-        if (!current_theme_supports('plugin-'.Plugin::PLUGIN_SLUG) &&
-            is_active_widget(false, false, $this->id_base)) {
-            wp_enqueue_style('plugin-'.Plugin::PLUGIN_SLUG.'-widgets');
-        }
     }
 }

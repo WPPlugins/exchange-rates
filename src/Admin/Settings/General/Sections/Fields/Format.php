@@ -28,15 +28,15 @@ class Format
         $settings = get_option(Settings::$option_name, []);
         $settings = wp_parse_args($settings, Settings::get_defaults()); ?>
 
-		<select id="<?php echo Plugin::PLUGIN_SLUG,'-',esc_attr($args['id']); ?>" name="<?php echo Plugin::PLUGIN_SLUG; ?>[<?php echo esc_attr($args['id']); ?>]">
-        <?php foreach (CurrencyFormat::get_list() as $key => $value) {
-            printf(
-            '<option value="%1$s" %2$s>%3$s</option>',
-            esc_attr($key),
-            selected($key, $settings[$args['id']], false),
-            esc_html($value['name'])
-        );
-        } ?>
+		<select id="<?php echo esc_attr( Plugin::PLUGIN_SLUG . '-' . $args['id'] ); ?>" name="<?php echo esc_attr( Plugin::PLUGIN_SLUG . '[' . $args['id'] . ']' ); ?>">
+			<?php foreach (CurrencyFormat::get_list() as $key => $value) {
+				printf(
+					'<option value="%1$s" %2$s>%3$s</option>',
+					esc_attr($key),
+					selected($key, $settings[$args['id']], false),
+					esc_html($value['name'])
+				);
+			} ?>
 		</select>
 		<?php
     }

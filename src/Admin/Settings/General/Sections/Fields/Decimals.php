@@ -27,15 +27,17 @@ class Decimals
         $settings = get_option(Settings::$option_name, []);
         $settings = wp_parse_args($settings, Settings::get_defaults()); ?>
 
-        <p><input 
-        id="<?php echo Plugin::PLUGIN_SLUG,'-',esc_attr($args['id']); ?>"
-        name="<?php echo Plugin::PLUGIN_SLUG; ?>[<?php echo esc_attr($args['id']); ?>]"
-        type="range"
-        step="1"
-        min="0"
-        max="7"
-        value="<?php echo esc_attr($settings[$args['id']]); ?>">
-        <span id="<?php echo Plugin::PLUGIN_SLUG,'-',esc_html($args['id']); ?>-show"><?php echo esc_html($settings[$args['id']]); ?></span></p>
+        <p>
+            <input 
+                id="<?php echo esc_attr(Plugin::PLUGIN_SLUG . '-' . $args['id']); ?>"
+                name="<?php echo esc_attr(Plugin::PLUGIN_SLUG . '[' . $args['id'] . ']'); ?>"
+                type="range"
+                step="1"
+                min="0"
+                max="7"
+                value="<?php echo esc_attr($settings[$args['id']]); ?>">
+            <span id="<?php echo esc_attr(Plugin::PLUGIN_SLUG . '-' . $args['id']); ?>-show"><?php echo esc_html($settings[$args['id']]); ?></span>
+        </p>
 		<?php
     }
 }
