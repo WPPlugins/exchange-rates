@@ -3,7 +3,7 @@
 namespace Dejurin\ExchangeRates;
 
 /**
- * @version 1.2.0
+ * @version 1.2.1
  */
 
 use Dejurin\ExchangeRates\Admin\Notices;
@@ -11,7 +11,7 @@ use Dejurin\ExchangeRates\Admin\Notices;
 
 class Plugin
 {
-    public const VERSION = '1.2.0';
+    public const VERSION = '1.2.1';
     public const NAME = 'Exchange Rates';
     public const PLUGIN_SLUG = 'exchange-rates';
     public $plugin_path = '';

@@ -10,13 +10,20 @@ class Dev
     public static function caption($parameters, $time, $widget_nubmer, $widget_slug, $source_id, $dev = 1)
     {
         // $get_currencies = Currencies::get_currencies();
-
         try {
             $put_time = new \DateTime($time['put_time']);
             $local_time = new \DateTime($time['local_time']);
         } catch (Exception $e) {
             $put_time = new \DateTime(gmdate("r", time()));
             $local_time = new \DateTime(gmdate("r", time()));
+        }
+
+        // $tz_name = wp_timezone_string();
+        $put_time_timestamp = strtotime($time['put_time']);
+        if ($put_time_timestamp === false) {
+            $wp_i18n_put_time_d_M = wp_date('d M', time());
+        } else {
+            $wp_i18n_put_time_d_M = wp_date('d M', $put_time_timestamp);
         }
 
         $get_sources = Sources::get_list();
@@ -31,10 +38,10 @@ class Dev
         $html = '<div class="cr-'.Plugin::PLUGIN_SLUG.'"><div class="exchange-rates d-flex exchange-rates-caption">';
 
         if (1 === $dev) {
-            $template = '%1$s&nbsp;&middot;&nbsp;<a href="'
+            $template = '%3$s&nbsp;&middot;&nbsp;<a href="'
                         .((!is_null($quote_currency)) ? 'https://'.esc_attr($_base_currency).'.'.\Dejurin\ExchangeRates\Models\Sources::$_new1.'/'.esc_attr($_quote_currency) : 'https://'.esc_attr($_base_currency).'.'.\Dejurin\ExchangeRates\Admin\Admin::$_new1).'"'
                         .' target="_blank" rel="noreferrer noopener">'
-                        .'%2$s</a>&nbsp;&middot;&nbsp;%3$s&nbsp;';
+                        .'%1$s</a>&nbsp;&middot;&nbsp;%2$s';
         }
         else if (2 === $dev) {
             $_add = \Dejurin\ExchangeRates\Models\Sources::$_new2;
@@ -51,10 +58,10 @@ class Dev
             if (0 === $dev) {
                 $_add = \Dejurin\ExchangeRates\Models\Sources::$_new0;
             }
-            $template = '%1$s&nbsp;&middot;&nbsp;<a href="'
+            $template = '%3$s&nbsp;&middot;&nbsp;<a href="'
                     .'https://'.esc_attr($_add).'/'.esc_attr($_base_currency).'"'
                     .' target="_blank" rel="noreferrer noopener">'
-                    .'%2$s</a>&nbsp;&middot;&nbsp;%3$s&nbsp;';
+                    .'FX Source</a>:&nbsp;%1$s&nbsp;';
         }
 
         if (2 === $dev) {
@@ -62,7 +69,14 @@ class Dev
                 $template,
                 '<a href="https://currencyrate.today/" target="_blank" rel="nofollow noreferrer noopener">'.$source['short'].'</a>',
                 (!is_null($quote_currency) ? $parameters['base_currency'].'/'.$quote_currency : $parameters['base_currency']),
-                $put_time->format('d M')
+                $wp_i18n_put_time_d_M
+            );
+        } else if (1 === $dev) {
+            $html .= sprintf(
+                $template,
+                $source['short'],
+                (!is_null($quote_currency) ? $parameters['base_currency'].'/'.$quote_currency : $parameters['base_currency']),
+                $wp_i18n_put_time_d_M
             );
         }
         else {
@@ -70,7 +84,7 @@ class Dev
                 $template,
                 '<strong role="button" title="'.esc_attr__('Info', 'exchange-rates').'" data-caption-id="'.esc_attr($widget_slug).'-info-caption'.esc_attr($widget_nubmer).'" class="d-flex info '.esc_attr(Plugin::PLUGIN_SLUG).'-caption-button">'.$source['short'].'</strong>',
                 (!is_null($quote_currency) ? $parameters['base_currency'].'/'.$quote_currency : $parameters['base_currency']),
-                $put_time->format('d M')
+                $wp_i18n_put_time_d_M
             );
         }
         $html .= '</div>';

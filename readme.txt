@@ -3,12 +3,12 @@ Contributors: falselight
 Tags: currency converter, currency conversion, currency exchange, exchange rates, currencies
 Requires at least: 3.1
 Requires PHP: 5.3
-Tested up to: 6.4
-Stable tag: 1.2.0
+Tested up to: 6.7
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-❤️‍ It is a Currency Converter & Exchange Rates Widgets, easy-to-use, with beautiful UI. Included rates of 86 world banks (sources).
+Currency Converter & Exchange Rates Widgets, easy-to-use, with beautiful UI. 🔑 No API key needed, ❤️‍ plug and play.
 
 == 📌 About ==
 
@@ -27,6 +27,7 @@ Video demonstration of the settings and capabilities of the plugin.
 ☑️ 200+ [Currencies](https://currencyrate.today/different-currencies) and Popular [CryptoCurrencies](https://currencyrate.today/other);
 ☑️ Currency exchange rate data from 86 central banks of the world;
 ☑️ Including: black markets, dollar blue etc., [sources](https://api-bank.fex.to/);
+☑️ 🔑 No API key needed;
 ☑️ Updates automatically (per hour by WordPress Cron);
 ☑️ Flexible design and settings, easy to adapt to your style;
 ☑️ Types of currency icons: rectangular, square, circler;
@@ -377,25 +378,30 @@ The main data hub is the website [CurrencyRate](https://currencyrate.today/).
 
 == Changelog ==
 
+= 1.2.1 =
+* Right-to-Left style Fixed
+* Minor Bugs Fixed
+* Ready to WP 6.5
+
 = 1.2.0 =
 * ✅ Plugin Check: 🎉 No errors found.
 * Fixed: XSS Vulnerability Security
 * Enhanced performance optimizations
 * Fixed Accessibility
-* Minor Bug Fix
+* Minor Bug Fixed
 * Ready to WP 6.5
 
 = 1.1.6 =
-* Minor Bug Fix
+* Minor Bug Fixed
 
 = 1.1.5 =
 * Tested WordPress up to 6.4
 * Add sources: 🇪🇬 Egypt Pound Black Market Rate
 * Add sources: 🎮 Second Life Game Currency: Linden Dollar
-* Minor Bug Fix
+* Minor Bug Fixed
 
 = 1.1.4 =
-* Minor Bug Fix
+* Minor Bug Fixed
 
 = 1.1.3 =
 * Fixed short code generator
@@ -414,19 +420,19 @@ The main data hub is the website [CurrencyRate](https://currencyrate.today/).
 * Black Market Naira
 * Sayrafa Rate LBP
 * Removed names of banks for translations (nationals names only)
-* Minor Bug Fix
+* Minor Bug Fixed
 
 = 1.0.4 =
 * Fixed compatibility with other plugins (thank you for bug report @denver28)
 * Fixed PHP 8 compatibility
-* Minor Bug Fix
+* Minor Bug Fixed
 
 = 1.0.3 =
-* Minor Bug Fix
+* Minor Bug Fixed
 
 = 1.0.2 =
 * Add new sources
-* Minor Bug Fix
+* Minor Bug Fixed
 
 = 1.0.1 =
 * Fixed: "amount form" - decimal comma format
@@ -456,11 +462,11 @@ Update
 Update
 
 = 1.0.3 =
-Minor Bug Fix
+Minor Bug Fixed
 
 = 1.0.2 =
 Add new sources
-Minor Bug Fix
+Minor Bug Fixed
 
 = 1.0.1 =
 For uses decimal comma format
