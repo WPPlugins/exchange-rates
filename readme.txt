@@ -4,7 +4,7 @@ Tags: currency converter, currency conversion, currency exchange, exchange rates
 Requires at least: 3.1
 Requires PHP: 5.3
 Tested up to: 6.7
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -378,6 +378,9 @@ The main data hub is the website [CurrencyRate](https://currencyrate.today/).
 
 == Changelog ==
 
+= 1.2.2 =
+* Minor Bugs Fixed
+
 = 1.2.1 =
 * Right-to-Left style Fixed
 * Minor Bugs Fixed
@@ -442,6 +445,12 @@ The main data hub is the website [CurrencyRate](https://currencyrate.today/).
 * First release.
 
 == Upgrade Notice ==
+
+= 1.2.2 =
+Update
+
+= 1.1.5 =
+Update
 
 = 1.1.4 =
 Update

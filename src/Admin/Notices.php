@@ -32,7 +32,7 @@ use Dejurin\ExchangeRates\Plugin;
             if ( is_string( $dismiss_option ) ) {
                 update_option(Plugin::PLUGIN_SLUG."_dismissed_".$dismiss_option, true);
                 if (get_option(Plugin::PLUGIN_SLUG."_dismissed_".$dismiss_option) == 1) {
-                    esc_html_e('Successful!');
+                    esc_html_e('Successful!', 'exchange-rates');
                     wp_die();
                 }
             }

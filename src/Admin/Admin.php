@@ -33,7 +33,7 @@ class Admin
             if (($current_time - $last_update_time) < $update_delay_seconds) {
                 $message = sprintf(
                     /* translators: %s: Number of seconds to wait */
-                    esc_html__('Please wait before updating again. Timeout: %s second(s).', 'your-text-domain'),
+                    esc_html__('Please wait before updating again. Timeout: %s second(s).', 'exchange-rates'),
                     absint($update_delay_seconds - ($current_time - $last_update_time))
                 );
                 
