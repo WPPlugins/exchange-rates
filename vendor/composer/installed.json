@@ -2,23 +2,23 @@
     "packages": [
         {
             "name": "dejurin/php-table-generate",
-            "version": "1.0.0",
-            "version_normalized": "1.0.0.0",
+            "version": "1.0.1",
+            "version_normalized": "1.0.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dejurin/php-table-generate.git",
-                "reference": "28376d52aa677d496ffd54e4e3b02170944d275d"
+                "reference": "2e57d5d63684745d002026bc1cd753c3a207f463"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dejurin/php-table-generate/zipball/28376d52aa677d496ffd54e4e3b02170944d275d",
-                "reference": "28376d52aa677d496ffd54e4e3b02170944d275d",
+                "url": "https://api.github.com/repos/dejurin/php-table-generate/zipball/2e57d5d63684745d002026bc1cd753c3a207f463",
+                "reference": "2e57d5d63684745d002026bc1cd753c3a207f463",
                 "shasum": ""
             },
             "require": {
                 "php": ">=5.4"
             },
-            "time": "2022-06-04T21:34:12+00:00",
+            "time": "2025-03-04T17:33:04+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {

@@ -6,6 +6,7 @@ jQuery(document).ready(function ($) {
       url: ExchangeRatesForceDataUpdateAjax.ajaxurl,
       data: {
         action: "exchange_rates_force_data_update",
+        nonce: ExchangeRatesForceDataUpdateAjax.nonce,
       },
       success: function (response) {
         if (response.success) {

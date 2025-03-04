@@ -17,11 +17,20 @@ class Admin
             $script_url = plugin_dir_url(__FILE__) . $file;
             $script_path = plugin_dir_path(__FILE__) . $file;
             wp_enqueue_script('exchange-rates-force-data-update-js', $script_url, array('jquery'), filemtime($script_path), true);
-            wp_localize_script('exchange-rates-force-data-update-js', 'ExchangeRatesForceDataUpdateAjax', array('ajaxurl' => admin_url('admin-ajax.php')));
+            wp_localize_script('exchange-rates-force-data-update-js', 'ExchangeRatesForceDataUpdateAjax', array(
+                'ajaxurl' => admin_url('admin-ajax.php'),
+                'nonce' => wp_create_nonce('exchange_rates_force_data_update_nonce'),
+            ));
         });
 
         // Register the action hook for handling the AJAX request
         add_action('wp_ajax_exchange_rates_force_data_update', function() {
+            check_ajax_referer('exchange_rates_force_data_update_nonce', 'nonce');
+
+            if (!current_user_can('manage_options')) {
+                wp_send_json_error(['message' => 'Access denied!']);
+            }
+
             $settings = get_option(\Dejurin\ExchangeRates\Models\Settings::$option_name, []);
             $settings = wp_parse_args($settings, \Dejurin\ExchangeRates\Models\Settings::get_defaults());
 
