@@ -3,8 +3,8 @@ Contributors: falselight
 Tags: currency converter, currency conversion, currency exchange, exchange rates, currencies
 Requires at least: 3.1
 Requires PHP: 5.3
-Tested up to: 6.7
-Stable tag: 1.2.3
+Tested up to: 6.8
+Stable tag: 1.2.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -378,6 +378,9 @@ The main data hub is the website [CurrencyRate](https://currencyrate.today/).
 
 == Changelog ==
 
+== 1.2.4 ==
+* Fixed compatibility with PHP 8.
+
 == 1.2.3 ==
 * Fixed: Vulnerability Security
 
@@ -448,6 +451,9 @@ The main data hub is the website [CurrencyRate](https://currencyrate.today/).
 * First release.
 
 == Upgrade Notice ==
+
+= 1.2.4 =
+Update
 
 = 1.2.3 =
 Important security update.

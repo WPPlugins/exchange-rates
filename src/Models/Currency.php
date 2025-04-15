@@ -17,6 +17,8 @@ class Currency
     private $rates = null;
     private $reverse = false;
     private $zero_symbol = '&ndash;';
+    private $settings = [];
+    private $base_currency_source;
 
     public function __construct($parameters, $currency)
     {
