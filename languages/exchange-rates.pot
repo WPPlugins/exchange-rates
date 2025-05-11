@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Exchange Rates 1.2.4\n"
+"Project-Id-Version: Exchange Rates 1.2.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/exchange-rates/\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-03-04T18:29:15+00:00\n"
+"POT-Creation-Date: 2025-05-11T18:56:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: exchange-rates\n"
@@ -276,7 +276,7 @@ msgid "Please rate plugin"
 msgstr ""
 
 #: src/Admin/Settings/General/Sections/CurrencyTable.php:24
-#: src/Shortcodes/CurrencyTable.php:39
+#: src/Shortcodes/CurrencyTable.php:44
 #: src/Widgets/Converter.php:99
 #: src/Widgets/Table.php:132
 #: src/Widgets/Table.php:291
@@ -1915,22 +1915,22 @@ msgstr ""
 msgid "Error: Check parameters of widget or shortcode. Probably you changed the source of currency rates, where there was not the desired currency that you selected before."
 msgstr ""
 
-#: src/Shortcodes/CurrencyTable.php:40
+#: src/Shortcodes/CurrencyTable.php:45
 #: src/Widgets/Table.php:292
 msgid "Code"
 msgstr ""
 
-#: src/Shortcodes/CurrencyTable.php:41
+#: src/Shortcodes/CurrencyTable.php:46
 #: src/Widgets/Table.php:293
 msgid "Price"
 msgstr ""
 
-#: src/Shortcodes/CurrencyTable.php:42
+#: src/Shortcodes/CurrencyTable.php:47
 #: src/Widgets/Table.php:294
 msgid "Previous Close"
 msgstr ""
 
-#: src/Shortcodes/CurrencyTable.php:43
+#: src/Shortcodes/CurrencyTable.php:48
 #: src/Widgets/Table.php:295
 msgid "Changes"
 msgstr ""

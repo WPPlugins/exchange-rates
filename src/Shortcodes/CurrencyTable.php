@@ -15,6 +15,11 @@ class CurrencyTable
 
     public function __construct()
     {
+        add_action('init', [$this, 'init']);
+    }
+
+    public function init()
+    {
         add_shortcode(Plugin::PLUGIN_SLUG.'_currency-table', [$this, 'shortcode']);
         // Default
         $this->default_attr = [
