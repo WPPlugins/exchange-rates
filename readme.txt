@@ -1,23 +1,25 @@
 === Exchange Rates ===
 Contributors: falselight
 Tags: currency converter, currency conversion, currency exchange, exchange rates, currencies
+Donate link: https://currencyrate.today/
 Requires at least: 3.1
 Requires PHP: 5.3
-Tested up to: 6.8
-Stable tag: 1.2.5
+Tested up to: 6.9
+Stable tag: 1.3.0
 License: GPLv2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Currency Converter & Exchange Rates Widgets, easy-to-use, with beautiful UI. 🔑 No API key needed, ❤️‍ plug and play.
 
-== 📌 About ==
+== Description ==
 
-Simple and powerful real-time Currency Converter and Exchange Rates widgets for your website/blog or e-commerce. Included exchange rates data, from 86 (sources) central banks of the world.
+Simple and powerful real-time Currency Converter and Exchange Rates widgets.  
+Perfect for blogs, e-commerce shops, travel websites, and financial portals.  
+Includes exchange rate data from 86 central banks and sources worldwide.
 
 [DEMO👀](https://yuri.ws/2022/08/14/privatbank-currency-exchange-rates/)
 
-Video demonstration of the settings and capabilities of the plugin.
-[youtube https://www.youtube.com/watch?v=FTxvE9oeDyU]
+[Video Demo ▶️](https://www.youtube.com/watch?v=FTxvE9oeDyU)
 
 📩 Feel free, write if you will have any questions: [online support](https://wordpress.org/support/plugin/exchange-rates/)
 ⭐️ Please, don't forget to [RATE the plugin](https://wordpress.org/support/plugin/exchange-rates/reviews/#new-post). 🙏 This will influence future development.
@@ -30,7 +32,7 @@ Video demonstration of the settings and capabilities of the plugin.
 ☑️ 🔑 No API key needed;
 ☑️ Updates automatically (per hour by WordPress Cron);
 ☑️ Flexible design and settings, easy to adapt to your style;
-☑️ Types of currency icons: rectangular, square, circler;
+☑️ Types of currency icons: rectangular, square, circular;
 ☑️ Real-time conversion;
 ☑️ Easy-to-use;
 ☑️ Free forever;
@@ -38,20 +40,42 @@ Video demonstration of the settings and capabilities of the plugin.
 ☑️ Our plugin will complement your site and keep your users engaged.
 
 
-== 📌 Widgets ==
+== Widgets ==
 
 - Currency Converter is easy to use, simple real-time converter;
 ✔ Universal widget, it can be used on travel and property website/blog, as well as online stores.
 - Currency Table is a table with exchange rates and another features.
 ✔ The currency rates table is mainly used by news websites, portals and financial forums.
 
-== 📌 Shortcode ==
+== Shortcode ==
 
 - Badge is a simple exchange rates list.
 ✔ An excellent shortcode that can be used in international online stores. With ease you can add a list of prices in different currencies to the product page.
 
 
+== Installation ==
+
+= From your WordPress dashboard =
+1. Visit "Plugins > Add New"
+2. Search for "Exchange Rates"
+3. Activate "Exchange Rates" from your Plugins page.
+4. Add widgets on yourdomain.com/wp-admin/widgets.php page.
+
+= From WordPress.org =
+1. Download "Exchange Rates".
+2. Upload the "Exchange Rates" directory to your "/wp-content/plugins/" directory, using your favorite method (ftp, sftp, scp, etc...).
+3. Activate "Exchange Rates" from your Plugins page.
+4. Add widgets on yourdomain.com/wp-admin/widgets.php page.
+
+== Frequently Asked Questions ==
+
+= ⏲️ How often is the data updated? =
+
+Each hour.
+
 = 💱 Data sources 💱 =
+
+The main data hub is the website [CurrencyRate](https://currencyrate.today/).
 
 We are collect data from multiple data sources and store them on our server, [https://api-bank.fex.to/](https://api-bank.fex.to/). This plugin retrieve data  one request per hour by WordPress Cron. Our public API don't require any keys or passwords. Data providers, such as:
 
@@ -158,7 +182,6 @@ We are collect data from multiple data sources and store them on our server, [ht
 - Bangladeshi Taka
 - Barbados Dollar
 - Belarusian ruble
-- Belarussian Ruble
 - Belize Dollar
 - Bermudian Dollar
 - Bhutanese Ngultrum
@@ -235,7 +258,6 @@ We are collect data from multiple data sources and store them on our server, [ht
 - Lesotho Loti
 - Liberian Dollar
 - Libyan Dinar
-- Linden Dollar
 - Macanese Pataca
 - Macedonian Denar
 - Malagasy Ariary
@@ -319,190 +341,148 @@ We are collect data from multiple data sources and store them on our server, [ht
 - W-African Unit of Account
 - Yemeni Rial
 - Zambian Kwacha
-- Zimbabwean Dollar
 - ARS blue dollar
 - Linden Dollar
-
-
-== 📌 Installation ==
-
-= From your WordPress dashboard =
-
-1. Visit "Plugins > Add New"
-2. Search for "Exchange Rates & Currency Converter - Widgets"
-3. Activate Exchange Rates & Currency Converter - Widgets from your Plugins page.
-4. Add widgets on yourdomain.com/wp-admin/widgets.php page.
-
-
-= 📌 From WordPress.org =
-
-1. Download Exchange Rates & Currency Converter - Widgets.
-2. Upload the "Exchange Rates & Currency Converter - Widgets" directory to your "/wp-content/plugins/" directory, using your favorite method (ftp, sftp, scp, etc...).
-3. Activate Exchange Rates & Currency Converter - Widgets from your Plugins page.
-4. Add widgets on yourdomain.com/wp-admin/widgets.php page.
-
-
-= 📌 From WordPress "Add Plugins" =
-
-1. Download Exchange Rates & Currency Converter - Widgets.
-2. Go to yourdomain.com/wp-admin/plugin-install.php
-3. Press button "Upload Plugin"
-3. Choise "Exchange Rates & Currency Converter - Widgets" zip archive and press button "Install Now".
-4. Add widgets on yourdomain.com/wp-admin/widgets.php page.
-
-== Frequently Asked Questions ==
-
-= ⏲️ How often is the data updated? =
-
-Each hour.
-
-= 💽 Data provider? =
-
-Data is collected and analyzed from various 🗄️ [sources](https://api-bank.fex.to/). 
-The main data hub is the website [CurrencyRate](https://currencyrate.today/).
+- Caribbean Guilder
+- Zimbabwean Dollar
+- Zimbabwean ZiG
 
 == Screenshots ==
 
 1. screenshot-1.png - Currency Table Widget (Exchange Rates) with circular icons
 2. screenshot-2.png - Currency Converter Widget
-1. screenshot-3.png - Currency Table Widget (Exchange Rates) with circular icons, country
-1. screenshot-4.png - Currency Table Widget (Exchange Rates) with emoji icons, country
-1. screenshot-5.png - Currency Table Shortcode (Exchange Rates) with circular icons, country, code, prev price and changes
-1. screenshot-6.png - Badge Shortcode (Exchange Rates) with emoji icons
-1. screenshot-7.png - Badge Shortcode (Exchange Rates) with circular icons
-1. screenshot-8.png - Currency Table Widget (Exchange Rates) with active amount input
-1. screenshot-9.png - Currency Table Widget (Exchange Rates) with active amount input, circular icons, code, prev price and changes
-1. screenshot-10.png - Currency Table Widget (Exchange Rates) with active amount input, rectangular icons, code, prev price and changes
-1. screenshot-11.png - Admin panel / Appearance / Widgets preview
-1. screenshot-12.png - Plugin settings page
+3. screenshot-3.png - Currency Table Widget (Exchange Rates) with circular icons, country
+4. screenshot-4.png - Currency Table Widget (Exchange Rates) with emoji icons, country
+5. screenshot-5.png - Currency Table Shortcode (Exchange Rates) with circular icons, country, code, prev price and changes
+6. screenshot-6.png - Badge Shortcode (Exchange Rates) with emoji icons
+7. screenshot-7.png - Badge Shortcode (Exchange Rates) with circular icons
+8. screenshot-8.png - Currency Table Widget (Exchange Rates) with active amount input
+9. screenshot-9.png - Currency Table Widget (Exchange Rates) with active amount input, circular icons, code, prev price and changes
+10. screenshot-10.png - Currency Table Widget (Exchange Rates) with active amount input, rectangular icons, code, prev price and changes
+11. screenshot-11.png - Admin panel / Appearance / Widgets preview
+12. screenshot-12.png - Plugin settings page
 
 == Changelog ==
 
-== 1.2.5 ==
-* Minor Bugs Fixed
+= 1.3.0 =
+* Added: Caribbean Guilder (XCG) and Zimbabwean ZiG (ZWG).
+* Security: fixed vulnerability.
+* Minor bug fixes and improvements.
 
-== 1.2.4 ==
-* Fixed compatibility with PHP 8.
+= 1.2.5 =
+* Minor bug fixes.
 
-== 1.2.3 ==
-* Fixed: Vulnerability Security
+= 1.2.4 =
+* Improved compatibility with PHP 8.
+
+= 1.2.3 =
+* Security: fixed vulnerability.
 
 = 1.2.2 =
-* Minor Bugs Fixed
+* Minor bug fixes.
 
 = 1.2.1 =
-* Right-to-Left style Fixed
-* Minor Bugs Fixed
-* Ready to WP 6.5
+* Added RTL (Right-to-Left) style support.
+* Minor bug fixes.
+* Tested up to WordPress 6.5.
 
 = 1.2.0 =
-* ✅ Plugin Check: 🎉 No errors found.
-* Fixed: XSS Vulnerability Security
-* Enhanced performance optimizations
-* Fixed Accessibility
-* Minor Bug Fixed
-* Ready to WP 6.5
+* Security: fixed XSS vulnerability.
+* Performance optimizations.
+* Accessibility improvements.
+* Minor bug fixes.
+* Tested up to WordPress 6.5.
 
 = 1.1.6 =
-* Minor Bug Fixed
+* Minor bug fixes.
 
 = 1.1.5 =
-* Tested WordPress up to 6.4
-* Add sources: 🇪🇬 Egypt Pound Black Market Rate
-* Add sources: 🎮 Second Life Game Currency: Linden Dollar
-* Minor Bug Fixed
+* Tested up to WordPress 6.4.
+* Added source: 🇪🇬 Egypt Pound Black Market Rate.
+* Added source: 🎮 Second Life game currency (Linden Dollar).
+* Minor bug fixes.
 
 = 1.1.4 =
-* Minor Bug Fixed
+* Minor bug fixes.
 
 = 1.1.3 =
-* Fixed short code generator
+* Fixed shortcode generator.
 
 = 1.1.2 =
-* Fixed classic widget generator
+* Fixed classic widget generator.
 
 = 1.1.1 =
-* Fixed style compatibility
+* Improved style compatibility.
 
 = 1.1.0 =
-* Added some brand-new sources, included: black markets, blue dollar etc.
-* Devises du Square Port-Saïd à Alger
-* Dólar Blue
-* Black Market Hryvnia
-* Black Market Naira
-* Sayrafa Rate LBP
-* Removed names of banks for translations (nationals names only)
-* Minor Bug Fixed
+* Added new sources including black markets, blue dollar, etc.
+* Added Devises du Square Port-Saïd à Alger.
+* Added Dólar Blue.
+* Added Black Market Hryvnia.
+* Added Black Market Naira.
+* Added Sayrafa Rate LBP.
+* Simplified translations by removing bank names.
+* Minor bug fixes.
 
 = 1.0.4 =
-* Fixed compatibility with other plugins (thank you for bug report @denver28)
-* Fixed PHP 8 compatibility
-* Minor Bug Fixed
+* Improved compatibility with other plugins (thanks @denver28).
+* Improved PHP 8 compatibility.
+* Minor bug fixes.
 
 = 1.0.3 =
-* Minor Bug Fixed
+* Minor bug fixes.
 
 = 1.0.2 =
-* Add new sources
-* Minor Bug Fixed
+* Added new sources.
+* Minor bug fixes.
 
 = 1.0.1 =
-* Fixed: "amount form" - decimal comma format
-* CSS caption color fixed
+* Fixed decimal comma format for “amount form”.
+* Fixed CSS caption color.
 
 = 1.0.0 =
-* First release.
+* Initial release.
 
 == Upgrade Notice ==
 
+= 1.3.0 =
+Important update: added new currencies (Caribbean Guilder, Zimbabwean ZiG) and fixed a security issue. Recommended for all users.
+
+= 1.2.5 =
+Maintenance release: minor bug fixes.
+
 = 1.2.4 =
-Update
+Compatibility update: improved support for PHP 8.
 
 = 1.2.3 =
-Important security update.
+Security update: vulnerability fixed. Please update immediately.
 
 = 1.2.2 =
-Update
+Maintenance release: minor bug fixes.
+
+= 1.2.1 =
+Added RTL style support and tested up to WordPress 6.5. Minor fixes.
+
+= 1.2.0 =
+Major release: fixed XSS vulnerability, improved performance and accessibility, tested up to WordPress 6.5.
 
 = 1.1.5 =
-Update
-
-= 1.1.4 =
-Update
-
-= 1.1.3 =
-Update
-
-= 1.1.2 =
-Update
-
-= 1.1.1 =
-Update
+New sources added (Egypt Pound Black Market, Linden Dollar). Tested up to WordPress 6.4.
 
 = 1.1.0 =
-Update
+Added multiple new exchange rate sources (blue dollar, black markets, Sayrafa rate, etc.). Minor fixes.
 
 = 1.0.4 =
-Update
-
-= 1.0.3 =
-Minor Bug Fixed
-
-= 1.0.2 =
-Add new sources
-Minor Bug Fixed
-
-= 1.0.1 =
-For uses decimal comma format
+Improved compatibility with other plugins and PHP 8.
 
 = 1.0.0 =
-First release.
+First public release.
 
 
 == 🍩 Donations ==
 
-ℹ️ Official website & 💹 Source: [CurrencyRate](https://currencyrate.today/)
-💵 Currency Convert Online: [CurrencyConvert.Online](https://currencyconvert.online/)
+ℹ️ Sources: [CurrencyRate](https://currencyrate.today/)
+💵 [CurrencyConvert.Online](https://currencyconvert.online/)
 
 💰 Your might like it:
 🔵 [Exchange Rates Widget](https://wordpress.org/plugins/exchange-rates-widget/)

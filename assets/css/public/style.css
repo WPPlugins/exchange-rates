@@ -249,13 +249,13 @@
 }
 
 .cr-exchange-rates.shortcode-exchange-rates-badge .badge-leaders span:first-child {
-	display: inline-flex;
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
 	padding: 0.4rem 0.8rem;
-	text-align: start;
-	flex: 1 1 auto !important;
 	border-top-left-radius: var(--radius);
 	border-bottom-left-radius: var(--radius);
-	align-items: center !important;
+	flex: 0 0 auto !important;
 }
 
 .cr-exchange-rates.shortcode-exchange-rates-badge .badge-leaders span+span {

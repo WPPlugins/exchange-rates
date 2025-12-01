@@ -2,16 +2,16 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Exchange Rates 1.2.5\n"
+"Project-Id-Version: Exchange Rates 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/exchange-rates/\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-05-11T18:56:07+00:00\n"
+"POT-Creation-Date: 2025-08-26T20:02:55+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.11.0\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: exchange-rates\n"
 
 #. Plugin Name of the plugin
@@ -41,6 +41,7 @@ msgstr ""
 
 #. translators: %s: Number of seconds to wait
 #: src/Admin/Admin.php:45
+#, php-format
 msgid "Please wait before updating again. Timeout: %s second(s)."
 msgstr ""
 
@@ -1827,6 +1828,7 @@ msgid "Zimbabwean Dollar"
 msgstr ""
 
 #: src/Models/Currencies.php:985
+#: src/Models/Currencies.php:1005
 msgid "Zimbabwe"
 msgstr ""
 
@@ -1840,6 +1842,18 @@ msgstr ""
 
 #: src/Models/Currencies.php:994
 msgid "Binance Coin"
+msgstr ""
+
+#: src/Models/Currencies.php:999
+msgid "Caribbean Guilder"
+msgstr ""
+
+#: src/Models/Currencies.php:1000
+msgid "Curaçao and Sint Maarten"
+msgstr ""
+
+#: src/Models/Currencies.php:1004
+msgid "Zimbabwean ZiG"
 msgstr ""
 
 #: src/Models/Dev.php:85

@@ -65,7 +65,7 @@ class CurrencyConverter
         $this->parameters['base_currency'] = $this->parameters['from'];
         $this->parameters['quote_currency'] = $this->parameters['to'];
 
-        $html .= json_encode($arr);
+        $html .= wp_json_encode($arr);
         $html .= "'>".esc_html__('Loading...', 'exchange-rates');
         $html .= '</div></div>';
         $html .= Dev::caption(

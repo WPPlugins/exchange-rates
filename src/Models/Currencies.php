@@ -994,6 +994,16 @@ class Currencies
                 'name' => esc_html__('Binance Coin', 'exchange-rates'),
                 'region' => esc_html__('Crypto', 'exchange-rates'),
             ],
+            'XCG' => [
+                'flag' => 'SX',
+                'name' => esc_html__('Caribbean Guilder', 'exchange-rates'),
+                'region' => esc_html__('Curaçao and Sint Maarten', 'exchange-rates'),
+            ],
+            'ZWG' => [
+                'flag' => 'ZW',
+                'name' => esc_html__('Zimbabwean ZiG', 'exchange-rates'),
+                'region' => esc_html__('Zimbabwe', 'exchange-rates'),
+            ],
         ];
     }
 }
