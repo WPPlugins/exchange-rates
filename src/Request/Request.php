@@ -2,6 +2,10 @@
 
 namespace Dejurin\ExchangeRates\Request;
 
+if (!defined('ABSPATH')) {
+    exit;
+}
+
 // use \Dejurin\ExchangeRates\Plugin;
 
 class Request
@@ -16,20 +20,46 @@ class Request
     public function data()
     {
         $response = wp_remote_get($this->api_url, ['timeout' => 15]);
-        $error = is_wp_error($response);
-        $body = null;
-        $error_message = null;
-        if (is_array($response) && !$error) {
-            // $headers = $this->response['headers'];
-            $body = json_decode($response['body'], true);
-        } else {
-            $error_message = $response->get_error_message();
+
+        if (is_wp_error($response)) {
+            return [
+                'status' => false,
+                'data' => null,
+                'error' => $response->get_error_message(),
+            ];
+        }
+
+        $code = wp_remote_retrieve_response_code($response);
+        if ($code < 200 || $code >= 300) {
+            return [
+                'status' => false,
+                'data' => null,
+                'error' => sprintf('HTTP response code %s.', $code),
+            ];
+        }
+
+        $body = wp_remote_retrieve_body($response);
+        if ('' === $body) {
+            return [
+                'status' => false,
+                'data' => null,
+                'error' => 'Empty response body.',
+            ];
+        }
+
+        $data = json_decode($body, true);
+        if (JSON_ERROR_NONE !== json_last_error()) {
+            return [
+                'status' => false,
+                'data' => null,
+                'error' => json_last_error_msg(),
+            ];
         }
 
         return [
-            'status' => !$error,
-            'data' => $body,
-            'error' => $error_message,
+            'status' => true,
+            'data' => $data,
+            'error' => null,
         ];
     }
 }

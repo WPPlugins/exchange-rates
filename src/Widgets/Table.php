@@ -2,6 +2,10 @@
 
 namespace Dejurin\ExchangeRates\Widgets;
 
+if (!defined('ABSPATH')) {
+    exit;
+}
+
 use Dejurin\ExchangeRates\Models\Checkbox;
 use Dejurin\ExchangeRates\Models\Currencies;
 use Dejurin\ExchangeRates\Models\Flags;
@@ -10,6 +14,7 @@ use Dejurin\ExchangeRates\Models\Sources;
 use Dejurin\ExchangeRates\Models\TableColumns;
 use Dejurin\ExchangeRates\Plugin;
 use Dejurin\ExchangeRates\Service\CurrencyTable;
+use Dejurin\ExchangeRates\Service\RatesData;
 
 class Table extends \WP_Widget
 {
@@ -119,8 +124,15 @@ class Table extends \WP_Widget
         $get_sources = Sources::get_list();
         $instance = $this->_merge_instance_with_default_instance($instance);
         $settings = get_option(Settings::$option_name, []);
-        $rates = get_option(Plugin::PLUGIN_SLUG.'_rates');
-        $currency_list = array_keys($rates['data'][0]['rates']);
+        $settings = wp_parse_args($settings, Settings::get_defaults());
+        $rates = RatesData::get();
+        $currency_list = RatesData::get_rate_codes($rates);
+
+        if (empty($currency_list)) { ?>
+            <p><?php esc_html_e('Exchange-rate data is not available yet. Save plugin settings or force a data update first.', 'exchange-rates'); ?></p>
+            <?php
+            return;
+        }
 
         if ('currencyrate' !== $settings['source_id']) {
             $first_element = end($currency_list);
@@ -146,6 +158,10 @@ class Table extends \WP_Widget
 			<?php
 
         foreach ($currency_list as $value) {
+            if (!isset($get_currencies[$value])) {
+                continue;
+            }
+
             printf(
                         '<option value="%s"%s>%s</option>',
                         esc_attr($value),
@@ -165,6 +181,10 @@ class Table extends \WP_Widget
             id="<?php echo esc_html($this->get_field_id('currency_list')); ?>"
             name="<?php echo esc_html($this->get_field_name('currency_list')); ?>[]">
         <?php foreach ($currency_list as $value) {
+            if (!isset($get_currencies[$value])) {
+                continue;
+            }
+
             printf(
                 '<option value="%s"%s>%s</option>',
                 esc_attr($value),

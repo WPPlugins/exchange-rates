@@ -2,6 +2,10 @@
 
 namespace Dejurin\ExchangeRates\Admin;
 
+if (!defined('ABSPATH')) {
+    exit;
+}
+
 use Dejurin\ExchangeRates\Plugin;
 
     class Notices {
@@ -28,8 +32,17 @@ use Dejurin\ExchangeRates\Plugin;
         }
 
         public function action_admin_init() {
-            $dismiss_option = filter_input(INPUT_GET, Plugin::PLUGIN_SLUG.'_dismiss', 513);
-            if ( is_string( $dismiss_option ) ) {
+            $dismiss_option = isset($_GET[Plugin::PLUGIN_SLUG.'_dismiss']) ? sanitize_key(wp_unslash($_GET[Plugin::PLUGIN_SLUG.'_dismiss'])) : '';
+            if ( '' !== $dismiss_option ) {
+                if (!current_user_can('manage_options')) {
+                    wp_die(esc_html__('Access denied.', 'exchange-rates'), 403);
+                }
+
+                $nonce = isset($_GET['_wpnonce']) ? sanitize_text_field(wp_unslash($_GET['_wpnonce'])) : '';
+                if (!wp_verify_nonce($nonce, Plugin::PLUGIN_SLUG.'_dismiss_'.$dismiss_option)) {
+                    wp_die(esc_html__('Invalid request.', 'exchange-rates'), 403);
+                }
+
                 update_option(Plugin::PLUGIN_SLUG."_dismissed_".$dismiss_option, true);
                 if (get_option(Plugin::PLUGIN_SLUG."_dismissed_".$dismiss_option) == 1) {
                     esc_html_e('Successful!', 'exchange-rates');
@@ -53,6 +66,7 @@ use Dejurin\ExchangeRates\Plugin;
             foreach (explode(',', self::TYPES) as $type) {
                 foreach ($this->admin_notices->{$type} as $admin_notice) {
                     $dismiss_url = add_query_arg([Plugin::PLUGIN_SLUG . '_dismiss' => $admin_notice->dismiss_option], admin_url());
+                    $dismiss_url = wp_nonce_url($dismiss_url, Plugin::PLUGIN_SLUG.'_dismiss_'.$admin_notice->dismiss_option);
                     $screen = get_current_screen();
                     if (!get_option(Plugin::PLUGIN_SLUG . "_dismissed_{$admin_notice->dismiss_option}")) {
                         ?>

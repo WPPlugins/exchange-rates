@@ -2,6 +2,10 @@
 
 namespace Dejurin\ExchangeRates;
 
+if (!defined('ABSPATH')) {
+    exit;
+}
+
 class Deactivation
 {
     public static function run()

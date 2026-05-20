@@ -2,10 +2,20 @@
 
 namespace Dejurin\ExchangeRates\Service;
 
+if (!defined('ABSPATH')) {
+    exit;
+}
+
 class Color
 {
     public static function HTMLToRGB($htmlCode)
     {
+        $htmlCode = (string) $htmlCode;
+
+        if (!preg_match('/^#?[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$/', $htmlCode)) {
+            $htmlCode = '#eeeeee';
+        }
+
         if ('#' == $htmlCode[0]) {
             $htmlCode = substr($htmlCode, 1);
         }

@@ -2,8 +2,13 @@
 
 namespace Dejurin\ExchangeRates\Service;
 
+if (!defined('ABSPATH')) {
+    exit;
+}
+
 use Dejurin\ExchangeRates\Models\DataSources;
 use Dejurin\ExchangeRates\Models\Settings;
+use Dejurin\ExchangeRates\Models\Sources;
 use Dejurin\ExchangeRates\Plugin;
 use Dejurin\ExchangeRates\Request\Request;
 
@@ -27,8 +32,29 @@ class UpdateDataSources
             $source_id = $force_source_id;
         }
 
+        if (!isset(Sources::get_list()[$source_id])) {
+            $settings['rates_available'] = false;
+            update_option(Settings::$option_name, $settings);
+
+            self::$req_rates = [
+                'status' => false,
+                'data' => null,
+                'error' => 'Unknown exchange-rate source.',
+            ];
+
+            return false;
+        }
+
         $req = new Request(self::$rates_api_uri.'rates/'.$source_id.'.json');
         self::$req_rates = $req->data();
+
+        if (self::$req_rates['status']) {
+            $payload_error = RatesData::validate_payload(self::$req_rates['data']);
+            if ('' !== $payload_error) {
+                self::$req_rates['status'] = false;
+                self::$req_rates['error'] = $payload_error;
+            }
+        }
 
         $settings['rates_available'] = self::$req_rates['status'];
 

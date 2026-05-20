@@ -2,8 +2,12 @@
 
 namespace Dejurin\ExchangeRates;
 
+if (!defined('ABSPATH')) {
+    exit;
+}
+
 /**
- * @version 1.3.0
+ * @version 1.3.1
  */
 
 use Dejurin\ExchangeRates\Admin\Notices;
@@ -11,9 +15,9 @@ use Dejurin\ExchangeRates\Admin\Notices;
 
 class Plugin
 {
-    public const VERSION = '1.3.0';
-    public const NAME = 'Exchange Rates';
-    public const PLUGIN_SLUG = 'exchange-rates';
+    const VERSION = '1.3.1';
+    const NAME = 'Exchange Rates';
+    const PLUGIN_SLUG = 'exchange-rates';
     public $plugin_path = '';
 
     public function __construct($run_from_file)
@@ -42,7 +46,7 @@ class Plugin
          * If WP Cron work fine, you need to commented or delete this one code below.
          */
         $settings = get_option(Models\Settings::$option_name, []);
-        if (!empty($settings) && intval($settings['update_timestamp']) + HOUR_IN_SECONDS < time()) {
+        if (!empty($settings) && isset($settings['update_timestamp']) && intval($settings['update_timestamp']) + HOUR_IN_SECONDS < time()) {
             Service\UpdateDataSources::update();
         }
         /*

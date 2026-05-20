@@ -2,6 +2,10 @@
 
 namespace Dejurin\ExchangeRates\Models;
 
+if (!defined('ABSPATH')) {
+    exit;
+}
+
 class Sources
 {
     public static function get_list()

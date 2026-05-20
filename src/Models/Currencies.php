@@ -2,6 +2,10 @@
 
 namespace Dejurin\ExchangeRates\Models;
 
+if (!defined('ABSPATH')) {
+    exit;
+}
+
 use Dejurin\ExchangeRates\Plugin;
 
 class Currencies

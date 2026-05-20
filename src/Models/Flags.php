@@ -2,6 +2,10 @@
 
 namespace Dejurin\ExchangeRates\Models;
 
+if (!defined('ABSPATH')) {
+    exit;
+}
+
 class Flags
 {
     public static function get_sizes($rectangular = true)

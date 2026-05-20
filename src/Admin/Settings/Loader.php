@@ -2,6 +2,10 @@
 
 namespace Dejurin\ExchangeRates\Admin\Settings;
 
+if (!defined('ABSPATH')) {
+    exit;
+}
+
 class Loader
 {
     /**

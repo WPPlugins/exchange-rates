@@ -7,7 +7,11 @@
 
 namespace Dejurin\ExchangeRates\Models;
 
-use Dejurin\ExchangeRates\Plugin;
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+use Dejurin\ExchangeRates\Service\RatesData;
 
 class Currency
 {
@@ -22,7 +26,8 @@ class Currency
 
     public function __construct($parameters, $currency)
     {
-        $this->settings = get_option(Settings::$option_name, []);
+        $settings = get_option(Settings::$option_name, []);
+        $this->settings = wp_parse_args($settings, Settings::get_defaults());
         $this->parameters = $parameters;
         $this->reverse = isset($parameters['reverse']) ? $parameters['reverse'] : $this->reverse;
         $this->set_currencies($parameters['base_currency'], $currency);
@@ -30,9 +35,17 @@ class Currency
 
     public static function get_fmt($currency_format)
     {
+        $list = CurrencyFormat::get_list();
+
         if (!is_array($currency_format)) {
-            return CurrencyFormat::get_list()[$currency_format];
+            $currency_format = (int) $currency_format;
+
+            if (isset($list[$currency_format])) {
+                return $list[$currency_format];
+            }
         }
+
+        return $list[3];
     }
 
     public static function for_format($value, $currency_format, $decimals)
@@ -47,7 +60,7 @@ class Currency
             rtrim(
                 number_format(
                     $value,
-                    $decimals,
+                    max(0, min(7, (int) $decimals)),
                     $fmt['decimal_point'],
                     $fmt['thousands_sep']),
                 '0'),
@@ -60,30 +73,38 @@ class Currency
         $this->currency = $currency;
 
         if (is_null($this->rates)) {
-            $this->rates = get_option(Plugin::PLUGIN_SLUG.'_rates');
+            $this->rates = RatesData::get();
         }
 
-        $this->base_currency_source = $this->rates['base'];
+        $this->base_currency_source = RatesData::get_base($this->rates);
     }
 
     public function get_date()
     {
-        return [
-            'local_time' => $this->rates['data'][0]['local_time'],
-            'put_time' => $this->rates['data'][0]['put_time'],
-        ];
+        return RatesData::get_date($this->rates, 0);
     }
 
     public function get_source_id()
     {
-        return $this->rates['source'];
+        return RatesData::get_source($this->rates, $this->settings['source_id']);
+    }
+
+    public function has_rate($index = 0)
+    {
+        return RatesData::has_rate($this->rates, $this->currency, $index)
+            && RatesData::has_rate($this->rates, $this->base_currency, $index);
+    }
+
+    public function has_previous_rate()
+    {
+        return $this->has_rate(1);
     }
 
     public function get_rate($index = 0)
     {
-        if (isset($this->rates['data'][$index])) {
-            $currency_rate = $this->rates['data'][$index]['rates'][$this->currency];
-            $base_rate = $this->rates['data'][$index]['rates'][$this->base_currency];
+        if ($this->has_rate($index)) {
+            $currency_rate = RatesData::get_rate($this->rates, $this->currency, $index);
+            $base_rate = RatesData::get_rate($this->rates, $this->base_currency, $index);
 
             if ($this->reverse) {
                 $currency_rate = 1 / $currency_rate;
@@ -122,10 +143,14 @@ class Currency
 
     public function get_change()
     {
+        $rate_0 = $this->get_rate(0);
+        $rate_1 = $this->get_rate(1);
+
         if ($this->currency !== $this->base_currency &&
-            $this->get_rate(0) > 0 && $this->get_rate(1) > 0 &&
-            $this->get_rate(0) !== $this->get_rate(1)) {
-            return ($this->get_rate(0) - $this->get_rate(1)) * $this->parameters['amount'];
+            $this->has_previous_rate() &&
+            $rate_0 > 0 && $rate_1 > 0 &&
+            $rate_0 !== $rate_1) {
+            return ($rate_0 - $rate_1) * $this->parameters['amount'];
         }
     }
 
@@ -144,11 +169,15 @@ class Currency
 
     public function get_change_percentage()
     {
+        $rate_0 = $this->get_rate(0);
+        $rate_1 = $this->get_rate(1);
+
         if ($this->currency !== $this->base_currency &&
-            0 !== $this->get_rate(0) && 0 !== $this->get_rate(1)) {
+            $this->has_previous_rate() &&
+            0 !== $rate_0 && 0 !== $rate_1) {
             $pre = '';
             $decimal = 0;
-            $value = (100 - ((100 * $this->get_rate(1)) / $this->get_rate(0)));
+            $value = (100 - ((100 * $rate_1) / $rate_0));
 
             $value_abs = abs($value);
 
@@ -172,7 +201,7 @@ class Currency
 
     public function get_trend()
     {
-        if (!is_null($this->get_change_format($raw = true))) {
+        if ($this->has_previous_rate() && !is_null($this->get_change_format($raw = true))) {
             $rate_0 = $this->get_rate(0);
             $rate_1 = $this->get_rate(1);
 
@@ -190,9 +219,6 @@ class Currency
 
     public function is_available()
     {
-        return
-            $this->rates
-            && isset($this->rates['data'][0]['rates'][$this->currency]) // && isset($this->rates['data'][1]['rates'][$this->currency])
-            && isset($this->rates['data'][0]['rates'][$this->base_currency]); // && isset($this->rates['data'][1]['rates'][$this->base_currency]);
+        return $this->has_rate(0);
     }
 }

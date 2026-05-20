@@ -2,6 +2,10 @@
 
 namespace Dejurin\ExchangeRates\Shortcodes;
 
+if (!defined('ABSPATH')) {
+    exit;
+}
+
 use Dejurin\ExchangeRates\Plugin;
 use Dejurin\ExchangeRates\Service\CurrencyConverter as Service_CurrencyConverter;
 use Dejurin\ExchangeRates\Service\Tools;
@@ -12,7 +16,7 @@ class CurrencyConverter
     public $settings;
     public $default_attr = [];
 
-    public const BADGE_SLUG = 'shortcode-'.Plugin::PLUGIN_SLUG.'-currency-converter';
+    const BADGE_SLUG = 'shortcode-'.Plugin::PLUGIN_SLUG.'-currency-converter';
 
     public function __construct()
     {
@@ -32,13 +36,36 @@ class CurrencyConverter
         ];
     }
 
+    private function parse_bool_attr($attr, $name, $default = false)
+    {
+        if (!is_array($attr)) {
+            return (bool) $default;
+        }
+
+        foreach ($attr as $key => $value) {
+            if (is_string($key) && strtolower($key) === $name) {
+                if (is_bool($value)) {
+                    return $value;
+                }
+
+                return 'false' !== strtolower(trim((string) $value));
+            }
+
+            if (is_int($key) && is_string($value) && strtolower($value) === $name) {
+                return true;
+            }
+        }
+
+        return (bool) $default;
+    }
+
     /**
      * Make attributes safe and typed.
      *
      * @param array $atts
      * @return array
      */
-    private function sanitize_atts(array $atts): array
+    private function sanitize_atts(array $atts)
     {
         // 1) Merge with defaults so keys always exist
         //    (WP core helper keeps only known keys for this shortcode tag)
@@ -52,22 +79,15 @@ class CurrencyConverter
         $title  = sanitize_text_field((string)$merged['title']);
         $amount = is_numeric($merged['amount']) ? (float)$merged['amount'] : (float)$this->default_attr['amount'];
 
-        // Currency codes: keep [A-Z]{3}, uppercase
-        $from = strtoupper(sanitize_key((string)$merged['from']));
-        $to   = strtoupper(sanitize_key((string)$merged['to']));
-        if (!preg_match('/^[A-Z]{3}$/', $from)) { $from = $this->default_attr['from']; }
-        if (!preg_match('/^[A-Z]{3}$/', $to))   { $to   = $this->default_attr['to']; }
+        $from = strtoupper(preg_replace('/[^A-Za-z]/', '', (string)$merged['from']));
+        $to   = strtoupper(preg_replace('/[^A-Za-z]/', '', (string)$merged['to']));
+        if (!preg_match('/^[A-Z]{2,6}$/', $from)) { $from = $this->default_attr['from']; }
+        if (!preg_match('/^[A-Z]{2,6}$/', $to))   { $to   = $this->default_attr['to']; }
 
-        // Booleans: interpret "true/false/1/0/yes/no/on/off" correctly
-        $bool = static function ($v): bool {
-            // FILTER_VALIDATE_BOOLEAN handles strings safely
-            return (bool) filter_var($v, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
-        };
-
-        $code   = $bool($merged['code']);
-        $border = $bool($merged['border']);
-        $after  = $bool($merged['after']);
-        $symbol = $bool($merged['symbol']);
+        $code   = $this->parse_bool_attr($atts, 'code', $this->default_attr['code']);
+        $border = $this->parse_bool_attr($atts, 'border', $this->default_attr['border']);
+        $after  = $this->parse_bool_attr($atts, 'after', $this->default_attr['after']);
+        $symbol = $this->parse_bool_attr($atts, 'symbol', $this->default_attr['symbol']);
 
         // ID: generate stable id if empty; sanitize provided
         $id = $merged['id'];
@@ -96,6 +116,7 @@ class CurrencyConverter
     {
         // Keep only allowed keys (defense-in-depth)
         if (is_array($attr)) {
+            $attr = Tools::normalize_shortcode_boolean_flags($attr, ['code', 'border', 'after', 'symbol']);
             $attr = Tools::filter_keys_allowed_list(
                 $attr,
                 ['title','amount','from','to','code','border','after','symbol','id']

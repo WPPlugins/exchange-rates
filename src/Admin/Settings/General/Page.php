@@ -2,12 +2,17 @@
 
 namespace Dejurin\ExchangeRates\Admin\Settings\General;
 
+if (!defined('ABSPATH')) {
+    exit;
+}
+
 use Dejurin\ExchangeRates\Models\Checkbox;
 use Dejurin\ExchangeRates\Models\Currencies;
 use Dejurin\ExchangeRates\Models\Flags;
 use Dejurin\ExchangeRates\Models\Settings;
 use Dejurin\ExchangeRates\Models\Sources;
 use Dejurin\ExchangeRates\Plugin;
+use Dejurin\ExchangeRates\Service\RatesData;
 use Dejurin\ExchangeRates\Service\UpdateDataSources;
 
 class Page
@@ -21,11 +26,17 @@ class Page
     {
         $get_currencies = Currencies::get_list();
         $get_sources = Sources::get_list();
-        $rates = get_option(Plugin::PLUGIN_SLUG.'_rates');
+		$rates = RatesData::get();
         $settings = get_option(Settings::$option_name, []);
         $settings = wp_parse_args($settings, Settings::get_defaults());
         $get_sources_data = \Dejurin\ExchangeRates\Models\DataSources::getInstance()->get_sources_data();
-        $currency_list = array_keys($rates['data'][0]['rates']); ?>
+
+		$currency_list = RatesData::get_rate_codes($rates);
+		$has_current_rates = RatesData::has_current_rates($rates);
+		$has_previous_rates = RatesData::has_previous_rates($rates);
+		$source_id = RatesData::get_source($rates, $settings['source_id']);
+		$source_name = isset($get_sources[$source_id]) ? $get_sources[$source_id]['name'] : esc_html__('No data received', 'exchange-rates');
+		$base_currency = RatesData::get_base($rates, $settings['base_currency']); ?>
 		
 		<div id="plugin-<?php echo esc_attr(Plugin::PLUGIN_SLUG); ?>-admin" class="wrap">
 			<h1>
@@ -47,14 +58,15 @@ class Page
 					</form>
 				</div>
 				<div class="col">
-					<h3><?php echo (isset($rates['source'])) ? esc_html($get_sources[$rates['source']]['name']) : esc_html__('No data received', 'exchange-rates'); ?></h3>
+					<h3><?php echo esc_html($source_name); ?></h3>
 					<div class="row">
 						<div class="col p-0">
 							<b><?php esc_html_e('Rate (today)', 'exchange-rates'); ?></b>
-							<?php if (isset($rates['data'][0])) { ?>
+							<?php if ($has_current_rates) {
+                                $date = RatesData::get_date($rates, 0); ?>
 							<ul>
-								<li><b><?php esc_html_e('Check Date', 'exchange-rates'); ?></b>: <?php echo esc_html(get_date_from_gmt($rates['data'][0]['put_time'], 'Y-m-d H:i:s')); ?></li>
-								<li><b><?php esc_html_e('Local Date', 'exchange-rates'); ?></b>: <?php echo esc_html(get_date_from_gmt($rates['data'][0]['local_time'], 'Y-m-d H:i:s')); ?></li>
+								<li><b><?php esc_html_e('Check Date', 'exchange-rates'); ?></b>: <?php echo esc_html(get_date_from_gmt($date['put_time'], 'Y-m-d H:i:s')); ?></li>
+								<li><b><?php esc_html_e('Local Date', 'exchange-rates'); ?></b>: <?php echo esc_html(get_date_from_gmt($date['local_time'], 'Y-m-d H:i:s')); ?></li>
 							</ul>
 							<?php } else { ?>
 							<p><?php esc_html_e('Rate no data.', 'exchange-rates'); ?></p>
@@ -62,20 +74,21 @@ class Page
 						</div>
 						<div class="col p-0">
 							<b><?php esc_html_e('Previous close (yesterday)', 'exchange-rates'); ?></b>
-							<?php if (isset($rates['data'][1])) { ?>
+							<?php if ($has_previous_rates) {
+                                $date = RatesData::get_date($rates, 1); ?>
 							<ul>
-								<li><b><?php esc_html_e('Check Date', 'exchange-rates'); ?></b>: <?php echo esc_html(get_date_from_gmt($rates['data'][1]['put_time'], 'Y-m-d H:i:s')); ?></li>
-								<li><b><?php esc_html_e('Local Date', 'exchange-rates'); ?></b>: <?php echo esc_html(get_date_from_gmt($rates['data'][1]['local_time'], 'Y-m-d H:i:s')); ?></li>
+								<li><b><?php esc_html_e('Check Date', 'exchange-rates'); ?></b>: <?php echo esc_html(get_date_from_gmt($date['put_time'], 'Y-m-d H:i:s')); ?></li>
+								<li><b><?php esc_html_e('Local Date', 'exchange-rates'); ?></b>: <?php echo esc_html(get_date_from_gmt($date['local_time'], 'Y-m-d H:i:s')); ?></li>
 							</ul>
 							<?php } else { ?>
 							<p><?php esc_html_e('Previous close no data.', 'exchange-rates'); ?></p>
 							<?php } ?>
 						</div>
 					</div>
-					<?php if (!isset($rates['source'])) { ?>
+					<?php if (!$has_current_rates) { ?>
 						<h2><?php esc_html_e('No data received. Press the "Save" button to force an update of the data.', 'exchange-rates'); ?></h2>
 						<p class="m-0"><b><?php esc_html_e('ERROR', 'exchange-rates'); ?>:</b>
-							<?php echo esc_html($get_sources_data['error']); ?>
+							<?php echo esc_html(isset($get_sources_data['error']) ? $get_sources_data['error'] : __('Exchange-rate data is not available yet.', 'exchange-rates')); ?>
 						</p>
 					<?php } else { ?>
 					<p class="m-0"><b><?php esc_html_e('If you want to force an update, click on the button "Save".', 'exchange-rates'); ?></b></p>
@@ -86,7 +99,7 @@ class Page
 					<?php } ?>
 				</div>
 			</div>
-			<?php if ($rates) { ?>
+			<?php if ($has_current_rates) { ?>
 			<hr>
 			<div class="row">
 				<div class="col">
@@ -103,7 +116,7 @@ class Page
 			<?php } ?>
 			<hr>
 			<div class="row">
-				<?php if ($rates) { ?>
+				<?php if ($has_current_rates) { ?>
 				<div class="col p-0">
 				<h2><?php esc_html_e('Badge shortcode generator ', 'exchange-rates'); ?></h2>
 					<form data-shortcode-generator="<?php echo esc_attr(Plugin::PLUGIN_SLUG); ?>_badge">
@@ -132,10 +145,15 @@ class Page
 								</th>
 								<td>
 									<select id="shortcode-badge-base_currency" name="base_currency">
-										<?php foreach ($currency_list as $value) { printf(
+										<?php foreach ($currency_list as $value) {
+													if (!isset($get_currencies[$value])) {
+														continue;
+													}
+
+													printf(
                                                     '<option value="%s"%s>%s</option>',
                                                     esc_attr($value),
-                                                    selected($value, $rates['base'], false),
+													selected($value, $base_currency, false),
                                                     esc_html($value.' - '.$get_currencies[$value]['name'])
                                                 );
         									} ?>
@@ -149,6 +167,10 @@ class Page
 								<td>
 									<select multiple="multiple" class="resize-both" size="10" id="shortcode-badge-currency_list" name="currency_list">
 										<?php foreach ($currency_list as $value) {
+                                            if (!isset($get_currencies[$value])) {
+                                                continue;
+                                            }
+
             														printf(
                                                 '<option value="%s"%s>%s</option>',
                                                 esc_attr($value),

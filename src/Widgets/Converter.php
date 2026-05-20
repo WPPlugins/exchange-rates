@@ -2,12 +2,17 @@
 
 namespace Dejurin\ExchangeRates\Widgets;
 
+if (!defined('ABSPATH')) {
+    exit;
+}
+
 use Dejurin\ExchangeRates\Models\Checkbox;
 use Dejurin\ExchangeRates\Models\Currencies;
 use Dejurin\ExchangeRates\Models\Settings;
 use Dejurin\ExchangeRates\Models\Sources;
 use Dejurin\ExchangeRates\Plugin;
 use Dejurin\ExchangeRates\Service\CurrencyConverter;
+use Dejurin\ExchangeRates\Service\RatesData;
 
 class Converter extends \WP_Widget
 {
@@ -69,8 +74,15 @@ class Converter extends \WP_Widget
         $get_sources = Sources::get_list();
         $instance = $this->_merge_instance_with_default_instance($instance);
         $settings = get_option(Settings::$option_name, []);
-        $rates = get_option(Plugin::PLUGIN_SLUG.'_rates');
-        $currency_list = array_keys($rates['data'][0]['rates']);
+        $settings = wp_parse_args($settings, Settings::get_defaults());
+        $rates = RatesData::get();
+        $currency_list = RatesData::get_rate_codes($rates);
+
+        if (empty($currency_list)) { ?>
+            <p><?php esc_html_e('Exchange-rate data is not available yet. Save plugin settings or force a data update first.', 'exchange-rates'); ?></p>
+            <?php
+            return;
+        }
 
         if ('currencyrate' !== $settings['source_id']) {
             $first_element = end($currency_list);
@@ -78,7 +90,7 @@ class Converter extends \WP_Widget
             array_unshift($currency_list, $first_element);
         } ?>
         <div id="plugin-<?php echo esc_attr(Plugin::PLUGIN_SLUG); ?>-admin">
-        <p><b><?php esc_html_e('Exchange rate source:', 'exchange-rates'); ?></b> <?php echo esc_html($get_sources[$settings['source_id']]['name']); ?></p>
+        <p><b><?php esc_html_e('Exchange rate source:', 'exchange-rates'); ?></b> <?php echo esc_html(isset($get_sources[$settings['source_id']]) ? $get_sources[$settings['source_id']]['name'] : __('Unknown source', 'exchange-rates')); ?></p>
         <fieldset style="padding:5px 15px;margin-bottom:15px">
             <legend><?php esc_html_e('Titles', 'exchange-rates'); ?></legend>
             <p>
@@ -116,6 +128,10 @@ class Converter extends \WP_Widget
 			<?php
 
         foreach ($currency_list as $value) {
+            if (!isset($get_currencies[$value])) {
+                continue;
+            }
+
             printf(
                         '<option value="%s"%s>%s</option>',
                         esc_attr($value),
@@ -132,6 +148,10 @@ class Converter extends \WP_Widget
             <label for="<?php echo esc_html($this->get_field_id('to')); ?>"><?php esc_html_e('Quote currency:', 'exchange-rates'); ?></label>
             <select id="<?php echo esc_html($this->get_field_id('to')); ?>" name="<?php echo esc_html($this->get_field_name('to')); ?>">
             <?php foreach ($currency_list as $value) {
+            if (!isset($get_currencies[$value])) {
+                continue;
+            }
+
             printf(
                         '<option value="%s"%s>%s</option>',
                         esc_attr($value),

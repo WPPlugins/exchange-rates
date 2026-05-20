@@ -2,6 +2,10 @@
 
 namespace Dejurin\ExchangeRates;
 
+if (!defined('ABSPATH')) {
+    exit;
+}
+
 class Unistall
 {
     public static function run()

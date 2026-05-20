@@ -2,6 +2,10 @@
 
 namespace Dejurin\ExchangeRates\Admin\Pages;
 
+if (!defined('ABSPATH')) {
+    exit;
+}
+
 use Dejurin\ExchangeRates\Plugin;
 
 class Plugins

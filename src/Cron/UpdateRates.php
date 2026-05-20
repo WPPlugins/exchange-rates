@@ -2,6 +2,10 @@
 
 namespace Dejurin\ExchangeRates\Cron;
 
+if (!defined('ABSPATH')) {
+    exit;
+}
+
 use Dejurin\ExchangeRates\Plugin;
 
 class UpdateRates

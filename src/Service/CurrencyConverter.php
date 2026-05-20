@@ -2,6 +2,10 @@
 
 namespace Dejurin\ExchangeRates\Service;
 
+if (!defined('ABSPATH')) {
+    exit;
+}
+
 use Dejurin\ExchangeRates\Models\Currencies;
 use Dejurin\ExchangeRates\Models\Currency;
 use Dejurin\ExchangeRates\Models\CurrencySymbols;
@@ -13,7 +17,7 @@ class CurrencyConverter
 {
     public $parameters;
     public $settings;
-    public const WIDGET_SLUG = 'widget-'.Plugin::PLUGIN_SLUG.'-currency-converter';
+    const WIDGET_SLUG = 'widget-'.Plugin::PLUGIN_SLUG.'-currency-converter';
 
     public function get_html_widget($widget_number)
     {
@@ -30,8 +34,13 @@ class CurrencyConverter
         $this->parameters = array_merge($this->parameters, $fmt);
 
         $get_currencies = Currencies::get_list();
-        $rates = get_option(Plugin::PLUGIN_SLUG.'_rates');
-        $currency_list = array_keys($rates['data'][0]['rates']);
+        $rates = RatesData::get();
+        $currency_list = RatesData::get_rate_codes($rates);
+
+        if (empty($currency_list)) {
+            return '<b>'.Plugin::NAME.'</b> '.esc_html__('Error: exchange-rate data is not available yet.', 'exchange-rates');
+        }
+
         $first_element = end($currency_list);
         array_pop($currency_list);
         array_unshift($currency_list, $first_element);
@@ -42,30 +51,43 @@ class CurrencyConverter
         $this->parameters['base_currency'] = $this->settings['base_currency'];
 
         foreach ($this->parameters as $key => $value) {
-            if (!empty($value)) {
-                $data_attr .= 'data-'.str_replace('_', '-', $key).'="'.$value.'" ';
+            if (!empty($value) && !is_array($value) && !is_object($value)) {
+                $data_attr .= 'data-'.esc_attr(str_replace('_', '-', $key)).'="'.esc_attr($value).'" ';
             }
         }
 
         $html = '<div class="cr-'.Plugin::PLUGIN_SLUG.'"><div '
                 .'class="'.self::WIDGET_SLUG.($this->parameters['border'] ? ' border' : '').'" '
-                .'id="'.self::WIDGET_SLUG.$widget_number.'" '
+                .'id="'.esc_attr(self::WIDGET_SLUG.$widget_number).'" '
                 .$data_attr
                 .'data-currencies='
                 ."'";
 
         foreach ($currency_list as $value) {
+            if (!isset($get_currencies[$value])) {
+                continue;
+            }
+
+            $rate = RatesData::get_rate($rates, $value, 0);
+            if (null === $rate) {
+                continue;
+            }
+
             $arr[$value] = [
                 'name' => $get_currencies[$value]['name'],
-                'rate' => ('currencyrate' === $this->settings['source_id']) ? 1 / $rates['data'][0]['rates'][$value] : $rates['data'][0]['rates'][$value],
+                'rate' => ('currencyrate' === $this->settings['source_id']) ? 1 / $rate : $rate,
                 'symbol' => CurrencySymbols::get_list($value),
             ];
+        }
+
+        if (empty($arr)) {
+            return '<b>'.Plugin::NAME.'</b> '.esc_html__('Error: exchange-rate data is not available yet.', 'exchange-rates');
         }
 
         $this->parameters['base_currency'] = $this->parameters['from'];
         $this->parameters['quote_currency'] = $this->parameters['to'];
 
-        $html .= wp_json_encode($arr);
+        $html .= esc_attr(wp_json_encode($arr));
         $html .= "'>".esc_html__('Loading...', 'exchange-rates');
         $html .= '</div></div>';
         $html .= Dev::caption(

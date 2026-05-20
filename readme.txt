@@ -2,10 +2,10 @@
 Contributors: falselight
 Tags: currency converter, currency conversion, currency exchange, exchange rates, currencies
 Donate link: https://currencyrate.today/
-Requires at least: 3.1
-Requires PHP: 5.3
-Tested up to: 6.9
-Stable tag: 1.3.0
+Requires at least: 5.6
+Requires PHP: 5.6
+Tested up to: 7.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,7 +17,7 @@ Simple and powerful real-time Currency Converter and Exchange Rates widgets.
 Perfect for blogs, e-commerce shops, travel websites, and financial portals.  
 Includes exchange rate data from 86 central banks and sources worldwide.
 
-[DEMO👀](https://yuri.ws/2022/08/14/privatbank-currency-exchange-rates/)
+[DEMO👀](https://yuri.ws/exchange-rates/)
 
 [Video Demo ▶️](https://www.youtube.com/watch?v=FTxvE9oeDyU)
 
@@ -36,7 +36,6 @@ Includes exchange rate data from 86 central banks and sources worldwide.
 ☑️ Real-time conversion;
 ☑️ Easy-to-use;
 ☑️ Free forever;
-☑️ UpTime 99.99%;
 ☑️ Our plugin will complement your site and keep your users engaged.
 
 
@@ -364,6 +363,13 @@ We are collect data from multiple data sources and store them on our server, [ht
 
 == Changelog ==
 
+= 1.3.1 =
+* Fixed handling of sources that provide current rates without previous-day close data.
+* Hardened API response validation before saving exchange-rate data.
+* Improved shortcode, widget, admin, and settings sanitization.
+* Standardized boolean shortcode flags so only explicit false disables an attribute.
+* Improved compatibility metadata for WordPress 7.0 and PHP 5.6+.
+
 = 1.3.0 =
 * Added: Caribbean Guilder (XCG) and Zimbabwean ZiG (ZWG).
 * Security: fixed vulnerability.
@@ -445,6 +451,9 @@ We are collect data from multiple data sources and store them on our server, [ht
 
 == Upgrade Notice ==
 
+= 1.3.1 =
+Compatibility and security hardening release for WordPress 7.0. Recommended for all users.
+
 = 1.3.0 =
 Important update: added new currencies (Caribbean Guilder, Zimbabwean ZiG) and fixed a security issue. Recommended for all users.
 
@@ -484,9 +493,12 @@ First public release.
 ℹ️ Sources: [CurrencyRate](https://currencyrate.today/)
 💵 [CurrencyConvert.Online](https://currencyconvert.online/)
 
-💰 Your might like it:
-🔵 [Exchange Rates Widget](https://wordpress.org/plugins/exchange-rates-widget/)
-🔴 [Currency Converter Calculator](https://wordpress.org/plugins/currency-converter-calculator/)
-🟢 [Crypto Converter ⚡ Widget](https://wordpress.org/plugins/crypto-converter-widget/)
-⚫ [Cryptocurrency Price Widget](https://wordpress.org/plugins/cryptocurrency-price-widget/)
-🟡 [Currency Converter Widget ⚡ PRO](https://wordpress.org/plugins/currency-converter-widget-pro/)
+You may also like these plugins:
+
+* [Currency Converter Calculator](https://wordpress.org/plugins/currency-converter-calculator/)
+* [Crypto Converter Widget](https://wordpress.org/plugins/crypto-converter-widget/)
+* [Cryptocurrency Price Widget](https://wordpress.org/plugins/cryptocurrency-price-widget/)
+* [Currency Converter Widget PRO](https://wordpress.org/plugins/currency-converter-widget-pro/)
+* [CurrencyRate.Today - Currency Blocks and Widgets](https://wordpress.org/plugins/currencyrate-today-currency-blocks/)
+* [Exchange Rates](https://wordpress.org/plugins/exchange-rates/)
+* [FX Currency Converter](https://wordpress.org/plugins/fx-currency-converter/)

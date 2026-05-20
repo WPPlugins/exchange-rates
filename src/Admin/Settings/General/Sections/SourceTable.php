@@ -2,6 +2,10 @@
 
 namespace Dejurin\ExchangeRates\Admin\Settings\General\Sections;
 
+if (!defined('ABSPATH')) {
+    exit;
+}
+
 use Dejurin\ExchangeRates\Models\DataSources;
 use Dejurin\ExchangeRates\Models\Sources;
 use Dejurin\ExchangeRates\Plugin;

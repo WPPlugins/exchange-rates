@@ -2,6 +2,10 @@
 
 namespace Dejurin\ExchangeRates\Admin;
 
+if (!defined('ABSPATH')) {
+    exit;
+}
+
 use Dejurin\ExchangeRates\Plugin;
 use Dejurin\ExchangeRates\Service\UpdateDataSources;
 
@@ -35,7 +39,7 @@ class Admin
             $settings = wp_parse_args($settings, \Dejurin\ExchangeRates\Models\Settings::get_defaults());
 
             $current_time = current_time('timestamp');
-            $last_update_time = $settings['update_timestamp'];
+            $last_update_time = isset($settings['update_timestamp']) ? (int) $settings['update_timestamp'] : 0;
             $update_delay_seconds = 60;
 
             // Check if the last update was less than 60 seconds ago
@@ -51,12 +55,16 @@ class Admin
             }
 
             try {
-                UpdateDataSources::update();
-                wp_send_json_success('Successful updating data.');
+                if (!UpdateDataSources::update()) {
+                    wp_send_json_error(esc_html__('Unable to update exchange-rate data. Please try again later.', 'exchange-rates'));
+                    return;
+                }
+
+                wp_send_json_success(esc_html__('Successful updating data.', 'exchange-rates'));
                 update_option('exchange_rates_force_data_update_time', $current_time);
             }
             catch (\Exception $e) {
-                wp_send_json_error($e->getMessage());
+                wp_send_json_error(esc_html__('Unable to update exchange-rate data. Please try again later.', 'exchange-rates'));
             }
         });
 

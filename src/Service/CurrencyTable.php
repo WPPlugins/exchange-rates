@@ -2,6 +2,10 @@
 
 namespace Dejurin\ExchangeRates\Service;
 
+if (!defined('ABSPATH')) {
+    exit;
+}
+
 use Dejurin\ExchangeRates\Models\Currencies;
 use Dejurin\ExchangeRates\Models\Currency;
 use Dejurin\ExchangeRates\Models\CurrencySymbols;
@@ -16,13 +20,23 @@ class CurrencyTable
     public $parameters;
     public $settings;
     public $table;
-    public const WIDGET_SLUG = 'widget-'.Plugin::PLUGIN_SLUG.'-currency-table';
+    const WIDGET_SLUG = 'widget-'.Plugin::PLUGIN_SLUG.'-currency-table';
 
     public function get_html_widget($widget_number)
     {
         $err = true;
         $settings = get_option(Settings::$option_name, []);
         $this->settings = wp_parse_args($settings, Settings::get_defaults());
+        $rates = RatesData::get();
+        $has_previous_rates = RatesData::has_previous_rates($rates);
+        $show_previous_close = !empty($this->parameters['table_headers_previous_close_show']) && $has_previous_rates;
+        $show_changes = !empty($this->parameters['table_headers_changes_show']) && $has_previous_rates;
+        $last_currency = null;
+
+        $flag_types = ['none', 'rectangular', 'square', 'circular', 'emoji'];
+        if (!isset($this->parameters['flag_type']) || !in_array($this->parameters['flag_type'], $flag_types, true)) {
+            $this->parameters['flag_type'] = 'rectangular';
+        }
 
         $this->table = new PHPTableGenerate();
 
@@ -38,12 +52,12 @@ class CurrencyTable
             $heading[2]['data'] = $this->parameters['table_headers_mid']; // .($this->parameters['inverse'] ? '' : ' ('.$this->parameters['base_currency'].')')
             $heading[2]['class'] = 'text-right';
 
-            if ($this->parameters['table_headers_previous_close_show']) {
+            if ($show_previous_close) {
                 $heading[3]['data'] = $this->parameters['table_headers_previous_close'];
                 $heading[3]['class'] = 'text-right';
             }
 
-            if ($this->parameters['table_headers_changes_show']) {
+            if ($show_changes) {
                 $heading[4]['data'] = $this->parameters['table_headers_changes'];
                 $heading[4]['class'] = 'text-right';
             }
@@ -68,17 +82,24 @@ class CurrencyTable
         $template = '%1$s&nbsp;<div class="d-flex-wrap"><div class="'.$w100.'"><div class="text-truncate">%2$s</div></div>';
         $start_template = '<div class="d-flex">';
         $end_template = '</div></div>';
-        $img_src_template = plugin_dir_url($GLOBALS['dejurin_exchange_rates']->plugin_path).'assets/flags/'.$this->parameters['flag_type'].'/%1$s.svg';
+        $img_src_template = plugin_dir_url($GLOBALS['dejurin_exchange_rates']->plugin_path).'assets/flags/'.rawurlencode($this->parameters['flag_type']).'/%1$s.svg';
 
         if (!is_array($this->parameters['currency_list'])) {
             $this->parameters['currency_list'] = array_filter(explode(',', $this->parameters['currency_list']), 'strlen');
         }
 
         foreach ($this->parameters['currency_list'] as $currency_code) {
+            $currency_code = strtoupper(preg_replace('/[^A-Za-z]/', '', (string) $currency_code));
+            if (!preg_match('/^[A-Z]{2,6}$/', $currency_code) || !isset($get_currencies[$currency_code])) {
+                continue;
+            }
+
             $this->parameters['reverse'] = 'currencyrate' === $this->settings['source_id'];
             $currency = new Currency($this->parameters, $currency_code);
             if ($currency->is_available()) {
                 $err = false;
+                $last_currency = $currency;
+                $output_data = [];
                 $currency_name = $get_currencies[$currency_code]['name'];
                 $currency_region = $get_currencies[$currency_code]['region'];
                 $currency_title = $this->parameters['code'] ? $currency_code : $currency_name;
@@ -150,25 +171,25 @@ class CurrencyTable
                     'class' => 'text-right',
                 ];
 
-                if ($currency->get_change()) {
+                if ($currency->has_previous_rate() && $currency->get_change()) {
                     $output_data[2]['title'] = $currency->get_change_percentage();
                 }
 
-                if ($this->parameters['table_headers_previous_close_show']) {
+                if ($show_previous_close) {
                     $output_data[3] = [
-                        'data' => $currency->get_rate_format(1, true),
+                        'data' => $currency->has_previous_rate() ? $currency->get_rate_format(1, true) : '&ndash;',
                         'data-rate' => $currency->get_rate(1),
                         'data-symbol' => $symbol,
                         'class' => 'text-right',
                     ];
                 }
 
-                if ($this->parameters['table_headers_changes_show']) {
+                if ($show_changes) {
                     $output_data[4] = [
-                        'data' => $currency->get_change_percentage(),
+                        'data' => $currency->has_previous_rate() ? $currency->get_change_percentage() : '&ndash;',
                         'class' => 'text-right'.((0 === $currency->get_change()) ? '' : $class_trend),
                     ];
-                    if ($currency->get_change()) {
+                    if ($currency->has_previous_rate() && $currency->get_change()) {
                         $output_data[4]['title'] = $currency->get_change_format();
                     }
                 }
@@ -182,8 +203,12 @@ class CurrencyTable
         }
 
         if ($this->parameters['base_show']) {
-            $base_currency_code = $this->parameters['base_currency'];
-            $base_currency_name = $get_currencies[$this->parameters['base_currency']]['name'];
+            $base_currency_code = strtoupper(trim((string) $this->parameters['base_currency']));
+            $output_data = [];
+            if (!isset($get_currencies[$base_currency_code])) {
+                $this->parameters['base_show'] = false;
+            } else {
+            $base_currency_name = $get_currencies[$base_currency_code]['name'];
             $base_currency_title = $this->parameters['code'] ? $base_currency_code : $base_currency_name;
 
             $output_data[0]['data'] = $start_template;
@@ -228,7 +253,7 @@ class CurrencyTable
             $amount_template = $this->parameters['amount_active'] ? '<input value="%1$s" />' : '%1$s';
 
             $output_data[2] = [
-                'data' => sprintf($amount_template, $currency->get_amount()),
+                'data' => sprintf($amount_template, $last_currency->get_amount()),
                 'class' => 'text-right active',
             ];
 
@@ -244,6 +269,7 @@ class CurrencyTable
 
             unset($output_data[4]);
             $this->table->add_row($output_data);
+            }
         }
 
         $fmt = Currency::get_fmt($this->settings['currency_format']);
@@ -255,10 +281,10 @@ class CurrencyTable
         $template = [
             'heading_cell_start' => '<th scope="col">',
             'table_open' => '<div class="cr-'.Plugin::PLUGIN_SLUG.'"><div class="'.self::WIDGET_SLUG.' table-responsive"><table '
-                            .'class="'.trim($class).'" '
-                            .'data-decimals="'.$this->settings['decimals'].'" '
-                            .'data-decimal-point="'.$fmt['decimal_point'].'" '
-                            .'data-thousands-sep="'.$fmt['thousands_sep'].'" '
+                            .'class="'.esc_attr(trim($class)).'" '
+                            .'data-decimals="'.esc_attr($this->settings['decimals']).'" '
+                            .'data-decimal-point="'.esc_attr($fmt['decimal_point']).'" '
+                            .'data-thousands-sep="'.esc_attr($fmt['thousands_sep']).'" '
                             .(($this->parameters['after']) ? ' data-after="true"' : '')
                             .'>',
             'table_close' => '</table></div></div>',
@@ -269,7 +295,7 @@ class CurrencyTable
         $html = $this->table->generate();
         $html .= Dev::caption(
             $this->parameters,
-            $currency->get_date(),
+            $last_currency->get_date(),
             $widget_number,
             self::WIDGET_SLUG,
             $this->settings['source_id'],

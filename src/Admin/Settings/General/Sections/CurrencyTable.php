@@ -2,8 +2,13 @@
 
 namespace Dejurin\ExchangeRates\Admin\Settings\General\Sections;
 
+if (!defined('ABSPATH')) {
+    exit;
+}
+
 use Dejurin\ExchangeRates\Models\Currencies;
 use Dejurin\ExchangeRates\Plugin;
+use Dejurin\ExchangeRates\Service\RatesData;
 use Dejurin\PHPTableGenerate;
 
 class CurrencyTable
@@ -29,18 +34,19 @@ class CurrencyTable
         ]);
 
         $get_currencies = Currencies::get_list();
-        $rates = get_option(Plugin::PLUGIN_SLUG.'_rates');
+        $rates = RatesData::get();
 
-        $close = isset($rates['data'][1]);
+        $close = RatesData::has_previous_rates($rates);
 
         foreach ($get_currencies as $key => $value) {
-            if (isset($rates['data'][0]['rates'][$key])) {
+            $current_rate = RatesData::get_rate($rates, $key, 0);
+            if (null !== $current_rate) {
                 $table->add_row([
                     '<img width="16" height="16" alt="'.esc_attr($key).'" src="'.plugin_dir_url($GLOBALS['dejurin_exchange_rates']->plugin_path).'assets/flags/circular/'.esc_attr(strtolower($value['flag'])).'.svg" />',
                     esc_attr($value['name']),
                     '<code>'.esc_attr($key).'</code>',
-                    esc_attr($rates['data'][0]['rates'][$key]),
-                    $close ? ($rates['data'][1]['rates'][$key]) : esc_attr('&ndash;'),
+                    esc_attr($current_rate),
+                    $close && null !== RatesData::get_rate($rates, $key, 1) ? esc_attr(RatesData::get_rate($rates, $key, 1)) : esc_attr('&ndash;'),
                     esc_attr($value['region']),
                 ]);
             }
