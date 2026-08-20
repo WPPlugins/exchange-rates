@@ -43,7 +43,7 @@ class Dev
         $_base_currency = 'USD' === $base_currency && is_null($quote_currency) ? 'usd' : strtolower($base_currency);
         $_quote_currency = !is_null($quote_currency) && $base_currency !== $quote_currency ? strtolower($quote_currency) : '';
 
-        $html = '<div class="cr-'.Plugin::PLUGIN_SLUG.'"><div class="exchange-rates d-flex exchange-rates-caption">';
+        $html = '<div class="cr-'.Plugin::PLUGIN_SLUG.'"><div class="d-flex exchange-rates exchange-rates-caption">';
 
         if (1 === $dev) {
             $template = '%3$s&nbsp;&middot;&nbsp;<a href="'

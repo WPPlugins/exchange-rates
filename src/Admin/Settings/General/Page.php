@@ -60,7 +60,7 @@ class Page
 				<div class="col">
 					<h3><?php echo esc_html($source_name); ?></h3>
 					<div class="row">
-						<div class="col p-0">
+						<div class="p-0 col">
 							<b><?php esc_html_e('Rate (today)', 'exchange-rates'); ?></b>
 							<?php if ($has_current_rates) {
                                 $date = RatesData::get_date($rates, 0); ?>
@@ -72,7 +72,7 @@ class Page
 							<p><?php esc_html_e('Rate no data.', 'exchange-rates'); ?></p>
 							<?php } ?>
 						</div>
-						<div class="col p-0">
+						<div class="p-0 col">
 							<b><?php esc_html_e('Previous close (yesterday)', 'exchange-rates'); ?></b>
 							<?php if ($has_previous_rates) {
                                 $date = RatesData::get_date($rates, 1); ?>
@@ -117,7 +117,7 @@ class Page
 			<hr>
 			<div class="row">
 				<?php if ($has_current_rates) { ?>
-				<div class="col p-0">
+				<div class="p-0 col">
 				<h2><?php esc_html_e('Badge shortcode generator ', 'exchange-rates'); ?></h2>
 					<form data-shortcode-generator="<?php echo esc_attr(Plugin::PLUGIN_SLUG); ?>_badge">
 					<input type="hidden" name="id_base" value="<?php echo esc_attr(Plugin::PLUGIN_SLUG); ?>_badge" />
@@ -229,7 +229,7 @@ class Page
 					</form>
 				</div>
 				<?php } ?>
-				<div class="col p-0">
+				<div class="p-0 col">
 					<h1><?php esc_html_e('Help', 'exchange-rates'); ?></h1>
 					<p><?php esc_html_e('This Plugin includes two widgets and one shortcode.', 'exchange-rates'); ?></p>
 					<h3><?php esc_html_e('Widgets', 'exchange-rates'); ?></h3>

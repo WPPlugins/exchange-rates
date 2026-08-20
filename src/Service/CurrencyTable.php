@@ -280,7 +280,7 @@ class CurrencyTable
 
         $template = [
             'heading_cell_start' => '<th scope="col">',
-            'table_open' => '<div class="cr-'.Plugin::PLUGIN_SLUG.'"><div class="'.self::WIDGET_SLUG.' table-responsive"><table '
+            'table_open' => '<div class="cr-'.Plugin::PLUGIN_SLUG.'"><div class="table-responsive '.self::WIDGET_SLUG.'"><table '
                             .'class="'.esc_attr(trim($class)).'" '
                             .'data-decimals="'.esc_attr($this->settings['decimals']).'" '
                             .'data-decimal-point="'.esc_attr($fmt['decimal_point']).'" '

@@ -7,7 +7,7 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * @version 1.3.1
+ * @version 1.3.2
  */
 
 use Dejurin\ExchangeRates\Admin\Notices;
@@ -15,7 +15,7 @@ use Dejurin\ExchangeRates\Admin\Notices;
 
 class Plugin
 {
-    const VERSION = '1.3.1';
+    const VERSION = '1.3.2';
     const NAME = 'Exchange Rates';
     const PLUGIN_SLUG = 'exchange-rates';
     public $plugin_path = '';
@@ -94,8 +94,16 @@ class Plugin
         wp_enqueue_script('plugin-'.Plugin::PLUGIN_SLUG.'-widgets');
     }
 
-    public function register_admin_script_style()
+    public function register_admin_script_style($hook)
     {
+        // Load plugin admin assets only on the screens that actually use them:
+        // the plugin settings page and the widgets screen. Enqueueing them
+        // globally also injected the stylesheet into the block editor iframe
+        // on post.php / post-new.php.
+        if (!in_array($hook, ['settings_page_exchange-rates-general', 'widgets.php'], true)) {
+            return;
+        }
+
         // Register all scripts & styles
         wp_register_style(
             'plugin-'.Plugin::PLUGIN_SLUG.'-widgets-settings',

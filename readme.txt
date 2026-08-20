@@ -4,8 +4,8 @@ Tags: currency converter, currency conversion, currency exchange, exchange rates
 Donate link: https://currencyrate.today/
 Requires at least: 5.6
 Requires PHP: 5.6
-Tested up to: 7.0
-Stable tag: 1.3.1
+Tested up to: 7.1
+Stable tag: 1.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -362,6 +362,10 @@ We are collect data from multiple data sources and store them on our server, [ht
 12. screenshot-12.png - Plugin settings page
 
 == Changelog ==
+
+= 1.3.2 =
+* Fixed admin stylesheet and script loading scope: plugin admin assets now load only on the plugin settings page and the widgets screen, so they no longer get injected into the WordPress 7.1 block editor iframe.
+* Verified compatibility with WordPress 7.1.
 
 = 1.3.1 =
 * Fixed handling of sources that provide current rates without previous-day close data.
