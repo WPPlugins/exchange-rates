@@ -28,9 +28,14 @@ class CurrencyTable
         $settings = get_option(Settings::$option_name, []);
         $this->settings = wp_parse_args($settings, Settings::get_defaults());
         $rates = RatesData::get();
+        if ( ! RatesData::has_current_rates( $rates ) ) {
+            return Dev::rates_unavailable();
+        }
         $has_previous_rates = RatesData::has_previous_rates($rates);
         $show_previous_close = !empty($this->parameters['table_headers_previous_close_show']) && $has_previous_rates;
         $show_changes = !empty($this->parameters['table_headers_changes_show']) && $has_previous_rates;
+        // Retained rates keep their own source, even after a failed selection change.
+        $source_id = RatesData::get_source($rates, $this->settings['source_id']);
         $last_currency = null;
 
         $flag_types = ['none', 'rectangular', 'square', 'circular', 'emoji'];
@@ -80,7 +85,7 @@ class CurrencyTable
         $img_template = '<img loading="lazy" style="width:%1$spx!important;height:%2$spx!important" src="%3$s" alt="%4$s">&nbsp;<div class="d-flex-wrap"><div class="'.$w100.'"><div class="text-truncate">%4$s</div></div>';
         $region_template = '<div class="break"></div><div class="'.$w100.'"><div class="text-truncate small">%1$s</div></div>';
         $template = '%1$s&nbsp;<div class="d-flex-wrap"><div class="'.$w100.'"><div class="text-truncate">%2$s</div></div>';
-        $start_template = '<div class="d-flex">';
+        $start_template = '<div class="d-flex exchange-rates-table-label'.($this->parameters['region'] ? ' exchange-rates-table-region' : '').'">';
         $end_template = '</div></div>';
         $img_src_template = plugin_dir_url($GLOBALS['dejurin_exchange_rates']->plugin_path).'assets/flags/'.rawurlencode($this->parameters['flag_type']).'/%1$s.svg';
 
@@ -94,7 +99,7 @@ class CurrencyTable
                 continue;
             }
 
-            $this->parameters['reverse'] = 'currencyrate' === $this->settings['source_id'];
+            $this->parameters['reverse'] = 'currencyrate' === $source_id;
             $currency = new Currency($this->parameters, $currency_code);
             if ($currency->is_available()) {
                 $err = false;
@@ -104,18 +109,21 @@ class CurrencyTable
                 $currency_region = $get_currencies[$currency_code]['region'];
                 $currency_title = $this->parameters['code'] ? $currency_code : $currency_name;
 
-                $class_trend = '';
-                $svg_trend = '<img width="12" height="12" alt="%1$s" src="'.plugin_dir_url($GLOBALS['dejurin_exchange_rates']->plugin_path).'assets/img/%1$s.png" />';
-
-                if (1 === $currency->get_trend()) {
-                    $svg_trend = sprintf($svg_trend, 'up');
-                    $class_trend = ' table-success';
-                } elseif (-1 === $currency->get_trend()) {
-                    $svg_trend = sprintf($svg_trend, 'down');
-                    $class_trend = ' table-danger';
-                } else {
-                    $svg_trend = '';
+                $trend = $currency->get_trend();
+                $change_visible = $trend && $currency->get_rate_format(0, true) !== $currency->get_rate_format(1, true);
+                $percentage = $currency->get_change_percentage();
+                $percentage_text = html_entity_decode($percentage, ENT_QUOTES, 'UTF-8');
+                $change_label = $currency->has_previous_rate() ? __('No change.', 'exchange-rates') : __('Previous rate unavailable.', 'exchange-rates');
+                if ($trend) {
+                    /* translators: %s: Unsigned, localized percentage. */
+                    $change_label = sprintf(1 === $trend ? __('Increase: %s', 'exchange-rates') : __('Decrease: %s', 'exchange-rates'), $percentage_text);
                 }
+                $hidden_label = $trend ? __('Change is below display precision.', 'exchange-rates') : $change_label;
+                $visible_label = $change_visible ? $change_label : $hidden_label;
+                $trend_name = (1 === $trend) ? 'up' : 'down';
+                $trend_src = $trend ? plugin_dir_url($GLOBALS['dejurin_exchange_rates']->plugin_path).'assets/img/'.$trend_name.'.svg' : '';
+                $class_trend = $change_visible ? ((1 === $trend) ? ' table-success' : ' table-danger') : '';
+                $svg_trend = $change_visible ? '<img class="exchange-rates-trend" width="14" height="14" alt="'.$trend_name.'" src="'.esc_url($trend_src).'" />' : '';
 
                 $output_data[0]['data'] = $start_template;
 
@@ -169,11 +177,14 @@ class CurrencyTable
                     'data-rate' => $currency->get_rate(0),
                     'data-symbol' => $symbol,
                     'class' => 'text-right',
+                    'data-previous-rate' => $currency->has_previous_rate() ? esc_attr($currency->get_rate(1)) : '',
+                    'data-change-trend' => (int) $trend,
+                    'data-change-percent' => esc_attr($percentage_text),
+                    'data-change-label' => esc_attr($change_label),
+                    'data-change-hidden-label' => esc_attr($hidden_label),
+                    'data-trend-src' => esc_url($trend_src),
+                    'title' => esc_attr($visible_label),
                 ];
-
-                if ($currency->has_previous_rate() && $currency->get_change()) {
-                    $output_data[2]['title'] = $currency->get_change_percentage();
-                }
 
                 if ($show_previous_close) {
                     $output_data[3] = [
@@ -186,12 +197,12 @@ class CurrencyTable
 
                 if ($show_changes) {
                     $output_data[4] = [
-                        'data' => $currency->has_previous_rate() ? $currency->get_change_percentage() : '&ndash;',
-                        'class' => 'text-right'.((0 === $currency->get_change()) ? '' : $class_trend),
+                        'data' => $change_visible ? $percentage : '&ndash;',
+                        'class' => 'text-right'.$class_trend,
+                        'data-change' => '1',
+                        'aria-label' => esc_attr($visible_label),
+                        'title' => esc_attr($visible_label),
                     ];
-                    if ($currency->has_previous_rate() && $currency->get_change()) {
-                        $output_data[4]['title'] = $currency->get_change_format();
-                    }
                 }
 
                 $this->table->add_row($output_data);
@@ -257,12 +268,12 @@ class CurrencyTable
                 'class' => 'text-right active',
             ];
 
-            $t = count($output_data);
-
-            if ($t > 2) {
+            // Complete only the visible history columns; the label mode does not change the grid.
+            $history_columns = (int) $show_previous_close + (int) $show_changes;
+            if ($history_columns > 0) {
                 $output_data[3] = [
                     'data' => '',
-                    'colspan' => $t - (($this->parameters['code']) ? 3 : 2),
+                    'colspan' => $history_columns,
                     'class' => 'active',
                 ];
             }
@@ -274,7 +285,8 @@ class CurrencyTable
 
         $fmt = Currency::get_fmt($this->settings['currency_format']);
 
-        $class = ($this->parameters['border'] ? ' table-border' : '');
+        $class = $this->parameters['full_width'] ? 'exchange-rates-table-full' : '';
+        $class .= ($this->parameters['border'] ? ' table-border' : '');
         $class .= ($this->parameters['border_hori'] ? ' table-border-hori' : '');
         $class .= ($this->parameters['border_vert'] ? ' table-border-vert' : '');
 
@@ -298,7 +310,7 @@ class CurrencyTable
             $last_currency->get_date(),
             $widget_number,
             self::WIDGET_SLUG,
-            $this->settings['source_id'],
+            $source_id,
             0
         );
 
