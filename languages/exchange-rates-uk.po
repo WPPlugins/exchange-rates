@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Exchange Rates 1.4.1\n"
+"Project-Id-Version: Exchange Rates 1.4.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/exchange-rates\n"
 "POT-Creation-Date: 2026-10-19T22:28:29+00:00\n"
 "PO-Revision-Date: 2026-10-19 10:30+0300\n"
@@ -2066,6 +2066,10 @@ msgstr "Заголовки таблиць"
 #: src/Widgets/Table.php:249
 msgid "Show table header"
 msgstr "Показати заголовок таблиці"
+
+#: src/Deactivation.php:15
+msgid "Unable to cancel exchange-rate updates. Please try deactivating the plugin again."
+msgstr "Не вдалося скасувати оновлення курсів валют. Спробуйте деактивувати плагін ще раз."
 #: src/Cron/UpdateRates.php:29
 msgid "Every 30 minutes"
 msgstr "Кожні 30 хвилин"
